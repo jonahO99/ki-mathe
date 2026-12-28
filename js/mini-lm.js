@@ -35,11 +35,14 @@ function MiniLM({ d = 32, koepfe = 4, h = 96, block = 18, saat = 7 } = {}) {
   const name = (w, rueck, teil = 1) => { const ids = ['·', ...w].map(c => NR[c]), ziel = [...ids.slice(1), 0], z = vor(ids); let L = 0; for (let i = 0; i < ids.length; i++) { const p = chancen(z, i); L -= Math.log(p[ziel[i]]); if (rueck) for (let j = 0; j < V; j++) z.g[i * V + j] = (p[j] - (j === ziel[i])) * teil; } if (rueck) for (let i = band.length; i--;) band[i](); return [L, ids.length]; };
   const test = ORTE.filter((_, i) => i % 10 === 3), lern = ORTE.filter((_, i) => i % 10 !== 3);
   const M = {
-    P, n: 0, verlauf: [], anzahl: P.reduce((s, t) => s + t.w.length, 0), lern, test, name,
+    P, n: 0, verlauf: [], best: null, anzahl: P.reduce((s, t) => s + t.w.length, 0), lern, test, name,
     schritt(stapel = 32, eta = .004) { const S = Array.from({ length: stapel }, () => lern[Math.floor(R() * lern.length)]), N = S.reduce((s, w) => s + w.length + 1, 0); let L = 0; for (const w of S) L += name(w, true, 1 / N)[0]; M.n++; const b1 = 1 - .9 ** M.n, b2 = 1 - .99 ** M.n; for (const t of P) for (let i = 0; i < t.w.length; i++) { const g = t.g[i]; t.m[i] += .1 * (g - t.m[i]); t.v[i] += .01 * (g * g - t.v[i]); t.w[i] -= eta * (t.m[i] / b1 / (Math.sqrt(t.v[i] / b2) + 1e-8) + .01 * t.w[i]); t.g[i] = 0; } return L / N; },
     pruefe(liste = test) { let L = 0, N = 0; for (const w of liste) { const [l, n] = name(w); L += l; N += n; } return L / N; },
     weiter(anfang, T0) { const ids = ['·', ...anfang].map(c => NR[c]).slice(0, block), p = chancen(vor(ids), ids.length - 1, T0); return { p, blick }; },
     schreib(anfang = '', T0 = .8, R2 = Math.random) { let w = anfang; while (w.length < block - 1) { const { p } = M.weiter(w, T0); let u = R2(), i = 0; while (i < V - 1 && (u -= p[i]) > 0) i++; if (!i) break; w += ABC[i]; } return w; },
+    /* misst beide Verluste und merkt sich den besten Stand (früh aufhören) */
+    miss() { const a = M.pruefe(lern.filter((_, i) => i % 9 === 0)), b = M.pruefe(); M.verlauf.push([M.n, a, b]); if (!M.best || b < M.best.b) M.best = { b, n: M.n, w: P.map(t => t.w.slice()) }; return [a, b]; },
+    zurueck() { if (M.best) { P.forEach((t, i) => { t.w.set(M.best.w[i]); t.m.fill(0); t.v.fill(0); }); M.n = M.best.n; M.verlauf = M.verlauf.filter(v => v[0] <= M.n); } },
     /* Speichern als Text: jede Zahl auf 16 Bit gerundet (Quantisierung, Einheit 37) */
     alsText() { return JSON.stringify({ n: M.n, verlauf: M.verlauf, w: P.map(t => { let m = 1e-9; for (const v of t.w) m = Math.max(m, Math.abs(v)); const q = new Uint8Array(new Int16Array(Array.from(t.w, v => Math.round(v / m * 32767))).buffer); let s = ''; for (const b of q) s += String.fromCharCode(b); return [m, btoa(s)]; }) }); },
     ausText(t) { const o = JSON.parse(t); if (o.w.length !== P.length) return; o.w.forEach(([m, s], i) => { const b = Uint8Array.from(atob(s), c => c.charCodeAt(0)), q = new Int16Array(b.buffer); if (q.length === P[i].w.length) q.forEach((v, j) => { P[i].w[j] = v / 32767 * m; }); }); M.n = o.n; M.verlauf = o.verlauf; }

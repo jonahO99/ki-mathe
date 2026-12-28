@@ -61,7 +61,7 @@ einheit({
 
 Der Pfeil in Aprikose ist immer $\text{König} - \text{Mann}$, angehängt an deinen Punkt. Leg deinen Punkt genau auf „Frau“. Wo landet der Pfeil?`,
   fig: {
-    h: 430, x: [-4.4, 4.8], y: [-3.8, 4.4], s: { p: [-1, 1] }, zieh: [[s => s.p, (s, x, y) => { s.p = [x, y]; }]],
+    gleich: 1, h: 430, x: [-4.4, 4.8], y: [-3.8, 4.4], s: { p: [-1, 1] }, zieh: [[s => s.p, (s, x, y) => { s.p = [x, y]; }]],
     zeig: (g, s) => { g.gitter(); g.achsen(); for (const [w, [x, y]] of Object.entries(WO)) { g.pt(x, y, { c: 'mut', r: 4 }); g.text(x, y, w, { dx: 9, dy: 5 }); } const d = [WO.König[0] - WO.Mann[0], WO.König[1] - WO.Mann[1]]; g.pfeil(0, 0, s.p[0], s.p[1], { c: 'acc' }); g.pfeil(s.p[0], s.p[1], s.p[0] + d[0], s.p[1] + d[1], { c: 'apr' }); g.pt(s.p[0], s.p[1], { c: 'acc', r: 10, s: 'no' }); },
     aus: s => { const L = Math.hypot(...s.p) || 1, S = Object.entries(WO).map(([w, v]) => [w, (v[0] * s.p[0] + v[1] * s.p[1]) / L / Math.hypot(...v)]).sort((a, b) => b[1] - a[1]); return `Ähnlichste Richtung: <big>${S[0][0]}</big> (Kosinus ${zahl(S[0][1])}), dann ${S[1][0]} (${zahl(S[1][1])})`; },
     ziel: ['Ziel: den Pfeil mit der Spitze auf „Königin“ bringen', s => Math.hypot(s.p[0] + WO.König[0] - WO.Mann[0] - WO.Königin[0], s.p[1] + WO.König[1] - WO.Mann[1] - WO.Königin[1]) < .3, 'Frau + (König − Mann) ≈ Königin. Mit Bedeutungen kann man rechnen.']
@@ -109,7 +109,7 @@ einheit({
 
 Lass es dann neue Ortsnamen erfinden. Was machen sie falsch?`,
   fig: {
-    h: 400, s: { a: 3, w: [] }, knopf: [['Drei Namen erfinden', s => { s.w = [1, 2, 3].map(() => gross(bigrammName())); }]], tipp: (s, x, y) => { const i = Math.floor((y - 4) / 13); if (i >= 0 && i < 31) s.a = i; },
+    h: 412, s: { a: 3, w: [] }, knopf: [['Drei Namen erfinden', s => { s.w = [1, 2, 3].map(() => gross(bigrammName())); }]], tipp: (s, x, y) => { const i = Math.floor((y - 4) / 13); if (i >= 0 && i < 31) s.a = i; },
     zeig: (g, s) => { const Z = bigramm(), b = Math.min(13, (g.W * .62 - 20) / 31); Z.forEach((z, i) => { const S = Math.max(1, z.reduce((x, y) => x + y, 0)); z.forEach((v, j) => { if (v) g.roh(`<rect x="${20 + j * b}" y="${4 + i * 13}" width="${b - 1}" height="12" fill="rgba(176,35,79,${Math.min(1, .08 + 1.6 * v / S).toFixed(2)})"/>`); }); g.text(8, 14 + i * 13, ABC[i], { a: 'middle', fs: 11, c: i === s.a ? 'acc' : 'mut', b: i === s.a }); }); g.roh(`<rect x="19" y="${3 + s.a * 13}" width="${31 * b + 1}" height="14" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`); const z = Z[s.a], S = z.reduce((x, y) => x + y, 0) || 1, x0 = 20 + 31 * b + 24; g.text(x0, 18, `Nach „${ABC[s.a]}“ kommt`, { b: 1 }); z.map((v, i) => [v, i]).sort((p, q) => q[0] - p[0]).slice(0, 6).forEach(([v, i], n) => g.text(x0, 46 + n * 24, `${ABC[i]}  ${zahl(100 * v / S, 0)} %`, { c: n ? 'ink' : 'acc' })); s.w.forEach((w, i) => g.text(x0, 226 + i * 30, w, { fs: 19, se: 1 })); }
   },
   f: r`Ein **Bigramm-Modell** schätzt das nächste Zeichen nur aus dem letzten:
@@ -183,9 +183,9 @@ einheit({
 
 Zieh $\vec q$ und beobachte die Balken. Wer in die Richtung der Frage zeigt, bekommt die Aufmerksamkeit.`,
   fig: {
-    h: 420, x: [-3.4, 3.4], y: [-2.3, 4.2], rand: [10, 10, 10, 130], s: { q: [-1.5, 1], k: [[2.4, 1.2], [-.6, 2.2], [-2.3, -.9]] },
+    gleich: 1, h: 420, x: [-3.4, 3.4], y: [-2.3, 4.2], rand: [10, 10, 10, 130], s: { q: [-1.5, 1], k: [[2.4, 1.2], [-.6, 2.2], [-2.3, -.9]] },
     zieh: [[s => s.q, (s, x, y) => { s.q = [x, y]; }], ...[0, 1, 2].map(i => [s => s.k[i], (s, x, y) => { s.k[i] = [x, y]; }])],
-    zeig: (g, s) => { g.gitter(); g.achsen(); const N = ['Bank', 'Fluss', 'nass']; const z = s.k.map(k => (k[0] * s.q[0] + k[1] * s.q[1]) / Math.SQRT2), a = soft(z); s.k.forEach((k, i) => { g.pfeil(0, 0, k[0], k[1], { c: 'apr', w: 1.5 + 6 * a[i] }); g.text(k[0], k[1], N[i], { dx: 14, dy: -10 }); }); g.pfeil(0, 0, s.q[0], s.q[1], { c: 'acc', w: 3 }); g.text(s.q[0], s.q[1], 'q: Frage von „Bank“', { dx: 12, dy: 20, c: 'acc' }); g.balken(N.map((n, i) => [n, a[i], zahl(a[i] * 100, 0) + ' %']), { y: g.H - 112, h: 36, n: 60, r: 60 }); },
+    zeig: (g, s) => { g.gitter(); g.achsen(); const N = ['Bank', 'Fluss', 'nass']; const z = s.k.map(k => (k[0] * s.q[0] + k[1] * s.q[1]) / Math.SQRT2), a = soft(z); s.k.forEach((k, i) => { g.pfeil(0, 0, k[0], k[1], { c: 'apr', w: 1.5 + 6 * a[i] }); g.text(k[0], k[1], N[i], { dx: 14, dy: -10 }); }); g.pfeil(0, 0, s.q[0], s.q[1], { c: 'acc', w: 3 }); g.text(s.q[0], s.q[1], 'q', { dx: -4, dy: -14, c: 'acc', fs: 18 }); g.balken(N.map((n, i) => [n, a[i], zahl(a[i] * 100, 0) + ' %']), { y: g.H - 112, h: 36, n: 60, r: 60 }); },
     aus: s => `Punkte: ${s.k.map(k => zahl((k[0] * s.q[0] + k[1] * s.q[1]) / Math.SQRT2, 2)).join('; ')}`,
     ziel: ['Ziel: „Bank“ schenkt dem Wort „Fluss“ mindestens 95 % Aufmerksamkeit', s => soft(s.k.map(k => (k[0] * s.q[0] + k[1] * s.q[1]) / Math.SQRT2))[1] > .95, 'Geschafft. „Bank“ holt sich jetzt fast nur Information von „Fluss“ und wird zur Bank am Wasser.']
   },
@@ -323,7 +323,7 @@ einheit({
 
 Verschiebe beide Positionen. Wann ändert sich das Skalarprodukt, und wann bleibt es gleich?`,
   fig: {
-    h: 380, x: [-2.6, 2.6], y: [-2.2, 2.2], s: { m: 2, n: 5 }, ctl: [['m', 'Position von q', 0, 30, 1], ['n', 'Position von k', 0, 30, 1]],
+    gleich: 1, h: 380, x: [-2.6, 2.6], y: [-2.2, 2.2], s: { m: 2, n: 5 }, ctl: [['m', 'Position von q', 0, 30, 1], ['n', 'Position von k', 0, 30, 1]],
     zeig: (g, s) => { g.gitter(); g.achsen(); const w = Math.PI / 9, q = dreh([1.8, 0], s.m * w), k = dreh([1.4, .9], s.n * w); g.kurve(x => Math.sqrt(Math.max(0, 1.8 ** 2 - x * x)), { c: 'line', w: 1, von: [-1.8, 1.8] }); g.kurve(x => -Math.sqrt(Math.max(0, 1.8 ** 2 - x * x)), { c: 'line', w: 1, von: [-1.8, 1.8] }); g.pfeil(0, 0, ...q, { c: 'acc', w: 3 }); g.pfeil(0, 0, ...k, { c: 'apr', w: 3 }); g.text(...q, 'q', { dx: 10, c: 'acc', fs: 18 }); g.text(...k, 'k', { dx: 10, c: 'apr', fs: 18 }); },
     aus: s => { const w = Math.PI / 9, q = dreh([1.8, 0], s.m * w), k = dreh([1.4, .9], s.n * w); return `Abstand der Positionen: ${zahl(s.n - s.m, 0)}, Skalarprodukt <big>${zahl(q[0] * k[0] + q[1] * k[1], 3)}</big>`; },
     ziel: ['Ziel: Stell beide Positionen über 20 und erreiche dasselbe Skalarprodukt wie bei 2 und 5.', s => s.m > 20 && s.n > 20 && s.n - s.m === 3, 'Genau: Es zählt nur der Abstand 3. Wo im Text das Paar steht, ist egal.']

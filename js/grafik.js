@@ -1,5 +1,5 @@
 /* Kleine Grafikbibliothek: Jede Einheit beschreibt nur Zustand, Regler und Zeichnung.
-   spec = { h, x:[von,bis], y:[von,bis], s:{Zustand}, ctl:[[name,Text,min,max,schritt]], knopf:[[Text, fn(s)]], lauf:[Text, fn(s) -> weiter?],
+   spec = { h, gleich:1 (gleicher Maßstab auf beiden Achsen), x:[von,bis], y:[von,bis], s:{Zustand}, ctl:[[name,Text,min,max,schritt]], knopf:[[Text, fn(s)]], lauf:[Text, fn(s) -> weiter?],
             zieh:[[s=>[x,y], (s,x,y)=>{}]], zeig(g,s), aus(s) -> HTML, ziel:[Text, s=>wahr], tipp(s,x,y) }
    Ohne x und y zählen Koordinaten in Pixeln, y nach unten. */
 const zahl = (v, n = 2) => (Object.is(Math.round(v * 10 ** n) / 10 ** n, -0) ? 0 : v).toFixed(n).replace('.', ',').replace('-', '−');
@@ -16,11 +16,12 @@ function Grafik(el, spec, mini) {
   let g, laeuft = false, geschafft = false;
   const p = spec.rand || [34, 16, 34, 34]; // links, oben, rechts, unten
   const bau = () => {
-    const W = svg.clientWidth || 640, px = !spec.x, [xa, xb] = spec.x || [0, W], [ya, yb] = spec.y || [H, 0];
+    const W = svg.clientWidth || 640, px = !spec.x; let [xa, xb] = spec.x || [0, W], [ya, yb] = spec.y || [H, 0];
+    if (spec.gleich) { const w = W - p[0] - p[2], h = H - p[1] - p[3], q = Math.min(w / (xb - xa), h / (yb - ya)), u = (w / q - xb + xa) / 2, v = (h / q - yb + ya) / 2; xa -= u; xb += u; ya -= v; yb += v; }
     const X = px ? x => x : x => p[0] + (x - xa) / (xb - xa) * (W - p[0] - p[2]);
     const Y = px ? y => y : y => H - p[3] - (y - ya) / (yb - ya) * (H - p[1] - p[3]);
     let o = '';
-    const st = (a = {}) => `stroke="${FARBE[a.c] || a.c || FARBE.ink}" stroke-width="${a.w || 2}"${a.d ? ` stroke-dasharray="${a.d === true ? '4 5' : a.d}"` : ''}${a.o != null ? ` opacity="${a.o}"` : ''} stroke-linecap="round"`;
+    const st = (a = {}) => `stroke="${FARBE[a.c] || a.c || FARBE.ink}" stroke-width="${a.w || 2}"${a.d ? ` stroke-dasharray="${a.d === true || a.d === 1 ? '4 5' : a.d}"` : ''}${a.o != null ? ` opacity="${a.o}"` : ''} stroke-linecap="round"`;
     g = {
       W, H, X, Y, mini, xa, xb, ya, yb,
       roh: t => { o += t; },

@@ -8,7 +8,7 @@ einheit({
 
 Der dritte Pfeil ist die **Summe**. Finde heraus, wie er aus den anderen beiden entsteht, und bring ihn genau auf den Ursprung zurück.`,
   fig: {
-    h: 400, x: [-6, 6], y: [-4, 4], s: { a: [3, 1], b: [1, 2] },
+    gleich: 1, h: 400, x: [-6, 6], y: [-4, 4], s: { a: [3, 1], b: [1, 2] },
     zieh: [[s => s.a, (s, x, y) => { s.a = [Math.round(x * 2) / 2, Math.round(y * 2) / 2]; }], [s => s.b, (s, x, y) => { s.b = [Math.round(x * 2) / 2, Math.round(y * 2) / 2]; }]],
     zeig: (g, s) => { g.gitter(); g.achsen(); const c = [s.a[0] + s.b[0], s.a[1] + s.b[1]]; g.linie(...s.a, ...c, { c: 'mut', d: 1, w: 1.5 }); g.linie(...s.b, ...c, { c: 'mut', d: 1, w: 1.5 }); g.pfeil(0, 0, ...c, { c: 'ink' }); g.pfeil(0, 0, ...s.a, { c: 'acc' }); g.pfeil(0, 0, ...s.b, { c: 'apr' }); g.text(...s.a, 'a', { dx: 10, dy: -8, c: 'acc', b: 1 }); g.text(...s.b, 'b', { dx: 10, dy: -8, c: 'apr', b: 1 }); if (Math.hypot(...c) > .4) g.text(...c, 'a + b', { dx: 10, dy: -8, b: 1 }); },
     aus: s => `a = (${zahl(s.a[0], 1)}; ${zahl(s.a[1], 1)}), b = (${zahl(s.b[0], 1)}; ${zahl(s.b[1], 1)}), a + b = (${zahl(s.a[0] + s.b[0], 1)}; ${zahl(s.a[1] + s.b[1], 1)}), Länge von a = ${zahl(Math.hypot(...s.a))}`,
@@ -57,7 +57,7 @@ einheit({
 
 Wann ist sie positiv, wann negativ? Und wann genau null? Schau dabei auf den Winkel.`,
   fig: {
-    h: 400, x: [-6, 6], y: [-4, 4], s: { a: [4, 1], b: [2, 3] },
+    gleich: 1, h: 400, x: [-6, 6], y: [-4, 4], s: { a: [4, 1], b: [2, 3] },
     zieh: [[s => s.a, (s, x, y) => { s.a = [Math.round(x * 2) / 2, Math.round(y * 2) / 2]; }], [s => s.b, (s, x, y) => { s.b = [Math.round(x * 2) / 2, Math.round(y * 2) / 2]; }]],
     zeig: (g, s) => { g.gitter(); g.achsen(); const d = s.a[0] * s.b[0] + s.a[1] * s.b[1], n = s.a[0] ** 2 + s.a[1] ** 2; if (n) { const f = [d / n * s.a[0], d / n * s.a[1]]; g.linie(...s.b, ...f, { c: 'mut', d: 1, w: 1.5 }); g.linie(0, 0, ...f, { c: d >= 0 ? 'apr2' : 'mut', w: 10, o: .45 }); } g.pfeil(0, 0, ...s.a, { c: 'acc' }); g.pfeil(0, 0, ...s.b, { c: 'apr' }); g.text(...s.a, 'a', { dx: 10, dy: -8, c: 'acc', b: 1 }); g.text(...s.b, 'b', { dx: 10, dy: -8, c: 'apr', b: 1 }); },
     aus: s => { const d = s.a[0] * s.b[0] + s.a[1] * s.b[1], l = Math.hypot(...s.a) * Math.hypot(...s.b); return `a · b = ${zahl(s.a[0], 1)} · ${zahl(s.b[0], 1)} + ${zahl(s.a[1], 1)} · ${zahl(s.b[1], 1)} = <big>${zahl(d, 2)}</big>${l ? `, Winkel ${zahl(Math.acos(Math.max(-1, Math.min(1, d / l))) * 180 / Math.PI, 0)}°` : ''}`; },
@@ -110,7 +110,7 @@ einheit({
 
 Spiel mit den Reglern. Die zwei Pfeile sind der Trick: Sie zeigen, wo die Schritte „eins nach rechts“ und „eins nach oben“ landen. Schaffst du es, das F auf den Kopf zu stellen, ohne es zu spiegeln?`,
   fig: {
-    h: 420, x: [-5.4, 5.4], y: [-3.6, 3.6], s: { a: 1, b: 0, c: 0, d: 1 }, ctl: [['a', 'oben links', -2, 2, .25], ['b', 'oben rechts', -2, 2, .25], ['c', 'unten links', -2, 2, .25], ['d', 'unten rechts', -2, 2, .25]],
+    gleich: 1, h: 420, x: [-5.4, 5.4], y: [-3.6, 3.6], s: { a: 1, b: 0, c: 0, d: 1 }, ctl: [['a', 'oben links', -2, 2, .25], ['b', 'oben rechts', -2, 2, .25], ['c', 'unten links', -2, 2, .25], ['d', 'unten rechts', -2, 2, .25]],
     zeig: (g, s) => { const f = (x, y) => [s.a * x + s.b * y, s.c * x + s.d * y]; for (let i = -6; i <= 6; i++) { g.weg([f(i, -6), f(i, 6)], { c: 'line', w: 1.2 }); g.weg([f(-6, i), f(6, i)], { c: 'line', w: 1.2 }); } g.achsen(); g.weg(EFF.map(q => f(q[0] * .9, q[1] * .9)), { zu: 1, f: 't1', c: 'apr', w: 2 }); g.pfeil(0, 0, ...f(1, 0), { c: 'acc' }); g.pfeil(0, 0, ...f(0, 1), { c: 'ink' }); },
     aus: s => T(r`$$${Mx([[zahl(s.a), zahl(s.b)], [zahl(s.c), zahl(s.d)]])}$$`),
     ziel: ['Ziel: F auf den Kopf drehen (180°)', s => s.a === -1 && !s.b && !s.c && s.d === -1, 'Geschafft. Beide Pfeile zeigen genau in die Gegenrichtung, das ist eine halbe Drehung.']
