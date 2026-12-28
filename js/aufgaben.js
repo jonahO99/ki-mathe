@@ -24,7 +24,7 @@ const Aufgaben = (() => {
     st.n = st.n || 0; st.h = st.h || 0;
     const hs = opt.ohne ? [] : a.h || [];
     el.innerHTML = `<article class="auftrag">${opt.kopf ? `<p class="nr">${opt.kopf}</p>` : ''}<div class="frage lese">${T(a.q)}</div>
-      ${typ === 'zahl' ? `<form class="antw"><label class="weg" for="an">Antwort</label><input id="an" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="${liste ? 'text' : 'decimal'}" placeholder="${liste ? 'mit ; trennen' : 'Zahl oder Bruch'}"><button class="k go">Prüfen</button></form>` : ''}
+      ${typ === 'zahl' ? `<form class="antw"><label class="weg" for="an">Antwort</label><input id="an" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="${liste || innerWidth < 700 ? 'text' : 'decimal'}" placeholder="${liste ? 'mit ; trennen' : 'Zahl oder Bruch'}"><button class="k go">Prüfen</button></form>` : ''}
       ${typ === 'wahl' ? `<div class="wahl">${a.o.map((o, i) => `<button data-o="${i}">${T(o).replace(/^<p>|<\/p>$/g, '')}</button>`).join('')}</div>` : ''}
       ${typ === 'code' ? `<textarea class="code" id="an" rows="${Math.max(6, a.code.start.trim().split('\n').length + 1)}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Code"></textarea><div class="antw"><button class="k go" data-lauf>Ausführen</button><button class="k f3" data-neu>Code zurücksetzen</button></div><div class="tests"></div>` : ''}
       ${typ === 'frei' ? '<div class="antw"><button class="k go" data-auf>Mit der Musterlösung vergleichen</button></div>' : ''}
@@ -70,7 +70,7 @@ const Aufgaben = (() => {
         setTimeout(() => { if (b.isConnected) b.textContent = 'Frage kopieren'; }, 2500);
       }
     };
-    if (ein && typ === 'code') { ein.oninput = () => { st.v = ein.value; Speicher.sichern(); }; ein.onkeydown = e => { if (e.key === 'Tab') { e.preventDefault(); ein.setRangeText('  ', ein.selectionStart, ein.selectionEnd, 'end'); } }; }
+    if (ein && typ === 'code') { ein.oninput = () => { if (/[“”„‘’‚–—]/.test(ein.value)) { const p = ein.selectionEnd, v = ein.value.replace(/[“”„]/g, '"').replace(/[‘’‚]/g, "'").replace(/–|—/g, '--'); const q = p + v.length - ein.value.length; ein.value = v; ein.setSelectionRange(q, q); } st.v = ein.value; Speicher.sichern(); }; ein.onkeydown = e => { if (e.key === 'Tab') { e.preventDefault(); ein.setRangeText('  ', ein.selectionStart, ein.selectionEnd, 'end'); } }; }
     if (st.r != null) { fertig(st.r, true); melde(st.r === 0 ? 'Lösungsweg angesehen.' : 'Schon gelöst.', st.r > 0); if (typ === 'frei') $('.antw').innerHTML = ''; }
     hin();
   }
