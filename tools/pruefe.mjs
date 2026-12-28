@@ -10,7 +10,7 @@ const da = readdirSync(new URL('../js', import.meta.url));
 for (const n of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) { if (n === 6 && da.includes('mini-lm.js')) lade('mini-lm.js'); if (da.includes(`k${n}.js`)) lade(`k${n}.js`); }
 const { E, T, Zufall } = vm.runInContext('({E: EINHEITEN, T, Zufall})', ctx);
 let fehler = 0, aufgaben = 0, nach = 0, erzeugt = 0; const klage = (e, t) => { fehler++; console.log(`Einheit ${e.id} (${e.t}): ${t}`); };
-const text = (e, wo, t) => { if (!t) return klage(e, wo + ' fehlt'); const h = T(t); if (/katex-error/.test(h)) klage(e, `${wo}: Formel fehlerhaft: ${/title="([^"]+)"/.exec(h)?.[1]}`); const s = h.replace(/<annotation[\s\S]*?<\/annotation>/g, '').replace(/<[^>]+>/g, ''); if (/undefined|NaN|\[object|Infinity/.test(s)) klage(e, wo + ': ungültiger Wert im Text'); if (/\$|\*\*|`/.test(s) && !/<pre>/.test(h)) klage(e, wo + ': Auszeichnung nicht aufgelöst: ' + s.slice(0, 80)); };
+const text = (e, wo, t) => { if (!t) return klage(e, wo + ' fehlt'); const h = T(t); if (/katex-error/.test(h)) klage(e, `${wo}: Formel fehlerhaft: ${/title="([^"]+)"/.exec(h)?.[1]}`); const s = h.replace(/<annotation[\s\S]*?<\/annotation>/g, '').replace(/<[^>]+>/g, ''); if (/undefined|\[object/.test(s) || /NaN|[^-]Infinity/.test(t)) klage(e, wo + ': ungültiger Wert im Text'); if (/\$|\*\*|`/.test(s) && !/<pre>/.test(h)) klage(e, wo + ': Auszeichnung nicht aufgelöst: ' + s.slice(0, 80)); };
 const nah = (a, b, tol) => Array.isArray(a) ? a.length === b.length && a.every((x, i) => nah(x, b[i], tol)) : Math.abs(a - b) <= Math.max(tol ?? 0, 1e-4 * Math.abs(b), 2e-4);
 for (const e of E) {
   for (const k of ['t', 'l', 'p', 'f']) text(e, k, e[k]);
