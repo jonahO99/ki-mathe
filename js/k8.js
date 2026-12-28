@@ -1,3 +1,4 @@
+const tausend = v => String(Math.round(v)).replace(/\B(?=(\d{3})+$)/g, '\u202f');
 kapitel(8, 'Vom Textergänzer zum Assistenten');
 
 /* Ein kleines Muster (8x8), zerlegt in Rang-1-Teile durch wiederholtes Malnehmen */
@@ -12,7 +13,7 @@ Rechts wird sie aus wenigen Streifenmustern nachgebaut. Der **Rang** $r$ sagt, a
   fig: {
     h: 280, s: { r: 1 }, ctl: [['r', 'Rang r', 1, 8, 1]],
     zeig: (g, s) => { const b = Math.min(30, (g.W - 40) / 17); g.tafel(MUSTER, 0, 30, { b, h: b, max: 1, leer: 1 }); g.tafel(rang(s.r), 9 * b, 30, { b, h: b, max: 1, leer: 1 }); g.text(0, 18, 'gewünschte Änderung', { c: 'mut', fs: 14 }); g.text(9 * b, 18, `aus ${s.r} ${s.r > 1 ? 'Teilen' : 'Teil'}`, { c: 'mut', fs: 14 }); },
-    aus: s => { const A = rang(s.r); let e = 0, n = 0; MUSTER.forEach((z, i) => z.forEach((x, j) => { e += (x - A[i][j]) ** 2; n += x * x; })); return `Fehler ${zahl(100 * Math.sqrt(e / n), 0)} %. Bei einer 4096 × 4096-Matrix wären es <big>${zahl(2 * 4096 * s.r, 0)}</big> statt ${zahl(4096 * 4096, 0)} Zahlen.`; },
+    aus: s => { const A = rang(s.r); let e = 0, n = 0; MUSTER.forEach((z, i) => z.forEach((x, j) => { e += (x - A[i][j]) ** 2; n += x * x; })); return `Fehler ${zahl(100 * Math.sqrt(e / n), 0)} %. Bei einer 4096 × 4096-Matrix wären es <big>${tausend(2 * 4096 * s.r)}</big> statt ${tausend(4096 * 4096)} Zahlen.`; },
     ziel: ['Ziel: Fehler unter 20 % mit möglichst kleinem Rang', s => { const A = rang(s.r); let e = 0, n = 0; MUSTER.forEach((z, i) => z.forEach((x, j) => { e += (x - A[i][j]) ** 2; n += x * x; })); return Math.sqrt(e / n) < .2; }, 'Geschafft. Einfache Änderungen haben einen kleinen Rang.']
   },
   f: r`Gib einem frisch vortrainierten Modell die Frage „Wie koche ich Reis?“, und es schreibt womöglich weitere Fragen, wie in einem Forum. Es ergänzt Text, es antwortet nicht.
@@ -131,7 +132,7 @@ einheit({
 
 Der Regler stellt ein, wie sicher sich der Richter ist. Was macht das mit dem Verlust?`,
   fig: {
-    h: 200, x: [0, 1], y: [0, 3], rand: [30, 10, 20, 32], s: { n: 0, q: .8, p: .5 }, ctl: [['q', 'Richter: Chance für Antwort A', .5, 1, .01], ['p', 'Modell glaubt', .02, .98, .01]], knopf: [['Nächster Schritt', s => { s.n = (s.n + 1) % 5; }]],
+    h: 260, x: [0, 1], y: [0, 3], rand: [30, 10, 20, 32], s: { n: 0, q: .8, p: .5 }, ctl: [['q', 'Richter: Chance für Antwort A', .5, 1, .01], ['p', 'Modell glaubt', .02, .98, .01]], knopf: [['Nächster Schritt', s => { s.n = (s.n + 1) % 5; }]],
     zeig: (g, s) => { g.achsen('Modell glaubt', 'Verlust'); const f = p => -s.q * Math.log(p) - (1 - s.q) * Math.log(1 - p); g.kurve(f, { von: [.01, .99] }); g.linie(s.q, 0, s.q, 3, { c: 'mut', w: 1.5, d: 1 }); g.pt(s.p, f(s.p), { c: 'acc', r: 9, s: 'no' }); },
     aus: s => `<b>${CAIS[s.n][0]}:</b> ${CAIS[s.n][1]}`,
     ziel: ['Ziel: Richter auf 80 % stellen und den Punkt ins Minimum bringen', s => Math.abs(s.q - .8) < .001 && Math.abs(s.p - .8) < .011, 'Genau: Am besten ist es, die Unsicherheit des Richters zu übernehmen, nicht 100 % zu behaupten.']
@@ -294,15 +295,15 @@ Aus 5 % Fehlern werden 0,25 %. Statt 20 schafft der Agent damit rund 400 Schritt
   q: ['[Yao u. a., ReAct: Synergizing Reasoning and Acting in Language Models (2022)](https://arxiv.org/abs/2210.03629)']
 });
 
-const MERKM = ['Brücke', 'Französisch', 'Code', 'Trauer', 'Sport'], FV = i => [Math.cos(Math.PI / 2 + i * 2 * Math.PI / 5), Math.sin(Math.PI / 2 + i * 2 * Math.PI / 5)];
+const MERKM = ['Brücke', 'Musik', 'Code', 'Trauer', 'Sport'], FV = i => [Math.cos(Math.PI / 2 + i * 2 * Math.PI / 5), Math.sin(Math.PI / 2 + i * 2 * Math.PI / 5)];
 einheit({
   t: 'In das Modell hineinschauen', kurz: 'Interpretierbarkeit', l: 'Milliarden Zahlen, und niemand hat sie von Hand gesetzt. Trotzdem kann man anfangen zu lesen, was sie bedeuten.',
   p: r`Fünf Bedeutungen teilen sich nur **zwei** Zahlen. Jede hat ihre eigene Richtung. Tipp auf einen Pfeil, um die Bedeutung ein- oder auszuschalten. Der schwarze Pfeil ist die Summe, mehr sieht man von außen nicht.
 
 Rechts wird versucht, die Bedeutungen wieder herauszulesen. Wann klappt das, und wann geht es schief?`,
   fig: {
-    h: 330, s: { an: [1, 0, 0, 0, 0] }, tipp: (s, x, y) => { let b = 0, d = 1e9; for (let i = 0; i < 5; i++) { const [a, c] = FV(i), e = Math.hypot(160 + 105 * a - x, 165 - 105 * c - y); if (e < d) { d = e; b = i; } } if (d < 90) s.an[b] = 1 - s.an[b]; },
-    zeig: (g, s) => { let vx = 0, vy = 0; MERKM.forEach((t, i) => { const [a, b] = FV(i); if (s.an[i]) { vx += a; vy += b; } g.pfeil(160, 165, 160 + 105 * a, 165 - 105 * b, { c: s.an[i] ? 'acc' : 'apr2', w: s.an[i] ? 4 : 2 }); g.text(160 + 126 * a, 170 - 126 * b, t, { a: Math.abs(a) < .1 ? 'middle' : a > 0 ? 'start' : 'end', c: s.an[i] ? 'acc' : 'mut', fs: 14, b: s.an[i] }); }); if (Math.hypot(vx, vy) > .05) g.pfeil(160, 165, 160 + 105 * vx, 165 - 105 * vy, { c: 'ink', w: 3 }); const x = Math.max(330, g.W * .45); g.text(x, 40, 'Herausgelesen', { c: 'mut' }); g.balken(MERKM.map((t, i) => { const [a, b] = FV(i), v = Math.max(0, vx * a + vy * b - .35) / .65; return [t, Math.min(1, v), zahl(v, 1), s.an[i] ? 'acc' : 'apr2']; }), { x, y: 54, b: g.W - x, n: 92, h: 40, r: 40 }); },
+    h: 330, s: { an: [1, 0, 0, 0, 0] }, tipp: (s, x, y) => { let b = 0, d = 1e9; for (let i = 0; i < 5; i++) { const [a, c] = FV(i), e = Math.hypot(s.m + s.q * a - x, 165 - s.q * c - y); if (e < d) { d = e; b = i; } } if (d < 90) s.an[b] = 1 - s.an[b]; },
+    zeig: (g, s) => { s.m = g.W < 600 ? 92 : 170; s.q = g.W < 600 ? 62 : 105; let vx = 0, vy = 0; MERKM.forEach((t, i) => { const [a, b] = FV(i); if (s.an[i]) { vx += a; vy += b; } g.pfeil(s.m, 165, s.m + s.q * a, 165 - s.q * b, { c: s.an[i] ? 'acc' : 'apr2', w: s.an[i] ? 4 : 2 }); g.text(s.m + (s.q + 20) * a, 170 - (s.q + 20) * b, t, { a: Math.abs(a) < .1 ? 'middle' : a > 0 ? 'start' : 'end', c: s.an[i] ? 'acc' : 'mut', fs: 14, b: s.an[i] }); }); if (Math.hypot(vx, vy) > .05) g.pfeil(s.m, 165, s.m + s.q * vx, 165 - s.q * vy, { c: 'ink', w: 3 }); const x = g.W < 600 ? 196 : Math.max(350, g.W * .45); g.text(x, 40, 'Herausgelesen', { c: 'mut' }); g.balken(MERKM.map((t, i) => { const [a, b] = FV(i), v = Math.max(0, vx * a + vy * b - .35) / .65; return [t, Math.min(1, v), zahl(v, 1), s.an[i] ? 'acc' : 'apr2']; }), { x, y: 54, b: g.W - x, n: 62, h: 40, r: 36 }); },
     aus: s => { const n = s.an.reduce((a, b) => a + b, 0); return n < 2 ? 'Eine Bedeutung allein lässt sich sauber lesen.' : `${n} gleichzeitig: Die Pfeile überlagern sich, das Lesen wird ungenau.`; },
     ziel: ['Ziel: Finde zwei eingeschaltete Bedeutungen, bei denen eine dritte, **ausgeschaltete** fälschlich aufleuchtet.', s => { let vx = 0, vy = 0; s.an.forEach((q, i) => { if (q) { vx += FV(i)[0]; vy += FV(i)[1]; } }); return s.an.reduce((a, b) => a + b, 0) === 2 && s.an.some((q, i) => !q && vx * FV(i)[0] + vy * FV(i)[1] > .36); }, 'Gefunden. Liegen zwei Richtungen links und rechts einer dritten, zeigt die Summe genau auf diese.']
   },
