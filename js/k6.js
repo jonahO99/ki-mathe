@@ -11,7 +11,7 @@ einheit({
 Blättere durch ein paar Namen. Wie viele Übungen liefert ein Name mit 6 Buchstaben?`,
   fig: {
     h: 400, s: { i: 77 }, knopf: [['Nächster Name', s => { s.i = (s.i + 41) % ORTE.length; }], ['Zufälliger Name', s => { s.i = Math.floor(Math.random() * ORTE.length); }]],
-    zeig: (g, s) => { const w = [...ORTE[s.i]], n = Math.min(w.length, 10), m = Math.min(g.W - 70, 330); g.text(0, 18, 'Das Modell sieht', { c: 'mut' }); g.text(m + 20, 18, 'Richtig wäre', { c: 'mut' }); for (let i = 0; i <= n; i++) { const y = 32 + i * 33; ['·', ...w].slice(0, i + 1).forEach((c, j) => { g.kasten(j * 29, y, 26, 27, { f: 't3' }); g.text(j * 29 + 13, y + 19, c, { a: 'middle' }); }); g.pfeil(m - 12, y + 14, m + 12, y + 14, { c: 'mut', w: 1.5 }); g.kasten(m + 24, y, 26, 27, { f: 't1' }); g.text(m + 37, y + 19, i < w.length ? w[i] : '·', { a: 'middle', b: 1 }); } },
+    zeig: (g, s) => { const w = [...ORTE[s.i]], n = Math.min(w.length, 10), m = Math.min(g.W - 70, 330); g.text(0, 18, 'Das Modell sieht', { c: 'mut' }); g.text(m + 20, 18, g.W < 420 ? 'Richtig' : 'Richtig wäre', { c: 'mut' }); for (let i = 0; i <= n; i++) { const y = 32 + i * 33; ['·', ...w].slice(0, i + 1).forEach((c, j) => { g.kasten(j * 29, y, 26, 27, { f: 't3' }); g.text(j * 29 + 13, y + 19, c, { a: 'middle' }); }); g.pfeil(m - 12, y + 14, m + 12, y + 14, { c: 'mut', w: 1.5 }); g.kasten(m + 24, y, 26, 27, { f: 't1' }); g.text(m + 37, y + 19, i < w.length ? w[i] : '·', { a: 'middle', b: 1 }); } },
     aus: s => `${gross(ORTE[s.i])}: ${ORTE[s.i].length} Buchstaben, <big>${ORTE[s.i].length + 1}</big> Übungen`
   },
   f: r`### Der Plan für dieses Kapitel
@@ -155,7 +155,7 @@ function transponiert(M) {
 }
 function rueckweg(A, B, G) {
   return [mal(G, transponiert(B)), mal(transponiert(A), G)];
-}`, tests: [['transponiert([[1, 2, 3], [4, 5, 6]])', [[1, 4], [2, 5], [3, 6]]], ['rueckweg([[1, 2]], [[3, 0], [1, 4]], [[1, 2]])', [[[3, 9]], [[1, 2], [2, 4]]]]] }, h: ['Spalte j von M ist `M.map(z => z[j])`. Davon brauchst du eine Liste für jedes j.', r`Die Regeln: $\bar A = G B^T$, $\bar B = A^T G$.`], l: 'Mit diesem Baustein hat die App das Training deines Modells programmiert. Den Rest kennst du aus Einheit 14.' }
+}`, tests: [['transponiert([[1, 2, 3], [4, 5, 6]])', [[1, 4], [2, 5], [3, 6]]], ['rueckweg([[1, 2]], [[3, 0], [1, 4]], [[1, 2]])', [[[3, 9]], [[1, 2], [2, 4]]]]] }, h: ['Spalte j von M ist `M.map(z => z[j])`. Davon brauchst du eine Liste für jedes j.', r`Die Regeln: $\bar A = G B^T$, $\bar B = A^T G$.`], l: 'Mit diesem Baustein hat die App das Training deines Modells programmiert. Den Rest kennst du aus Einheit 13.' }
   ]
 });
 
@@ -176,8 +176,8 @@ Beobachte beide Kurven: Beere ist der Verlust auf den Lernnamen, Aprikose der au
 1. Zufälligen Stapel von 32 Namen holen (Einheit 28)
 2. Vorwärts: Logits für jede Stelle (Einheiten 21 bis 26)
 3. Verlust: mittlere Kreuzentropie (Einheit 18)
-4. Rückweg: beginnt mit $\vec p - \vec y$ (Einheit 19), dann rückwärts durch alle Knoten (Einheit 14)
-5. Schritt mit Adam (Einheit 13)
+4. Rückweg: beginnt mit $\vec p - \vec y$ (Einheit 19), dann rückwärts durch alle Knoten (Einheit 13)
+5. Schritt mit Adam (Einheit 14)
 
 ### Was die Kurven erzählen
 
@@ -275,7 +275,7 @@ Das Modell hat keinen Plan für das ganze Wort. Es entscheidet bei jedem Schritt
 
 Die letzte Zeile ist die wichtigste. Wie aus demselben Ziel ein Modell wird, das übersetzen, rechnen und programmieren kann, ist das Thema des nächsten Kapitels.`.replace(/~~~/g, '```'),
   her: [
-    [r`Das Modell schreibt „Neu“. Warum folgt so oft „-stadt“ oder „-burg“, obwohl niemand ihm Wortteile beigebracht hat?`, r`In den Lernnamen folgt auf „Neu“ oft „s“ oder „b“. Attention gibt dem Modell Zugriff auf alle drei Buchstaben und nicht nur auf das „u“. Nach „Neus“ ist „t“ dann fast sicher. Die Wortteile entstehen als Kette aus lauter wahrscheinlichen nächsten Schritten.`],
+    [r`Das Modell schreibt „Neu“. Warum folgt so oft „-stadt“ oder „-markt“, obwohl niemand ihm Wortteile beigebracht hat?`, r`In den Lernnamen folgt auf „Neu“ oft „s“ oder „m“. Attention gibt dem Modell Zugriff auf alle drei Buchstaben und nicht nur auf das „u“. Nach „Neus“ ist „t“ dann fast sicher. Die Wortteile entstehen als Kette aus lauter wahrscheinlichen nächsten Schritten.`],
     [r`Warum ist es ein gutes Zeichen, dass **neue** Namen entstehen?`, r`Ein reiner Speicher könnte nur Namen aus der Liste ausgeben. Dein Modell gibt auch ungesehenen Folgen eine sinnvolle Wahrscheinlichkeit, es **verallgemeinert**. Trainiere es in Einheit 30 auf 2000 Schritte weiter und zähl hier, wie viele Namen dann noch neu sind.`],
     [r`Kann ein solches Modell „lügen“?`, r`Es behauptet, „Herzbergen“ klinge nach einem deutschen Ort. Ob es ihn gibt, kommt in seinem Trainingsziel gar nicht vor. Genau das ist der Ursprung von **Halluzinationen** bei großen Modellen: Belohnt wird zunächst nur, was wahrscheinlich klingt.`]
   ],

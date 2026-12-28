@@ -15,12 +15,14 @@ function T(t) {
     .replace(/`([^`\n]+)`/g, (_, c) => weg(`<code>${c.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</code>`))
     .replace(/\$\$([\s\S]+?)\$\$/g, (_, c) => weg(tex(c, true)))
     .replace(/\$([^$\n]+)\$/g, (_, c) => weg(tex(c, false)))
-    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/(^|[\s(])\*([^*\n]+)\*(?=[\s),.:]|$)/g, '$1<em>$2</em>');
   return t.split(/\n\s*\n/).map(b => {
     b = b.trim();
     if (/^### /.test(b)) return `<h3>${b.slice(4)}</h3>`;
     if (/^- /.test(b)) return `<ul>${b.split(/\n- |^- /).filter(Boolean).map(x => `<li>${x}</li>`).join('')}</ul>`;
-    if (/^\|/.test(b)) { const z = b.split('\n').map(x => x.replace(/^\||\|$/g, '').split('|').map(y => y.trim())); return `<div class="tab"><table><tr>${z[0].map(x => `<th>${x}</th>`).join('')}</tr>${z.slice(1).map(x => `<tr>${x.map(y => `<td>${y}</td>`).join('')}</tr>`).join('')}</table></div>`; }
+    if (/^1\. /.test(b)) return `<ol>${b.split(/\n\d+\. |^1\. /).filter(Boolean).map(x => `<li>${x}</li>`).join('')}</ol>`;
+    if (/^\|/.test(b)) { const z = b.split('\n').map(x => x.replace(/^\||\|$/g, '').split('|').map(y => y.trim())).filter(x => !x.every(y => /^-+$/.test(y))); return `<div class="tab"><table><tr>${z[0].map(x => `<th>${x}</th>`).join('')}</tr>${z.slice(1).map(x => `<tr>${x.map(y => `<td>${y}</td>`).join('')}</tr>`).join('')}</table></div>`; }
     if (/^\u0001\d+\u0002$/.test(b) && /^<pre|katex-display/.test(teile[+b.slice(1, -1)])) return b;
     return `<p>${b.replace(/\n/g, ' ')}</p>`;
   }).join('').replace(/\u0001(\d+)\u0002/g, (_, i) => teile[i]);

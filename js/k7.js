@@ -38,7 +38,7 @@ $$L(N, D) = 1{,}82 + \frac{482}{N^{0{,}348}} + \frac{2085}{D^{0{,}366}}$$
 Interessant daran: Die Formel im ursprünglichen Aufsatz hätte etwa 70 statt 20 Tokens pro Parameter empfohlen, sie passte nicht zur eigenen Faustregel. Auch berühmte Arbeiten muss man nachrechnen. Die 1,82 ist die geschätzte Untergrenze, also etwa die Entropie der Sprache aus Einheit 30.`,
   her: [
     [r`Woher kommt die 6 in $C = 6ND$? Denk an ein einziges Gewicht und ein einziges Token.`, r`Vorwärts wird jedes Gewicht einmal multipliziert und das Ergebnis einmal addiert: 2 Schritte. Der Rückweg braucht zwei solche Matrixmultiplikationen, nämlich $\bar A = \bar C B^T$ und $\bar B = A^T \bar C$ (Einheit 29): 4 Schritte. Zusammen 6 pro Gewicht und Token.`],
-    [r`Wie viel bringt zehnmal größer? Nimm $L \propto N^{-0{,}076}$.`, r`$$\frac{L(10N)}{L(N)} = 10^{-0{,}076} \approx 0{,}84$$
+    [r`Wie viel bringt zehnmal größer? Nimm $L \propto N^{-0{,}076}$. (Das Zeichen $\propto$ heißt „proportional zu“.)`, r`$$\frac{L(10N)}{L(N)} = 10^{-0{,}076} \approx 0{,}84$$
 
 Zehnfache Größe senkt den Verlust um 16 %. Das klingt nach wenig. Aber es geht verlässlich immer weiter, und schon kleine Fortschritte im Verlust können bedeuten, dass eine Fähigkeit plötzlich funktioniert.`],
     [r`Finde das beste $N$ für festes $C$. Setz $D = \frac{C}{6N}$ ein und leite $\frac{a}{N^{\alpha}} + \frac{b}{D^{\beta}}$ nach $N$ ab. Was gilt am Minimum?`, r`Mit $D = \frac{C}{6N}$ ist $D^{-\beta} = \left(\frac{6N}{C}\right)^{\beta}$. Ableitung gleich null:
@@ -137,7 +137,7 @@ $t$ läuft von 0 bis 1. Auch das kleine Netz im Dokumentenscanner Flauve benutzt
 Webseiten, Bücher, Code, wissenschaftliche Texte. Vorher wird aufwendig aussortiert: Doppeltes, Werbemüll, Kaputtes. Die Auswahl der Daten gilt als eines der bestgehüteten Geheimnisse der Branche.`,
   her: [
     [r`Warum lernt ein Modell **Fakten**, wenn es nur Wörter vorhersagt?`, r`„Die Hauptstadt von Portugal ist …“ Um hier eine kleine Kreuzentropie zu erreichen, muss das Modell „Lissabon“ wissen. Das Gleiche gilt für Rechenaufgaben, Schachzüge und den Schluss eines Krimis. Wissen, das bei der Vorhersage hilft, wird vom Gradienten belohnt.`],
-    [r`Warum schadet eine große Lernrate gerade **am Anfang**? Denk an Adam (Einheit 13).`, r`Adam teilt durch die Wurzel des laufenden Mittels der quadrierten Gradienten. In den ersten Schritten beruht dieses Mittel auf ganz wenigen Stapeln und ist unzuverlässig. Dazu sind die Gradienten eines zufälligen Netzes groß und ändern sich schnell. Kleine Schritte überbrücken diese Phase.`],
+    [r`Warum schadet eine große Lernrate gerade **am Anfang**? Denk an Adam (Einheit 14).`, r`Adam teilt durch die Wurzel des laufenden Mittels der quadrierten Gradienten. In den ersten Schritten beruht dieses Mittel auf ganz wenigen Stapeln und ist unzuverlässig. Dazu sind die Gradienten eines zufälligen Netzes groß und ändern sich schnell. Kleine Schritte überbrücken diese Phase.`],
     [r`Und warum am Ende so klein?`, r`Jeder Stapel zeigt in eine etwas andere Richtung (Einheit 28). Mit fester Schrittweite zittert man um das Minimum herum, und zwar umso weiter, je größer $\eta$ ist. Werden die Schritte kleiner, beruhigt sich das Zittern und man sinkt auf den Grund.`]
   ],
   merk: [['Lernratenplan', r`\eta_{\max} \cdot \tfrac12\left(1 + \cos \pi t\right)`, 'Erst aufwärmen, dann als halbe Kosinuswelle ausklingen.']],
@@ -165,7 +165,7 @@ Lass schreiben. **Beere** ist neue Arbeit, blass ist schon Erledigtes. Schalte d
   fig: {
     h: 330, s: { n: 4, c: 1 }, ctl: [['n', 'Geschriebene Tokens', 1, 16, 1]], knopf: [['Speicher an oder aus', s => { s.c = 1 - s.c; }]],
     zeig: (g, s) => { const b = 20; for (let i = 0; i < s.n; i++) for (let j = 0; j <= i; j++) g.kasten(j * b, i * b, b - 2, b - 2, { f: !s.c || i === s.n - 1 ? 'acc' : 'apr2', o: !s.c || i === s.n - 1 ? 1 : .35 }); const x = 16 * b + 24; if (g.W - x > 150) { g.text(x, 30, 'Arbeit für dieses Token', { c: 'mut' }); g.text(x, 58, zahl(s.c ? s.n : s.n * (s.n + 1) / 2, 0) + ' Blicke', { fs: 22, se: 1, c: 'acc' }); g.text(x, 104, 'Summe bisher', { c: 'mut' }); let S = 0; for (let i = 1; i <= s.n; i++) S += s.c ? i : i * (i + 1) / 2; g.text(x, 132, zahl(S, 0) + ' Blicke', { fs: 22, se: 1 }); } },
-    aus: s => s.c ? 'Speicher an: nur die letzte Zeile ist neu.' : 'Speicher aus: Bei jedem Token wird alles neu berechnet.'
+    aus: s => { let S = 0; for (let i = 1; i <= s.n; i++) S += s.c ? i : i * (i + 1) / 2; return (s.c ? 'Speicher an: Nur die letzte Zeile ist neu.' : 'Speicher aus: Bei jedem Token wird alles neu berechnet.') + ` Summe aller Blicke: <big>${S}</big>`; }
   },
   f: r`Dank der Kausalmaske (Einheit 24) hängen die Keys und Values früherer Tokens nie von späteren ab. Also bewahrt man sie auf. Für ein neues Token braucht man dann nur:
 
@@ -290,7 +290,7 @@ $$L = \text{KL}\big(\vec p_{\text{Lehrer}} \,\|\, \vec p_{\text{Schüler}}\big)$
 
 „Die Katze liegt auf der Matte (53 %), Couch (32 %), Bank (13 %)“ verrät viel mehr als nur „Matte“. Oft erhöht man dabei die Temperatur, damit auch die kleinen Chancen sichtbar werden.`,
   her: [
-    [r`Woher kommt $\frac{\Delta}{\sqrt{12}}$? Der Rundungsfehler $x$ liegt gleichmäßig verteilt zwischen $-\frac\Delta2$ und $\frac\Delta2$. Berechne den Mittelwert von $x^2$ mit einem Integral.`, r`$$\frac1\Delta \int_{-\Delta/2}^{\Delta/2} x^2 \,dx = \frac1\Delta \left[\frac{x^3}{3}\right]_{-\Delta/2}^{\Delta/2} = \frac1\Delta \cdot \frac{2}{3} \cdot \frac{\Delta^3}{8} = \frac{\Delta^2}{12}$$
+    [r`Woher kommt $\frac{\Delta}{\sqrt{12}}$? Der Rundungsfehler $x$ liegt gleichmäßig verteilt zwischen $-\frac\Delta2$ und $\frac\Delta2$. Berechne den Mittelwert von $x^2$ mit einem Integral, also mit der Fläche unter $x^2$. (Integrieren ist die Umkehrung des Ableitens: Aus $x^2$ wird $\frac{x^3}{3}$.)`, r`$$\frac1\Delta \int_{-\Delta/2}^{\Delta/2} x^2 \,dx = \frac1\Delta \left[\frac{x^3}{3}\right]_{-\Delta/2}^{\Delta/2} = \frac1\Delta \cdot \frac{2}{3} \cdot \frac{\Delta^3}{8} = \frac{\Delta^2}{12}$$
 
 Die Wurzel daraus ist der typische Fehler $\frac{\Delta}{\sqrt{12}} \approx 0{,}29\,\Delta$.`],
     [r`Wie heben sich Fehler auf? In einem Skalarprodukt aus $d$ Summanden hat jeder einen zufälligen Fehler der Größe $f$.`, r`Varianzen addieren sich (Einheit 23), also wächst der Gesamtfehler nur mit $\sqrt d \cdot f$ und nicht mit $d \cdot f$. Zeigen alle echten Beiträge in dieselbe Richtung, wächst das Signal dagegen mit $d$. Je breiter das Netz, desto unempfindlicher ist es gegen Rundung.`],

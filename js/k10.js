@@ -12,8 +12,8 @@ einheit({
 Tipp auf ein Feld, um zu sehen, **wofür** der Baustein dort gebraucht wird. Welche Spalten sind bei allen dunkel?`,
   fig: {
     h: 400, s: { i: 1, j: 2 }, tipp: (s, x, y) => { const j = Math.floor((x - s.x) / s.b), i = Math.floor((y - 120) / 39); if (i >= 0 && i < 7 && j >= 0 && j < 9) { s.i = i; s.j = j; } },
-    zeig: (g, s) => { const x = s.x = 104, b = s.b = Math.min(80, (g.W - 108) / 9); LKB.forEach((t, j) => g.roh(`<text transform="translate(${x + j * b + b / 2 + 4},112) rotate(-52)" style="font-size:${g.W < 560 ? 12 : 14}px;fill:${j === s.j ? 'var(--acc)' : 'var(--ink)'}">${t}</text>`)); LK.forEach((z, i) => { g.text(0, 144 + i * 39, LKS[i], { c: i === s.i ? 'acc' : 'ink', b: i === s.i }); z.forEach((v, j) => g.roh(`<rect x="${x + j * b}" y="${120 + i * 39}" width="${b - 3}" height="36" rx="5" fill="${v === 1 ? 'var(--acc)' : v ? 'var(--apr2)' : 'var(--line)'}" fill-opacity="${v ? 1 : .55}"${i === s.i && j === s.j ? ' stroke="var(--ink)" stroke-width="2.5"' : ''}/>`)); }); },
-    aus: s => `<b>${LKS[s.i]}, ${LKB[s.j]}:</b> ${LK[s.i][s.j] ? LKT[s.i + ',' + s.j] || ['So lernen sie alle: Verlust ableiten, kleiner Schritt bergab (Einheiten 2 und 13).', 'Damit der Gradient durch viele Schichten kommt (Einheit 26).'][s.j] : 'Gehört hier nicht zum üblichen Bauplan.'}`
+    zeig: (g, s) => { const x = s.x = 104, b = s.b = Math.min(80, (g.W - 140) / 9); LKB.forEach((t, j) => g.roh(`<text transform="translate(${x + j * b + b / 2 + 4},112) rotate(-52)" style="font-size:${g.W < 560 ? 12 : 14}px;fill:${j === s.j ? 'var(--acc)' : 'var(--ink)'}">${t}</text>`)); LK.forEach((z, i) => { g.text(0, 144 + i * 39, LKS[i], { c: i === s.i ? 'acc' : 'ink', b: i === s.i }); z.forEach((v, j) => g.roh(`<rect x="${x + j * b}" y="${120 + i * 39}" width="${b - 3}" height="36" rx="5" fill="${v === 1 ? 'var(--acc)' : v ? 'var(--apr2)' : 'var(--line)'}" fill-opacity="${v ? 1 : .55}"${i === s.i && j === s.j ? ' stroke="var(--ink)" stroke-width="2.5"' : ''}/>`)); }); },
+    aus: s => `<b>${LKS[s.i]}, ${LKB[s.j]}:</b> ${LK[s.i][s.j] ? LKT[s.i + ',' + s.j] || ['So lernen sie alle: Verlust ableiten, kleiner Schritt bergab (Einheiten 3 und 14).', 'Damit der Gradient durch viele Schichten kommt (Einheit 26).'][s.j] : 'Gehört hier nicht zum üblichen Bauplan.'}`
   },
   f: r`Jede dieser KIs lässt sich mit **vier Fragen** beschreiben. Damit kannst du auch jede neue einordnen.
 
@@ -35,7 +35,7 @@ Der Rest ist überall gleich:
 
 $$\vec w \leftarrow \vec w - \eta\, \nabla L$$
 
-Mit dieser Zeile hat Einheit 2 begonnen, mit 2 Parametern. Bei den größten Modellen sind es Hunderte Milliarden, aber es ist dieselbe Zeile.`,
+Mit dieser Zeile ging es in Einheit 4 los, mit zwei Parametern. Bei den größten Modellen sind es Hunderte Milliarden, aber es ist dieselbe Zeile.`,
   her: [
     [r`Jemand will aus Röntgenbildern vorhersagen, wie alt ein Mensch ist. Beantworte die vier Fragen.`, r`**Hinein** ein Bild, **heraus** eine Zahl. **Aufbau:** Faltung oder, mit sehr vielen Bildern, ein Vision Transformer. **Belohnung:** quadratischer Fehler, denn 60 statt 61 ist fast richtig. **Daten:** Aufnahmen mit bekanntem Alter. Eine wichtige fünfte Frage: Dürfen diese Daten überhaupt benutzt werden, und sind alle Gruppen von Menschen darin vertreten?`],
     [r`Quadratischer Fehler und Kreuzentropie wirken ganz verschieden. Zeige, dass beide aus **einem** Gedanken folgen: Mach die beobachteten Daten möglichst wahrscheinlich. Nimm für Zahlen eine Normalverteilung $p(y) \propto e^{-(y - \hat y)^2 / (2s^2)}$.`, r`$$-\ln p(y) = \frac{(y - \hat y)^2}{2 s^2} + \text{const}$$

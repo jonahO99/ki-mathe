@@ -78,7 +78,7 @@ Dreh am Regler, bis alle Quadrate zusammen möglichst wenig Fläche haben. Achte
     h: 360, x: [0, 9], y: [0, 7.4], s: { w: .5 }, ctl: [['w', 'Steigung w', 0, 2, .01]],
     zeig: (g, s) => { g.achsen('x', 'y'); PKT.forEach(([x, y]) => { const d = g.Y(s.w * x) - g.Y(y), a = Math.abs(d); g.roh(`<rect x="${g.X(x)}" y="${Math.min(g.Y(y), g.Y(s.w * x))}" width="${a}" height="${a}" fill="var(--t1)" stroke="var(--apr)"/>`); }); g.kurve(x => s.w * x, { von: [0, 6] }); PKT.forEach(([x, y]) => g.pt(x, y)); },
     aus: s => `Mittlerer quadratischer Fehler <big>${zahl(PKT.reduce((a, [x, y]) => a + (s.w * x - y) ** 2, 0) / 5, 3)}</big>`,
-    ziel: ['Ziel: Fehler unter 0,14', s => PKT.reduce((a, [x, y]) => a + (s.w * x - y) ** 2, 0) / 5 < .14, 'Geschafft. Ganz auf null geht es nicht, weil die Punkte nicht auf einer Geraden liegen.']
+    ziel: ['Ziel: Fehler unter 0,17', s => PKT.reduce((a, [x, y]) => a + (s.w * x - y) ** 2, 0) / 5 < .17, 'Geschafft. Ganz auf null geht es nicht, weil die Punkte nicht auf einer Geraden liegen.']
   },
   f: r`Für jeden Datenpunkt vergleichst du die Vorhersage $\hat y_i$ („y Dach“) mit der Wahrheit $y_i$. Dann quadrierst du und bildest den Mittelwert:
 
@@ -170,7 +170,7 @@ einheit({
 
 Zieh den Punkt an verschiedene Stellen. Der Pfeil zeigt die Richtung, in die es am steilsten **bergab** geht. In welchem Winkel steht er zu den Höhenlinien? Lass dann den Punkt laufen.`,
   fig: {
-    h: 400, x: [-4, 5], y: [-3, 2.4], s: { w: -3, b: 1.4, P: [[-3, 1.4]], e: .1 }, ctl: [['e', 'Lernrate η', .02, .6, .02]],
+    h: 400, gleich: 1, x: [-4, 5], y: [-3, 2.4], s: { w: -3, b: 1.4, P: [[-3, 1.4]], e: .1 }, ctl: [['e', 'Lernrate η', .02, .6, .02]],
     zieh: [[s => [s.w, s.b], (s, x, y) => { s.w = x; s.b = y; s.P = [[x, y]]; }]],
     lauf: ['Laufen lassen', s => { if ((s.t = (s.t || 0) + 1) % 4) return; s.w -= s.e * (s.w - 1); s.b = Math.max(-9, Math.min(9, s.b - s.e * 3.2 * (s.b + .5))); s.P.push([s.w, s.b]); return s.P.length < 90 && TAL(s.w, s.b) > .0004; }], knopf: [['Zurücksetzen', s => { s.w = -3; s.b = 1.4; s.P = [[-3, 1.4]]; }]],
     zeig: (g, s) => { [.15, .6, 1.4, 2.6, 4.2, 6.4, 9, 13].reverse().forEach((c, i) => { const P = []; for (let k = 0; k <= 72; k++) { const t = k / 72 * 2 * Math.PI; P.push([1 + Math.sqrt(2 * c) * Math.cos(t), -.5 + Math.sqrt(c / 1.6) * Math.sin(t)]); } g.weg(P, { zu: 1, c: 'apr2', w: 1.4 }); }); g.pt(1, -.5, { c: 'ink', r: 4 }); g.text(1, -.5, 'Tal', { dx: 9, dy: 5 }); g.weg(s.P, { c: 'acc', w: 2 }); s.P.slice(0, -1).forEach(q => g.pt(...q, { r: 3, c: 'acc', s: 'no' })); const gw = s.w - 1, gb = 3.2 * (s.b + .5), l = Math.hypot(gw, gb); if (l > .1) g.pfeil(s.w, s.b, s.w - gw * .28, s.b - gb * .28, { c: 'ink' }); g.pt(s.w, s.b, { c: 'acc', r: 11, s: 'no' }); g.text(5, -3, 'w', { a: 'end', dy: 22, c: 'mut' }); g.text(-4, 2.4, 'b', { dx: -20, dy: 12, c: 'mut' }); },
@@ -184,7 +184,7 @@ Alle zusammen, als Liste geschrieben, heißen **Gradient**:
 
 $$\nabla E = \left(\frac{\partial E}{\partial w};\ \frac{\partial E}{\partial b}\right)$$
 
-Der Gradient zeigt in die Richtung des steilsten Anstiegs. Also gehst du dagegen, für alle Regler im selben Moment:
+Der Gradient zeigt in die Richtung des steilsten Anstiegs. Er steht immer **senkrecht** auf den Höhenlinien, denn entlang einer Höhenlinie ändert sich der Fehler gar nicht. Also gehst du dagegen, für alle Regler im selben Moment:
 
 $$w \leftarrow w - \eta\,\frac{\partial E}{\partial w} \qquad b \leftarrow b - \eta\,\frac{\partial E}{\partial b}$$
 
@@ -193,7 +193,7 @@ Bei einem Sprachmodell ist diese Liste viele Milliarden Zahlen lang. Die Rechnun
     [r`Zum Warmwerden: $E(w, b) = w^2 b + 3b$. Wie lauten die beiden partiellen Ableitungen?`, r`Nach $w$: $b$ ist eine feste Zahl, also $\frac{\partial E}{\partial w} = 2wb$. Der Teil $3b$ enthält kein $w$ und fällt weg.
 
 Nach $b$: $w^2$ ist fest, also $\frac{\partial E}{\partial b} = w^2 + 3$.`],
-    [r`Jetzt das Neuron aus Einheit 1. Zuerst brauchst du die Ableitung der S-Kurve $\sigma(z) = (1 + e^{-z})^{-1}$. Kettenregel!`, r`Äußere Funktion $u^{-1}$, innere $u = 1 + e^{-z}$ mit $u' = -e^{-z}$:
+    [r`Jetzt das Neuron aus Einheit 1. Zuerst brauchst du die Ableitung der S-Kurve $\sigma(z) = (1 + e^{-z})^{-1}$. Kettenregel! (Vorweg aus Einheit 15: $e^x$ ist seine eigene Ableitung.)`, r`Äußere Funktion $u^{-1}$, innere $u = 1 + e^{-z}$ mit $u' = -e^{-z}$:
 
 $$\sigma'(z) = -u^{-2} \cdot (-e^{-z}) = \frac{e^{-z}}{(1+e^{-z})^2}$$
 

@@ -72,7 +72,7 @@ $$\vec x = E_{7214}$$
 
 Mehr passiert nicht. Die Karte oben hat $d = 2$, echte Modelle haben Tausende Richtungen. Die Zahlen darin sind Parameter und starten zufällig. Erst das Training rückt verwandte Wörter zusammen.
 
-Ähnlichkeit misst man oft mit dem Kosinus aus Einheit 5:
+Ähnlichkeit misst man oft mit dem Kosinus aus Einheit 6:
 
 $$\cos\varphi = \frac{\vec a \cdot \vec b}{|\vec a|\,|\vec b|}$$
 
@@ -110,7 +110,7 @@ einheit({
 Lass es dann neue Ortsnamen erfinden. Was machen sie falsch?`,
   fig: {
     h: 412, s: { a: 3, w: [] }, knopf: [['Drei Namen erfinden', s => { s.w = [1, 2, 3].map(() => gross(bigrammName())); }]], tipp: (s, x, y) => { const i = Math.floor((y - 4) / 13); if (i >= 0 && i < 31) s.a = i; },
-    zeig: (g, s) => { const Z = bigramm(), b = Math.min(13, (g.W * .62 - 20) / 31); Z.forEach((z, i) => { const S = Math.max(1, z.reduce((x, y) => x + y, 0)); z.forEach((v, j) => { if (v) g.roh(`<rect x="${20 + j * b}" y="${4 + i * 13}" width="${b - 1}" height="12" fill="rgba(176,35,79,${Math.min(1, .08 + 1.6 * v / S).toFixed(2)})"/>`); }); g.text(8, 14 + i * 13, ABC[i], { a: 'middle', fs: 11, c: i === s.a ? 'acc' : 'mut', b: i === s.a }); }); g.roh(`<rect x="19" y="${3 + s.a * 13}" width="${31 * b + 1}" height="14" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`); const z = Z[s.a], S = z.reduce((x, y) => x + y, 0) || 1, x0 = 20 + 31 * b + 24; g.text(x0, 18, `Nach „${ABC[s.a]}“ kommt`, { b: 1 }); z.map((v, i) => [v, i]).sort((p, q) => q[0] - p[0]).slice(0, 6).forEach(([v, i], n) => g.text(x0, 46 + n * 24, `${ABC[i]}  ${zahl(100 * v / S, 0)} %`, { c: n ? 'ink' : 'acc' })); s.w.forEach((w, i) => g.text(x0, 226 + i * 30, w, { fs: 19, se: 1 })); }
+    zeig: (g, s) => { const Z = bigramm(), b = Math.min(13, (g.W * .62 - 20) / 31); Z.forEach((z, i) => { const S = Math.max(1, z.reduce((x, y) => x + y, 0)); z.forEach((v, j) => { if (v) g.roh(`<rect x="${20 + j * b}" y="${4 + i * 13}" width="${b - 1}" height="12" fill="rgba(176,35,79,${Math.min(1, .08 + 1.6 * v / S).toFixed(2)})"/>`); }); g.text(8, 14 + i * 13, ABC[i], { a: 'middle', fs: 11, c: i === s.a ? 'acc' : 'mut', b: i === s.a }); }); g.roh(`<rect x="19" y="${3 + s.a * 13}" width="${31 * b + 1}" height="14" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`); const z = Z[s.a], S = z.reduce((x, y) => x + y, 0) || 1, x0 = 20 + 31 * b + 24; g.text(x0, 18, g.W < 500 ? `„${ABC[s.a]}“, dann` : `Nach „${ABC[s.a]}“ kommt`, { b: 1 }); z.map((v, i) => [v, i]).sort((p, q) => q[0] - p[0]).slice(0, 6).forEach(([v, i], n) => g.text(x0, 46 + n * 24, `${ABC[i]}  ${zahl(100 * v / S, 0)} %`, { c: n ? 'ink' : 'acc' })); s.w.forEach((w, i) => g.text(x0, 226 + i * 30, w, { fs: g.W < 500 ? 13 : 19, se: 1 })); }
   },
   f: r`Ein **Bigramm-Modell** schätzt das nächste Zeichen nur aus dem letzten:
 
@@ -207,7 +207,7 @@ $$\text{Attention}(Q, K, V) = \text{softmax}\!\left(\frac{Q K^T}{\sqrt{d_k}}\rig
 
 $K^T$ ist $K$ mit vertauschten Zeilen und Spalten. $d_k$ ist die Länge von $\vec q$ und $\vec k$. Diese Zeile ist die berühmteste Formel der modernen KI. Du kennst jetzt jedes Zeichen darin.`,
   her: [
-    [r`Warum steht in $Q K^T$ an Stelle $(i, j)$ gerade $\vec q_i \cdot \vec k_j$?`, r`Matrixmultiplikation heißt „Zeile mal Spalte“ (Einheit 6). Zeile $i$ von $Q$ ist $\vec q_i$. Spalte $j$ von $K^T$ ist Zeile $j$ von $K$, also $\vec k_j$. Fertig. Bei $n$ Tokens entsteht eine Tafel mit $n \times n$ Punkten.`],
+    [r`Warum steht in $Q K^T$ an Stelle $(i, j)$ gerade $\vec q_i \cdot \vec k_j$?`, r`Matrixmultiplikation heißt „Zeile mal Spalte“ (Einheit 8). Zeile $i$ von $Q$ ist $\vec q_i$. Spalte $j$ von $K^T$ ist Zeile $j$ von $K$, also $\vec k_j$. Fertig. Bei $n$ Tokens entsteht eine Tafel mit $n \times n$ Punkten.`],
     [r`Wozu das $\sqrt{d_k}$? Nimm an, alle Einträge von $\vec q$ und $\vec k$ sind zufällig, mit Mittelwert 0 und Varianz 1. Wie groß ist die Varianz von $\vec q \cdot \vec k$?`, r`Varianz ist der mittlere quadrierte Abstand vom Mittelwert. Jeder Summand $q_l k_l$ hat Mittelwert 0 und Varianz $1 \cdot 1 = 1$. Bei unabhängigen Summanden addieren sich die Varianzen:
 
 $$\text{Var}(\vec q \cdot \vec k) = d_k$$
@@ -260,7 +260,7 @@ Der erste Fall ist genau $\sigma' = \sigma(1 - \sigma)$ aus Kapitel 1. Der zweit
 });
 
 const SATZ = ['Lena', 'gab', 'Tom', 'ihr', 'Buch'];
-const KOPF = [[[2, 0, 0, 0, 0], [1.5, 1.5, 0, 0, 0], [0, 2.4, 1, 0, 0], [0, .4, 2.6, .5, 0], [0, 0, .3, 2.8, .6]], [[2, .5, .5, 1, .5], [2.6, .3, 2, .2, 1], [1.8, .2, 1.4, 0, 0], [3.4, 0, 1.6, .2, 0], [2.7, 1, 1.2, .6, .4]]];
+const KOPF = [[[2, 0, 0, 0, 0], [2.8, .4, 0, 0, 0], [0, 2.4, 1, 0, 0], [0, .4, 2.6, .5, 0], [0, 0, .3, 2.8, .6]], [[2, .5, .5, 1, .5], [2.6, .3, 2, .2, 1], [1.8, .2, 1.4, 0, 0], [3.4, 0, 1.6, .2, 0], [2.7, 1, 1.2, .6, .4]]];
 einheit({
   t: 'Maske und mehrere Köpfe', kurz: 'Maske und Köpfe', l: 'Nicht in die Zukunft schauen. Und mehrere Fragen gleichzeitig stellen.',
   p: r`Die Tafel zeigt: Welche **Zeile** (ein Wort) schaut wie stark auf welche **Spalte**? Schalte zwischen zwei Köpfen um. Der eine sucht das Wort direkt davor, der andere sucht, **wer** gemeint ist.
@@ -338,7 +338,7 @@ $$\begin{pmatrix} \cos m\theta & -\sin m\theta \\ \sin m\theta & \cos m\theta \e
 
 Jedes Paar hat ein eigenes Tempo $\theta$: schnelle Zeiger für die Nähe, langsame für weite Entfernungen, wie Sekunden-, Minuten- und Stundenzeiger.`,
   her: [
-    [r`Beginne mit dem Bild: $\vec q$ hat den Winkel $\alpha$ und die Länge $|\vec q|$, $\vec k$ den Winkel $\beta$. Wie groß ist $\vec q \cdot \vec k$? (Einheit 5)`, r`$$\vec q \cdot \vec k = |\vec q|\,|\vec k| \cos(\beta - \alpha)$$
+    [r`Beginne mit dem Bild: $\vec q$ hat den Winkel $\alpha$ und die Länge $|\vec q|$, $\vec k$ den Winkel $\beta$. Wie groß ist $\vec q \cdot \vec k$? (Einheit 6)`, r`$$\vec q \cdot \vec k = |\vec q|\,|\vec k| \cos(\beta - \alpha)$$
 
 Es zählt nur der Winkel **zwischen** beiden.`],
     [r`Jetzt dreht sich $\vec q$ um $m\theta$ und $\vec k$ um $n\theta$. Was wird daraus?`, r`Die Längen bleiben, die Winkel werden $\alpha + m\theta$ und $\beta + n\theta$:
@@ -371,7 +371,7 @@ einheit({
 Finde heraus: Was wirkt stärker, doppelte Breite oder doppelt so viele Blöcke?`,
   fig: {
     h: 400, s: { d: 768, n: 12 }, ctl: [['d', 'Breite d', 64, 4096, 64], ['n', 'Blöcke', 1, 96, 1]],
-    zeig: (g, s) => { const m = g.W < 560 ? g.W * .28 : g.W * .3, B = Math.min(230, g.W * .5); const K = (y, h, t, f) => { g.kasten(m - B / 2, y, B, h, { f }); g.text(m, y + h / 2 + 5, t, { a: 'middle' }); }; g.linie(m, 4, m, 396, { c: 'line', w: 3 }); K(6, 36, 'Logits, Softmax', 't4'); g.roh(`<rect x="${m - B / 2 - 14}" y="64" width="${B + 28}" height="246" rx="14" fill="none" stroke="var(--mut)" stroke-dasharray="4 5"/>`); K(92, 40, 'MLP: nachdenken', 't1'); g.text(m, 82, '⊕', { a: 'middle', fs: 18, c: 'acc' }); K(142, 28, 'Norm', 't3'); K(220, 40, 'Attention: schauen', 't2'); g.text(m, 210, '⊕', { a: 'middle', fs: 18, c: 'acc' }); K(270, 28, 'Norm', 't3'); K(346, 40, 'Embedding', 't4'); const x = m + B / 2 + 36, z = (t, y, v) => { g.text(x, y, t, { c: 'mut', fs: 13 }); g.text(x, y + 24, zahl(v / 1e6, v < 1e8 ? 1 : 0) + ' Mio.', { fs: 18 }); }; z('MLP', 104, 8 * s.d * s.d * s.n); z('Attention', 224, 4 * s.d * s.d * s.n); z('Embedding (50 000 Tokens)', 350, 5e4 * s.d); g.text(x, 186, `${s.n} Blöcke übereinander`, { c: 'acc', fs: 14 }); },
+    zeig: (g, s) => { const m = g.W < 560 ? g.W * .28 : g.W * .3, B = Math.min(230, g.W * .5); const K = (y, h, t, f) => { g.kasten(m - B / 2, y, B, h, { f }); g.text(m, y + h / 2 + 5, t, { a: 'middle' }); }; g.linie(m, 4, m, 396, { c: 'line', w: 3 }); K(6, 36, 'Logits, Softmax', 't4'); g.roh(`<rect x="${m - B / 2 - 14}" y="64" width="${B + 28}" height="246" rx="14" fill="none" stroke="var(--mut)" stroke-dasharray="4 5"/>`); K(92, 40, 'MLP: nachdenken', 't1'); g.text(m, 82, '⊕', { a: 'middle', fs: 18, c: 'acc' }); K(142, 28, 'Norm', 't3'); K(220, 40, 'Attention: schauen', 't2'); g.text(m, 210, '⊕', { a: 'middle', fs: 18, c: 'acc' }); K(270, 28, 'Norm', 't3'); K(346, 40, 'Embedding', 't4'); const x = m + B / 2 + 36, z = (t, y, v) => { g.text(x, y, t, { c: 'mut', fs: 13 }); g.text(x, y + 24, zahl(v / 1e6, v < 1e8 ? 1 : 0) + ' Mio.', { fs: 18 }); }; z('MLP', 104, 8 * s.d * s.d * s.n); z('Attention', 224, 4 * s.d * s.d * s.n); z(g.W < 500 ? 'Embedding' : 'Embedding (50 000 Tokens)', 350, 5e4 * s.d); g.text(x, 186, g.W < 500 ? `${s.n} Blöcke` : `${s.n} Blöcke übereinander`, { c: 'acc', fs: 14 }); },
     aus: s => { const p = 12 * s.d * s.d * s.n + 5e4 * s.d; return `zusammen <big>${p >= 1e9 ? zahl(p / 1e9, 1) + ' Milliarden' : zahl(p / 1e6, 0) + ' Millionen'}</big> Parameter`; },
     ziel: ['Ziel: Bau GPT-3 nach. Es hat etwa 175 Milliarden Parameter, d = 12 288 und 96 Blöcke. Hier gibt es nur d bis 4096: Wie viel schaffst du damit?', s => s.d === 4096 && s.n === 96, '19,5 Milliarden. Die dreifache Breite von GPT-3 bringt die neunfache Menge.']
   },
@@ -394,7 +394,7 @@ Mit $N$ Blöcken also rund $12 N d^2$, dazu die Embedding-Tabelle. Das ist der g
     [r`Woher kommen die $8d^2$ im MLP?`, r`Eine Matrix von $d$ nach $4d$ hat $d \cdot 4d = 4d^2$ Zahlen. Die zweite von $4d$ zurück nach $d$ noch einmal $4d^2$. Die Bias-Werte ($5d$) fallen daneben nicht ins Gewicht.`],
     [r`Warum die Restverbindung? Leite $y = x + f(x)$ ab und denk an 96 Blöcke hintereinander.`, r`$$\frac{dy}{dx} = 1 + f'(x)$$
 
-Ohne die 1 wäre der Gradient am Anfang ein Produkt aus vielen Faktoren $f'$. Ist jeder 0,5, bleiben nach 96 Blöcken $0{,}5^{96} \approx 10^{-29}$ übrig. Mit der 1 gibt es immer einen freien Weg, auf dem der Gradient ungedämpft zurückfließt. Das ist die Autobahn aus Einheit 12, nun quer durch das ganze Modell.`],
+Ohne die 1 wäre der Gradient am Anfang ein Produkt aus vielen Faktoren $f'$. Ist jeder 0,5, bleiben nach 96 Blöcken $0{,}5^{96} \approx 10^{-29}$ übrig. Mit der 1 gibt es immer einen freien Weg, auf dem der Gradient ungedämpft zurückfließt. Das ist wie eine Autobahn quer durch das ganze Modell.`],
     [r`Man kann den Vektor $\vec x$ als gemeinsame Tafel sehen, auf die alle Blöcke schreiben. Was steht am Ende darauf?`, r`Alles summiert sich:
 
 $$\vec x_{\text{Ende}} = \text{Embedding} + \sum_{\text{Blöcke}} (\text{Beitrag Attention} + \text{Beitrag MLP})$$

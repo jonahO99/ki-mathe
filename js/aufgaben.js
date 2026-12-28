@@ -47,8 +47,8 @@ const Aufgaben = (() => {
     const richtig = () => { const erst = st.r == null; const w = st.n || st.h ? 1 : 2; if (opt.ohne || a.k) st.auf = true; fertig(w); melde(!erst ? 'Richtig.' : a.k ? (w === 2 ? 'Knacker geknackt, ganz allein.' : 'Knacker geknackt.') : w === 2 ? 'Richtig, auf Anhieb.' : 'Richtig.', true); hin(); };
     const form = $('form'); if (form) form.onsubmit = e => {
       e.preventDefault(); const v = ein.value; if (!v.trim()) return; st.v = v; let ok;
-      if (liste) { const w = v.replace(/[()|]/g, ' ').split(/;|\s{2,}/).map(x => x.trim()).filter(Boolean).map(lies); if (w.some(isNaN) || w.length !== a.a.length) { melde(`Bitte ${a.a.length} Zahlen eingeben, getrennt mit einem Semikolon.`, false); return; } ok = w.every((x, i) => passt(x, a.a[i], a.tol)); }
-      else { const w = lies(v); if (isNaN(w)) { melde('Das kann ich nicht als Zahl lesen. Erlaubt sind zum Beispiel 0,25 oder 1/4.', false); return; } ok = passt(w, a.a, a.tol); }
+      if (liste) { const w = v.replace(/[()|]/g, ' ').split(/;|\s{2,}/).map(x => x.trim()).filter(Boolean).map(lies); if (w.some(isNaN) || w.length !== a.a.length) { melde(`Bitte ${a.a.length} Zahlen eingeben, getrennt mit einem Semikolon.`, false); return; } ok = w.every((x, i) => passt(x, a.a[i], a.tol)) || (/%/.test(v) && w.every((x, i) => passt(x * 100, a.a[i], a.tol))); }
+      else { const w = lies(v); if (isNaN(w)) { melde('Das kann ich nicht als Zahl lesen. Erlaubt sind zum Beispiel 0,25 oder 1/4.', false); return; } ok = passt(w, a.a, a.tol) || (/%/.test(v) && passt(w * 100, a.a, a.tol)); }
       ok ? richtig() : falsch();
     };
     el.onclick = async e => {

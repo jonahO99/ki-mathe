@@ -267,7 +267,7 @@ function test(x, y) {
   const L = mal(s, s);
   rueckwaerts(L);
   return [L.w, a.g, b.g];
-}`, tests: [['test(2, 3)', [64, 64, 32]], ['test(1, 1)', [4, 8, 4]]] }, h: ['Funktionen darf man ineinanderstecken: `plus(..., a)`.', 'Innen steht `mal(a, b)`.', 'Das Quadrat: `mal(s, s)`.'], l: 'Der erste Test ist genau der Knacker aus der letzten Rechen-Einheit: 64 und 32. Diesmal hat es die Maschine gemacht.' },
+}`, tests: [['test(2, 3)', [64, 64, 32]], ['test(1, 1)', [4, 8, 4]]] }, h: ['Funktionen darf man ineinanderstecken: `plus(..., a)`.', 'Innen steht `mal(a, b)`.', 'Das Quadrat: `mal(s, s)`.'], l: 'Der erste Test ist genau der Knacker aus Einheit 11: 64 und 32. Diesmal hat es die Maschine gemacht.' },
     { q: r`Wackelprobe von Hand: $f(a) = a^3$ an der Stelle $a = 2$ mit $h = 0,1$. Was liefert $\frac{f(a+h) - f(a-h)}{2h}$?`, a: 12.01, tol: .002, h: [r`$2,1^3 = 9,261$ und $1,9^3 = 6,859$`], l: r`$\frac{9,261 - 6,859}{0,2} = 12,01$. Die echte Ableitung ist $3a^2 = 12$. Selbst mit grobem $h$ liegt man nur um $h^2 = 0,01$ daneben.`, r: () => (2.1 ** 3 - 1.9 ** 3) / .2 },
     { k: 1, q: co(r`Der Maschine fehlt noch der Knick. Schreib ~relu(a)~ komplett selbst, nach dem Vorbild von ~plus~. Tipp: ~Math.max(0, x)~ gibt es fertig, und ~(x > 0 ? 1 : 0)~ bedeutet „1, falls $x > 0$, sonst 0“.`), code: { start: AG + AGMAL + AGR + `
 function relu(a) {

@@ -9,7 +9,7 @@ einheit({
 
 Tipp ins linke Bild, um das Fenster zu verschieben, und wechsle den Kern. Welcher findet die linke und rechte Kante, welcher die obere und untere?`,
   fig: {
-    h: 330, s: { k: 0, i: 3, j: 2 }, knopf: [['Kern wechseln', s => { s.k = (s.k + 1) % 4; }]], tipp: (s, x, y) => { const j = Math.floor(x / s.b) - 1, i = Math.floor((y - 26) / s.b) - 1; if (j < 15 && i >= -1) { s.j = Math.max(0, Math.min(13, j)); s.i = Math.max(0, Math.min(7, i)); } },
+    h: 366, s: { k: 0, i: 3, j: 2 }, knopf: [['Kern wechseln', s => { s.k = (s.k + 1) % 4; }]], tipp: (s, x, y) => { const j = Math.floor(x / s.b) - 1, i = Math.floor((y - 26) / s.b) - 1; if (j < 15 && i >= -1) { s.j = Math.max(0, Math.min(13, j)); s.i = Math.max(0, Math.min(7, i)); } },
     zeig: (g, s) => { const b = s.b = Math.min(24, (g.W - 20) / 31), K = KERNE[s.k][1], A = falte(FBILD, K), x = 16 * b + 16; g.text(0, 16, 'Bild', { c: 'mut', fs: 14 }); FBILD.forEach((z, i) => z.forEach((v, j) => g.kasten(j * b, 26 + i * b, b - 1, b - 1, { f: `rgb(${70 + 180 * v},${66 + 180 * v},${68 + 176 * v})` }))); g.roh(`<rect x="${s.j * b - 1}" y="${26 + s.i * b - 1}" width="${3 * b + 1}" height="${3 * b + 1}" fill="none" stroke="var(--acc)" stroke-width="3"/>`); g.text(x, 16, KERNE[s.k][0], { c: 'mut', fs: 14 }); g.tafel(A, x, 26 + b, { b, h: b, leer: 1, max: s.k < 2 ? 2.6 : 1.4, an: (i, j) => i === s.i && j === s.j }); const y = 26 + 10 * b + 14; K.forEach((z, a) => z.forEach((v, c) => g.text(20 + c * 44, y + 14 + a * 20, zahl(v, s.k === 2 ? 2 : 0), { a: 'middle', fs: 14 }))); },
     aus: s => { const A = falte(FBILD, KERNE[s.k][1]); return `Neun Bildpunkte mal neun Gewichte, addiert: <big>${zahl(A[s.i][s.j], 2)}</big>`; }
   },
@@ -19,7 +19,7 @@ $$y_{ij} = \sum_{a} \sum_{b} k_{ab} \cdot x_{i+a,\,j+b}$$
 
 An jeder Stelle werden **dieselben** neun Gewichte benutzt. Früher dachten sich Menschen die Kerne aus, heute lernt sie das Netz per Gradient.
 
-Ein Netz stapelt viele solche Schichten. Die Zahl der Parameter pro Schicht, von $C_{\text{ein}}$ auf $C_{\text{aus}}$ Kanäle:
+Ein Netz stapelt viele solche Schichten. Jede Schicht verarbeitet mehrere **Kanäle**, das sind übereinanderliegende Zahlenkarten. Ein Farbbild hat drei: Rot, Grün, Blau. Die Zahl der Parameter pro Schicht, von $C_{\text{ein}}$ auf $C_{\text{aus}}$ Kanäle:
 
 $$3 \cdot 3 \cdot C_{\text{ein}} \cdot C_{\text{aus}} + C_{\text{aus}}$$
 
@@ -105,7 +105,7 @@ Danach kann das Modell Bilder einordnen, die in keiner Liste vorkamen: Man schre
   merk: [['Kontrastives Lernen', r`s_{ij} = \vec b_i \cdot \vec t_j / T`, 'Zusammengehörige Paare auf die Diagonale.'], ['Vision Transformer', r`(\text{Breite} / \text{Kachel})^2 \text{ Tokens}`, 'Ein Bild ist eine Folge von Kacheln.']],
   a: [
     { g: R => { const [w, k] = [[224, 16], [224, 14], [336, 14], [384, 16], [448, 32]][ganz(R, 0, 4)]; return { q: r`Ein Bild hat ${w} × ${w} Punkte, die Kacheln ${k} × ${k}. Wie viele Tokens entstehen?`, a: (w / k) ** 2, l: r`$\left(\frac{${w}}{${k}}\right)^2 = ${w / k}^2 = ${(w / k) ** 2}$` }; }, q: '', h: ['Kacheln pro Zeile mal Kacheln pro Spalte.'] },
-    { q: r`Eine Kachel mit $16 \times 16$ Punkten und drei Farben soll zu einem Vektor mit 768 Zahlen werden. Wie viele Gewichte hat die Matrix dafür (ohne Bias)?`, a: 589824, h: [r`Eingabe: $16 \cdot 16 \cdot 3$ Zahlen.`], l: r`$768 \cdot 768 = 589\,824$. Dass $16 \cdot 16 \cdot 3$ auch genau 768 ergibt, ist beim ursprünglichen Vision Transformer kein Zufall.`, r: () => 16 * 16 * 3 * 768 },
+    { q: r`Eine Kachel mit $16 \times 16$ Punkten und drei Farben soll zu einem Vektor mit 768 Zahlen werden. Wie viele Gewichte hat die Matrix dafür (ohne Bias)?`, a: 589824, h: [r`Eingabe: $16 \cdot 16 \cdot 3$ Zahlen.`], l: r`$768 \cdot 768 = 589\,824$. Dass $16 \cdot 16 \cdot 3$ auch genau 768 ergibt, ist ein hübscher Zufall: Die Breite 768 stammt vom Sprachmodell BERT.`, r: () => 16 * 16 * 3 * 768 },
     { q: r`Ähnlichkeiten in einer Zeile: richtig $0,3$, falsch $0,1$ (nur zwei Texte). Wie wahrscheinlich ist der richtige bei Temperatur $0,1$?`, a: .8808, tol: .002, h: [r`$\sigma\left(\frac{0,3 - 0,1}{0,1}\right)$`], l: r`$\sigma(2) \approx 0,881$. Bei Temperatur 1 wären es nur 55 %.`, r: () => soft([.3, .1], .1)[0] },
     { k: 1, q: r`Ein Stapel hat $B$ Paare. Für jeden falschen Text ist die Ähnlichkeit $0,1$, für den richtigen $0,4$, und $T = 0,05$. Bei welchem $B$ hat der richtige Text genau noch 50 %? (Ganze Zahl, $e^6 \approx 403,4$)`, a: 404, tol: 1.1, h: [r`$\frac{e^{8}}{e^{8} + (B-1) e^{2}} = \frac12$`, r`$B - 1 = e^{8 - 2}$`], l: r`$B - 1 = e^6 \approx 403$, also $B \approx 404$. Größere Stapel verlangen immer deutlichere Unterschiede zwischen richtig und falsch.`, r: () => { let B = 2; while (Math.exp(8) / (Math.exp(8) + (B - 1) * Math.exp(2)) > .5) B++; return B; } }
   ],
@@ -249,13 +249,13 @@ einheit({
 Lass Probespiele laufen. Die Suche verteilt sie selbst: erst auf Züge mit gutem Bauchgefühl, dann auf solche, die gut laufen. Findet sie den besten Zug? Stell die Neugier auf 0 und versuche es noch einmal.`,
   fig: {
     h: 240, s: { c: 1.5, ...mStart(), l: -1 }, ctl: [['c', 'Neugier c', 0, 4, .1]], lauf: ['Probespiele', s => { for (let i = 0; i < 3; i++) mSim(s); return s.N.reduce((a, b) => a + b, 0) < 600; }], knopf: [['Ein Probespiel', mSim], ['Von vorn', s => { Object.assign(s, mStart()); s.l = -1; }]],
-    zeig: (g, s) => { const n = Math.max(1, s.N.reduce((a, b) => a + b, 0)), k = g.W < 560; g.text(0, 16, k ? 'Zug, Gefühl' : 'Zug und Bauchgefühl', { c: 'mut', fs: 13 }); g.text(130, 16, 'Anteil der Probespiele', { c: 'mut', fs: 13 }); g.text(g.W, 16, 'gewonnen', { a: 'end', c: 'mut', fs: 13 }); ZUEGE.forEach(([t, p], i) => { const y = 28 + i * 40; g.text(0, y + 22, `${t}  ${zahl(100 * p, 0)} %`, { b: i === s.l }); g.kasten(130, y + 5, Math.max(2, (g.W - 200) * s.N[i] / n), 26, { f: i === s.N.indexOf(Math.max(...s.N)) ? 'acc' : 'apr2' }); g.text(g.W, y + 22, s.N[i] ? zahl(100 * mQ(s, i), 0) + ' %' : '–', { a: 'end' }); }); },
+    zeig: (g, s) => { const n = Math.max(1, s.N.reduce((a, b) => a + b, 0)); g.text(0, 16, 'Zug, Gefühl', { c: 'mut', fs: 13 }); g.text(130, 16, 'Anteil der Probespiele', { c: 'mut', fs: 13 }); g.text(g.W, 16, 'gewonnen', { a: 'end', c: 'mut', fs: 13 }); ZUEGE.forEach(([t, p], i) => { const y = 28 + i * 40; g.text(0, y + 22, `${t}  ${zahl(100 * p, 0)} %`, { b: i === s.l }); g.kasten(130, y + 5, Math.max(2, (g.W - 200) * s.N[i] / n), 26, { f: i === s.N.indexOf(Math.max(...s.N)) ? 'acc' : 'apr2' }); g.text(g.W, y + 22, s.N[i] ? zahl(100 * mQ(s, i), 0) + ' %' : '–', { a: 'end' }); }); },
     aus: s => { const n = s.N.reduce((a, b) => a + b, 0); return `${n} Probespiele. Gespielt würde <big>${n ? ZUEGE[s.N.indexOf(Math.max(...s.N))][0] : '–'}</big>`; },
     ziel: ['Ziel: Die Suche soll sich nach mindestens 200 Probespielen für den wirklich besten Zug entscheiden.', s => s.N.reduce((a, b) => a + b, 0) >= 200 && s.N.indexOf(Math.max(...s.N)) === 3, 'Gefunden: Zug D gewinnt in 74 % der Fälle, obwohl das Bauchgefühl ihm nur 7 % gab.']
   },
   f: r`Go hat mehr mögliche Stellungen, als es Atome im sichtbaren Universum gibt. Alles durchzurechnen ist unmöglich. AlphaGo Zero (2017) verbindet zwei Dinge.
 
-**Ein Netz** mit zwei Ausgängen: $p_a$, wie vielversprechend ist Zug $a$ (Bauchgefühl), und $v$, wie wahrscheinlich gewinne ich (Einschätzung der Stellung).
+**Ein Netz** mit zwei Ausgängen: $p_a$, wie vielversprechend ist Zug $a$ (Bauchgefühl), und $v$, die Einschätzung der Stellung zwischen $-1$ (sicher verloren) und $+1$ (sicher gewonnen).
 
 **Eine Suche** (Monte Carlo Tree Search), die immer den Zug weiter untersucht, bei dem dieser Wert am größten ist:
 
@@ -341,7 +341,7 @@ Wie Federn: zu weit auseinander zieht, zu nah drückt. So arbeiteten frühe Verf
   a: [
     { q: r`Das Netz schätzt $d_{12} = 3$, $d_{23} = 4$ und $d_{13} = 9$. Um wie viel muss $d_{13}$ mindestens sinken, damit es echte Punkte geben kann?`, a: 2, h: [r`$d_{13} \le d_{12} + d_{23}$`], l: r`Höchstens $7$ ist möglich, also um mindestens 2. Genau solche Widersprüche räumen die Dreiecks-Schritte aus.`, r: () => 9 - (3 + 4) },
     { g: R => { const [a, b, c] = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17]][ganz(R, 0, 3)], u = nz(R, -5, 5), v = nz(R, -5, 5); return { q: r`Zwei Atome sitzen bei $(${u};\ ${v})$ und $(${u + a};\ ${v + b})$. Wie weit sind sie voneinander entfernt?`, a: c, l: r`$\sqrt{${a}^2 + ${b}^2} = ${c}$` }; }, q: '', h: ['Differenzvektor bilden, dann Pythagoras (Einheit 5).'] },
-    { q: r`Ein Protein hat 400 Aminosäuren. Wie viele **verschiedene** Paare $(i, j)$ mit $i < j$ gibt es? Und wie viele Dreiecke $(i, j, k)$ mit $i < j < k$, in Millionen?`, a: [79800, 10.5868], tol: .01, h: [r`$\frac{n(n-1)}{2}$`, r`$\frac{n(n-1)(n-2)}{6}$`], l: r`$\frac{400 \cdot 399}{2} = 79\,800$ und $\frac{400 \cdot 399 \cdot 398}{6} \approx 10,6$ Millionen. Der Aufwand wächst mit $n^3$. Darum sind sehr lange Proteine teuer.`, r: () => [400 * 399 / 2, 400 * 399 * 398 / 6e6] },
+    { q: r`Ein Protein hat 400 Aminosäuren. Wie viele **verschiedene** Paare $(i, j)$ mit $i < j$ gibt es? Und wie viele Dreiecke $(i, j, k)$ mit $i < j < k$, in Millionen?`, a: [79800, 10.5868], tol: .05, h: [r`$\frac{n(n-1)}{2}$`, r`$\frac{n(n-1)(n-2)}{6}$`], l: r`$\frac{400 \cdot 399}{2} = 79\,800$ und $\frac{400 \cdot 399 \cdot 398}{6} \approx 10,6$ Millionen. Der Aufwand wächst mit $n^3$. Darum sind sehr lange Proteine teuer.`, r: () => [400 * 399 / 2, 400 * 399 * 398 / 6e6] },
     { k: 1, q: co(r`Bau die Federn. ~X~ ist eine Liste von Punkten ~[x, y]~, ~D~ die Tafel der Wunschabstände. Mach **einen** Gradientenschritt für alle Punkte gleichzeitig und gib die neuen Punkte zurück.`), code: { start: `function schritt(X, D, eta) {
   return X.map((p, i) => {
     let gx = 0, gy = 0;
@@ -382,7 +382,7 @@ Verändere die Töne. Kannst du die untere Grafik vorhersagen?`,
   },
   f: r`### Von der Kurve zum Bild
 
-Ein Ton mit der Frequenz $f$ ist $\sin(2\pi f t)$. Jede Aufnahme lässt sich als Summe solcher Töne schreiben (**Fourier-Zerlegung**). Wie viel vom Ton $k$ steckt darin?
+Ein Ton mit der Frequenz $f$ ist $\sin(2\pi f t)$. Jede Aufnahme lässt sich als Summe solcher Töne schreiben (**Fourier-Zerlegung**), wenn man auch zeitlich verschobene Wellen, also Kosinus, zulässt. Hier genügt der Sinus-Teil. Wie viel vom Ton $k$ steckt darin?
 
 $$b_k = 2 \int_0^1 x(t)\, \sin(2\pi k t)\, dt$$
 
@@ -400,7 +400,7 @@ Sprache ändert sich ständig. Darum schneidet man sie in kurze Fenster und zerl
 
 Hat er das Bild erst einmal, ist der Rest derselbe Transformer wie in Kapitel 5.`,
   her: [
-    [r`Warum zeigt $b_k$ nur den passenden Ton an? Berechne $\int_0^1 \sin(2\pi m t) \sin(2\pi k t)\, dt$ für $m \ne k$. Hilfe: $\sin\alpha \sin\beta = \frac12[\cos(\alpha - \beta) - \cos(\alpha + \beta)]$.`, r`$$\frac12 \int_0^1 \cos(2\pi(m-k)t) - \cos(2\pi(m+k)t)\; dt = 0$$
+    [r`Warum zeigt $b_k$ nur den passenden Ton an? Berechne die Fläche $\int_0^1 \sin(2\pi m t) \sin(2\pi k t)\, dt$ für $m \ne k$. Hilfe: $\sin\alpha \sin\beta = \frac12[\cos(\alpha - \beta) - \cos(\alpha + \beta)]$.`, r`$$\frac12 \int_0^1 \cos(2\pi(m-k)t) - \cos(2\pi(m+k)t)\; dt = 0$$
 
 Beide Kosinuswellen machen in der Zeit von 0 bis 1 eine ganze Zahl von Schwingungen, und deren Fläche ist 0. Verschiedene Töne stehen also **senkrecht** aufeinander, wie Vektoren mit Skalarprodukt 0.`],
     [r`Und für $m = k$?`, r`$$\int_0^1 \sin^2(2\pi k t)\, dt = \frac12 \int_0^1 1 - \cos(4\pi k t)\, dt = \frac12$$
