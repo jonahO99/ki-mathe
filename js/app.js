@@ -17,6 +17,7 @@
     m.innerHTML = `<section class="weg2"><h2>${geschafft ? `${geschafft} von ${N} Schritten bergab` : `${N} Schritte bergab, bis du verstehst, wie KI rechnet`}</h2><svg height="290" role="img" aria-label="Lernweg als fallende Kurve, ${geschafft} von ${N} Einheiten geschafft"></svg></section>
     <section class="jetzt"><div><p class="mut" style="margin:0 0 6px">Einheit ${E.nr}</p><h1>${oeff(E.t)}</h1><p>${oeff(E.l)}</p><a class="k go" href="#e${E.id}">${D.u[E.id] && (D.u[E.id].s || Object.keys(D.u[E.id].a).length) ? 'Weiterlernen' : 'Loslegen'}</a></div><div id="vor"></div>
     <div><h2>Auffrischen</h2>${f.length ? `<ul class="auf">${f.slice(0, 4).map(e => `<li><a class="k" href="#e${e.id}">${e.kurz || oeff(e.t)}</a><span class="mut">${wacklig(e.id) ? 'wacklig' : 'heute'}</span></li>`).join('')}</ul><a class="k go" href="#auffrischen">${Math.min(8, f.length)} ${f.length === 1 ? 'Aufgabe' : 'Aufgaben'} wiederholen</a>` : `<p class="mut" style="margin-top:8px">${geschafft ? 'Heute ist nichts fällig.' : 'Was du gelernt hast, taucht hier nach ein paar Tagen wieder auf.'}</p>${wk.length ? `<ul class="auf">${wk.slice(0, 4).map(e => `<li><a class="k" href="#e${e.id}">${e.kurz || oeff(e.t)}</a><span class="mut">wacklig</span></li>`).join('')}</ul>` : ''}`}</div></section>
+    <a class="k f3" style="margin-top:28px" href="#karte">Wie hängt alles zusammen?</a>
     <section class="alle" aria-label="Alle Einheiten">${KAPITEL.map(k => `<section><h2>${k.t}</h2>${k.u.map(e => `<a href="#e${e.id}" class="${e === E ? 'n' : wacklig(e.id) ? 'd w' : da(e.id) ? 'd' : ''}"><span>${oeff(e.t)}</span></a>`).join('')}</section>`).join('')}</section>
     <p class="fuss"><span id="off"></span><span>Alles wird automatisch auf diesem Gerät gespeichert.</span></p>`;
     if (E.fig) Grafik(document.getElementById('vor'), E.fig, true);
@@ -112,7 +113,7 @@
   function weiche() {
     const h = location.hash.slice(1), x = /^([et])(\d+[a-z]?)$/.exec(h), E = x && NACHID[x[2]];
     S.uebt(!!E || h === 'auffrischen');
-    if (E) x[1] === 'e' ? einheit(E) : pruefen(E); else if (h === 'auffrischen') auffrischen(); else if (h === 'formeln') formeln(); else start();
+    if (E) x[1] === 'e' ? einheit(E) : pruefen(E); else if (h === 'auffrischen') auffrischen(); else if (h === 'formeln') formeln(); else if (h === 'karte') Gefuege(m, id => da(id) || !!D.u[id] && D.u[id].her >= NACHID[id].her.length); else start();
     document.title = E ? `${E.t.replace(/\$/g, '')} · Wie KI rechnet` : 'Wie KI rechnet'; scrollTo(0, 0);
   }
   addEventListener('hashchange', weiche); weiche();

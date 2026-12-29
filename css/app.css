@@ -72,3 +72,7 @@ textarea.code{width:100%;font:15px/1.55 ui-monospace,Menlo,monospace;font-size:1
 @media(max-width:980px){.jetzt{grid-template-columns:1fr 1fr}.alle{columns:2}}
 @media(max-width:700px){.jetzt{grid-template-columns:minmax(0,1fr)}.alle,.lese.zwei{columns:1}.schritte button{font-size:14px;padding:0 5px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Karte der Zusammenhänge */
+.gef{overflow-x:auto;margin-top:18px;-webkit-overflow-scrolling:touch}.gef svg{margin:auto;touch-action:auto;max-width:none}.gef [data-g]{cursor:pointer}.gef .gl{font-size:13px;fill:var(--mut);stroke:var(--bg);stroke-width:4px;paint-order:stroke;pointer-events:none}
+.gi{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 28px #25191d22;padding:14px 18px;margin:16px auto 0;max-width:44em;max-height:46vh;overflow:auto}.gik{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:19px}.gik .k{min-height:44px;font-size:16px}.gi ul{margin:8px 0 14px}.gi li{padding:4px 0}.gi li span{color:var(--mut)}
+@media(max-width:480px){#kopf{gap:4px 13px}.marke{font-size:18px}#kopf a,#zeit{font-size:15px}#kopf .marke{font-size:18px}}
