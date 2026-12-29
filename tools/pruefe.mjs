@@ -8,6 +8,7 @@ const lade = f => vm.runInContext(readFileSync(new URL('../js/' + f, import.meta
 lade('grafik.js'); lade('inhalt.js');
 const da = readdirSync(new URL('../js', import.meta.url));
 for (const n of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) { if (n === 6 && da.includes('mini-lm.js')) lade('mini-lm.js'); if (da.includes(`k${n}.js`)) lade(`k${n}.js`); }
+lade('praxis.js');
 const { E, T, Zufall } = vm.runInContext('({E: EINHEITEN, T, Zufall})', ctx);
 let fehler = 0, aufgaben = 0, nach = 0, erzeugt = 0; const klage = (e, t) => { fehler++; console.log(`Einheit ${e.id} (${e.t}): ${t}`); };
 const text = (e, wo, t) => { if (!t) return klage(e, wo + ' fehlt'); const h = T(t); if (/katex-error/.test(h)) klage(e, `${wo}: Formel fehlerhaft: ${/title="([^"]+)"/.exec(h)?.[1]}`); const s = h.replace(/<annotation[\s\S]*?<\/annotation>/g, '').replace(/<[^>]+>/g, ''); if (/undefined|\[object/.test(s) || /NaN|[^-]Infinity/.test(t)) klage(e, wo + ': ungültiger Wert im Text'); if (/\$|\*\*|`/.test(s) && !/<pre>/.test(h)) klage(e, wo + ': Auszeichnung nicht aufgelöst: ' + s.slice(0, 80)); };
@@ -17,6 +18,7 @@ for (const e of E) {
   if (!e.fig) klage(e, 'keine Grafik'); if (!e.her || e.her.length < 2) klage(e, 'Herleitung zu kurz');
   e.her.forEach((h, i) => { text(e, `her ${i + 1} Frage`, h[0]); text(e, `her ${i + 1}`, h[1]); });
   (e.merk || []).forEach(x => text(e, 'merk', `${x[0]} $$${x[1]}$$ ${x[2]}`));
+  if (e.nr > 7) text(e, 'Praxisbezug', e.w);
   if (e.z) { e.z.forEach(x => { text(e, 'Zeichen', /`/.test(x[0]) ? x[0] : `$${x[0]}$`); text(e, 'Zeichen', x[1]); }); text(e, 'Beispiel', e.b); if (!e.a.some(a => a.e)) klage(e, 'keine Einstiegsaufgabe'); }
   if (e.a.filter(a => !a.k).length < 2) klage(e, 'zu wenige Aufgaben'); if (new Set(e.a.map(a => a.id)).size < e.a.length) klage(e, 'doppelte Aufgaben-id'); if (/Einheit(en)? \d+[a-z]/.test(T(e.f + e.p))) klage(e, 'Verweis nicht aufgelöst');
   e.a.forEach((roh, i) => {

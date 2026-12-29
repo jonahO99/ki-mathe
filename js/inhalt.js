@@ -2,7 +2,7 @@
 const r = String.raw;
 const KAPITEL = [], EINHEITEN = [];
 const kapitel = (n, t) => KAPITEL.push({ n, t, u: [] });
-/* einheit: t Titel, l Satz für die Startseite, fig Grafik, p Ausprobieren, f Formel, her [[Frage, Antwort]], merk [[Name, Formel, Satz]], z Zeichen [[Zeichen, Bedeutung]], b vorgerechnetes Beispiel, a Aufgaben, q Quellen
+/* einheit: t Titel, l Satz für die Startseite, fig Grafik, p Ausprobieren, f Formel, her [[Frage, Antwort]], merk [[Name, Formel, Satz]], z Zeichen [[Zeichen, Bedeutung]], b vorgerechnetes Beispiel, w Wofür in der KI (steht in praxis.js), a Aufgaben, q Quellen
    Aufgabe: q Frage, a Zahl oder Liste, o Auswahl (a ist Index), code {start, loesung, tests}, frei Musterlösung zum Selbstvergleich,
             h Hinweise, l Lösungsweg, e Einstieg, k Knacker (freiwillig), tol Toleranz, g(R) erzeugt neue Zahlen, r() rechnet die Lösung unabhängig nach (nur Prüfung) */
 /* id bleibt für immer gleich, daran hängt der gespeicherte Lernstand. nr ist die angezeigte Nummer. Texte verweisen mit der id („Einheit 3b“), T() setzt die Nummer ein.

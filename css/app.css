@@ -54,7 +54,7 @@ code{font:.92em ui-monospace,Menlo,monospace;background:var(--t3);border-radius:
 .her li{padding:18px 0;border-top:1px solid var(--line)}.her li:first-child{border:0;padding-top:0}.her .fr{font:500 21px/1.35 var(--h);margin-bottom:8px}
 .merk{background:var(--t2);border-radius:8px;padding:14px 18px;margin-top:22px;max-width:44em}
 .zeichen{max-width:44em;margin:-8px 0 24px;border-bottom:1px solid var(--line)}.zeichen summary{min-height:44px;display:flex;align-items:center;color:var(--mut);cursor:pointer;list-style:none}.zeichen summary::-webkit-details-marker{display:none}.zeichen summary::after{content:"zeigen";margin-left:12px;color:var(--acc)}.zeichen[open] summary::after{content:"ausblenden"}.zeichen dl{display:grid;grid-template-columns:auto 1fr;gap:8px 22px;padding-bottom:16px;align-items:center}
-.bsp{background:var(--t4);border-radius:8px;padding:16px 20px;margin-top:24px}.bsp>strong{display:block;margin-bottom:8px}
+.bsp{background:var(--t4);border-radius:8px;padding:16px 20px;margin-top:24px}.wofuer{background:var(--t2)}.bsp>strong{display:block;margin-bottom:8px}
 .quellen{margin-top:26px;color:var(--mut);font-size:15px;max-width:48em}.quellen li+li{margin-top:4px}
 /* Aufgaben */
 .auftrag{max-width:48em}.auftrag .nr{color:var(--mut);margin-bottom:6px;display:flex;gap:12px;flex-wrap:wrap}

@@ -1,0 +1,102 @@
+/* „Wofür in der KI?“: ein kurzer Praxisbezug je Einheit, Schlüssel ist die id. Einheiten ohne Eintrag zeigen den Kasten nicht. */
+Object.entries({
+  '4c': r`**Beim Lernen:** Jede Korrektur wird mit dieser Steilheit malgenommen. Ist die S-Kurve flach, kommt fast nichts mehr an und das Neuron lernt kaum noch. Darum nehmen große Netze innen lieber andere Kurven.
+
+**Am Ausgang:** Bei Ja-Nein-Fragen steht die S-Kurve bis heute ganz am Ende, zum Beispiel bei „Spam oder nicht?“.`,
+  '4d': r`**Das ist Training.** Vorhersagen, Fehler messen, Gefälle ausrechnen, Regler verschieben: Sprachmodelle wie Claude oder ChatGPT werden mit genau dieser Schleife trainiert. Nur sind es dort Milliarden Regler statt zwei.
+
+**Bei kleinen Aufgaben** reicht manchmal wirklich ein einziges Neuron. Es heißt dann „logistische Regression“ und schätzt etwa, ob ein Kunde kündigt.`,
+  5: r`**So sieht jede KI die Welt:** als Liste von Zahlen. Ein Bild ist eine Liste von Helligkeiten, ein Wort eine Liste mit oft Tausenden Zahlen.
+
+**Vektoren addieren** passiert in jedem Sprachmodell ständig: Jede Schicht zählt ihr Ergebnis zu der Liste dazu, die schon da ist.`,
+  '5b': r`**Ähnliches finden:** Gesichtserkennung macht aus jedem Gesicht einen Vektor. Liegen zwei Vektoren nah beieinander, ist es vermutlich dieselbe Person.
+
+**Empfehlungen** können genauso arbeiten: Gesucht werden Lieder oder Filme mit kleinem Abstand zu denen, die du magst.`,
+  6: r`**Die häufigste Rechnung in der KI.** Jedes Neuron bildet ein Skalarprodukt aus Gewichten und Eingaben.
+
+**In Sprachmodellen** misst es außerdem, wie gut zwei Wörter zusammenpassen. Daraus entscheidet das Modell, welche Wörter es beachtet (Attention, Kapitel 5).`,
+  '6b': r`**Suche nach Bedeutung:** Wenn eine KI in deinen Dokumenten sucht, wird die Frage zu einem Vektor und jeder Absatz auch. Angezeigt wird, was den höchsten Kosinus hat. So findet „Auto reparieren“ auch einen Text über „Werkstatt“.`,
+  7: r`**Eine ganze Schicht auf einmal:** Viele Neuronen nebeneinander sind eine Matrix. Der größte Teil der „Milliarden Parameter“ eines Sprachmodells sind Zahlen in solchen Tabellen.`,
+  '7b': r`**Im Netz** dreht und streckt jede Schicht die Daten, bis sich zum Beispiel Hunde und Katzen leicht trennen lassen.
+
+**Ohne KI** steckt dieselbe Rechnung in jedem 3D-Spiel und im Dokumentenscanner, der ein Blatt gerade dreht.`,
+  8: r`**Dafür kauft man Grafikkarten.** Die Chips in KI-Rechenzentren sind darauf gebaut, Matrizen malzunehmen, viele Billionen Rechnungen pro Sekunde.
+
+**In Sprachmodellen** werden so alle Wörter eines Textes gleichzeitig verarbeitet statt nacheinander.`,
+  '8b': r`**Alltag beim Programmieren:** Passen die Formen nicht, bricht das Programm ab. Das gehört zu den häufigsten Fehlern, wenn man KI baut.
+
+**Größe ablesen:** Aus den Formen der Matrizen rechnet man aus, wie viele Parameter ein Modell hat und wie viel Speicher es braucht.`,
+  9: r`**Der Grundbaustein.** $W\vec x + \vec b$ steckt in Bilderkennung, Übersetzung, Sprachmodellen und AlphaFold. Programmierer nennen ihn „lineare Schicht“ und setzen ihn mit einer einzigen Zeile Code ein.`,
+  '9b': r`**So steht es wirklich im Programm:** Schleifen, die malnehmen und addieren. Fertige Bibliotheken wie PyTorch machen dasselbe, nur auf Tausenden Rechenwerken gleichzeitig. In Kapitel 6 läuft so dein eigenes Modell.`,
+  10: r`**Der Knick macht Netze schlau.** Ohne ihn wären hundert Schichten nicht besser als eine einzige.
+
+**Im Einsatz:** ReLU ist in der Bilderkennung sehr verbreitet, auch im Netz des Dokumentenscanners Flauve. Sprachmodelle nutzen meist weichere Verwandte davon.`,
+  '10b': r`**Kurven nachbauen, die niemand als Formel kennt:** Wie hängt der Preis einer Wohnung von Größe und Lage ab? Das Netz setzt sich die Antwort aus vielen Knicken zusammen. Mehr Neuronen heißt feinere Kurven.`,
+  11: r`**Schuld verteilen:** Bei jeder falschen Vorhersage muss klar sein, welcher Regler wie viel dazu beigetragen hat. Programme wie PyTorch zeichnen dafür genau solche Rechenbäume auf und laufen sie rückwärts ab.`,
+  '11b': r`**Backpropagation im Kleinen:** Deine Kettenregel aus der Schule ist das Verfahren, mit dem die Regler in Sprachmodellen und Bildgeneratoren ihr Gefälle bekommen. Ohne sie wäre das Training unbezahlbar langsam.`,
+  12: r`**Das passiert bei jeder Anfrage.** Tippst du etwas in einen Chatbot, laufen Zahlen nur vorwärts durch das Netz, Schicht für Schicht. Das nennt man „Inferenz“. Gelernt wird dabei nichts.`,
+  '12b': r`**Lernen mit Zwischenschichten:** Früher wusste man nicht gut, wie man Neuronen in der Mitte trainiert, denn für sie gibt es keine richtige Antwort. Die Deltas lösen das. Erst damit wurden tiefe Netze möglich.`,
+  '12c': r`**Warum Training so schnell ist:** Alle Gradienten einer Schicht kommen aus einer einzigen Matrixrechnung. Ein Rückweg kostet darum nur etwa zwei- bis dreimal so viel wie ein Hinweg, egal ob es tausend oder Milliarden Regler sind.`,
+  13: r`**Fehlersuche:** Wer eine neue Schicht programmiert, prüft den Gradienten so nach. Stimmen beide Zahlen überein, ist die Ableitung richtig.
+
+**Zum Trainieren** ist das Wackeln zu langsam: Man müsste für jeden der Milliarden Regler einzeln rechnen.`,
+  '13b': r`**Das Herz von PyTorch und JAX.** Mit diesen Werkzeugen entstehen heute fast alle großen KIs. Man schreibt nur die Rechnung hin, die Ableitungen macht das Programm. Du hast jetzt eine Mini-Fassung davon gebaut.`,
+  14: r`**Gegen das Zittern:** Beim Training sieht das Modell immer nur ein paar Beispiele, darum zeigt jeder Gradient etwas anders. Der Schwung mittelt das weg.
+
+**Derselbe gleitende Mittelwert** glättet auch Aktienkurse und die Schrittzahlen deiner Uhr.`,
+  '14b': r`**Der Standard beim Training:** Adam und seine Variante AdamW stecken hinter sehr vielen großen Modellen, zum Beispiel GPT-3 und Llama. Auch das Netz im Dokumentenscanner Flauve hat so gelernt.`,
+  15: r`**Aus Punkten werden Chancen:** Sprachmodelle benutzen $e^x$ bei jedem einzelnen Wort, weil das Ergebnis immer positiv ist und größere Punktzahlen klar bevorzugt.
+
+**Auch sonst** beschreibt es alles, was sich prozentual ändert: Zinsen, Bakterien, Zerfall.`,
+  '15b': r`**Das Maß für Überraschung:** Der Fehler eines Sprachmodells ist ein Logarithmus. In den meisten Trainingskurven steht er auf der Achse.
+
+**Umkehren:** Mit $\ln$ rechnest du aus, nach wie vielen Schritten etwas eine bestimmte Größe erreicht.`,
+  '15c': r`**Damit der Computer nicht bei null landet:** Die Chance für einen langen Text ist ein Produkt aus Tausenden kleinen Zahlen, zu winzig für den Rechner. Mit dem Logarithmus wird eine harmlose Summe daraus. Praktisch jedes Sprachmodell rechnet so.`,
+  16: r`**Mehr macht ein Sprachmodell nicht:** Es schätzt die Chance für das nächste Wort, **wenn** der Text davor feststeht. Deine Frage ist der Teil hinter dem Strich.`,
+  '16b': r`**Ganze Texte bewerten:** Malnehmen der Wortchancen sagt, wie gut ein Satz passt. Spracherkennung nutzt das, um zwischen ähnlich klingenden Sätzen zu entscheiden, Übersetzer, um die beste Fassung zu wählen.`,
+  '16c': r`**Spamfilter** haben lange genau so gearbeitet, manche tun es noch.
+
+**Tests richtig lesen:** Meldet eine KI eine seltene Krankheit, ist die Meldung oft trotzdem falsch, weil es so viele Gesunde gibt. Wer das übersieht, vertraut einer KI zu viel.`,
+  17: r`**Das letzte Bauteil jedes Chatbots:** Aus den Punkten für alle Wörter macht Softmax Chancen, die zusammen 100 % ergeben. Es steckt auch in der Bilderkennung („92 % Katze“) und mitten in der Attention.`,
+  '17b': r`**Ein Regler, den du selbst einstellen kannst:** Wer KI über eine Programmierschnittstelle nutzt, kann die Temperatur oft festlegen. Niedrig passt zu Code und Fakten, höher zu Geschichten und Ideen.`,
+  18: r`**Die Note für jede Vorhersage:** War das Modell beim richtigen Wort sicher, ist die Strafe klein. War es sich sicher und lag falsch, wird sie riesig. So lernt es, nicht grundlos selbstbewusst zu sein.`,
+  '18b': r`**Die eine Zahl, um die sich im Training alles dreht.** Sprachmodelle lernen, indem sie die Kreuzentropie über riesige Textmengen senken. Auch Bilderkenner und Spamfilter trainiert man damit.`,
+  19: r`**Der Startpunkt jedes Lernschritts:** „Geglaubt minus richtig“ ist das Erste, was beim Training eines Sprachmodells rückwärts durch das Netz läuft. Weil es so einfach ist, ist es schnell und zuverlässig.`,
+  '19b': r`**Darum sind Softmax und Kreuzentropie ein festes Paar:** Zusammen ergeben sie diese einfache Ableitung. In PyTorch sind beide deshalb sogar in einer einzigen Funktion verbaut.`,
+  20: r`**Danach wird abgerechnet:** Preise und Längengrenzen von Sprachmodellen zählen in Tokens, nicht in Wörtern. Es erklärt auch, warum KIs sich beim Buchstabenzählen vertun: Sie sehen nur ganze Stücke.`,
+  21: r`**Der Eingang jedes Sprachmodells.** Außerdem baut man damit Suchmaschinen, die nach Bedeutung suchen, und Chatbots, die vorher in eigenen Dokumenten nachschlagen („RAG“).`,
+  22: r`**Die Urform von ChatGPT:** Das nächste Zeichen vorhersagen, mehr nicht. Einfache Zählmodelle dieser Art steckten lange in Handytastaturen und Rechtschreibhilfen.`,
+  23: r`**Das Herz des Transformers, der 2017 vorgestellt wurde.** Attention lässt jedes Wort auf alle anderen zugreifen, so versteht das Modell, worauf sich „sie“ oder „Bank“ bezieht. Es steckt in Chatbots, Übersetzern, Bildgeneratoren und AlphaFold.`,
+  24: r`**Die Maske** sorgt dafür, dass ein Sprachmodell beim Üben nicht abschreibt. So lernt es aus einem Text an allen Stellen zugleich.
+
+**Mehrere Köpfe** teilen sich die Arbeit: Einer achtet zum Beispiel auf das Wort davor, ein anderer auf Klammern.`,
+  25: r`**Ohne Position** wäre „Hund beißt Mann“ dasselbe wie „Mann beißt Hund“. Das Drehen heißt RoPE und steckt in vielen offenen Modellen, zum Beispiel in Llama.`,
+  26: r`**Das T in GPT.** Große Sprachmodelle bestehen fast ganz aus diesem einen Block, dutzendfach gestapelt. Wer ihn kennt, versteht den Bauplan der meisten heutigen Chatbots.`,
+  27: r`**Warum dieselbe Frage zwei Antworten bringt:** Das nächste Wort wird gewürfelt. Mit Temperatur und Top-p stellen Entwickler ein, wie mutig die KI schreibt.`,
+  28: r`**Der erste Schritt in jedem KI-Projekt:** Daten säubern, zerlegen und einen Teil zum Testen weglegen. Wer auf den Testdaten übt, glaubt an ein gutes Modell, das in Wahrheit nur auswendig gelernt hat.`,
+  29: r`**Dieselben Zeilen wie bei den Großen:** Die Kernrechnung in offenen Sprachmodellen ist kaum länger als deine. Parameter zählen hilft dir, bei jeder neuen KI einzuschätzen, wie groß sie wirklich ist.`,
+  30: r`**So sieht ein Trainingslauf aus,** nur dauert er bei großen Modellen Wochen bis Monate. Auch dort schaut man auf dieselben zwei Kurven: Übungsfehler und Testfehler.`,
+  31: r`**So entsteht jede Chat-Antwort:** ein Stück nach dem anderen, jedes hängt an allen davor. Darum erscheint der Text bei Chatbots nach und nach.`,
+  32: r`**Planen, bevor es Millionen kostet:** Firmen trainieren erst kleine Modelle und rechnen dann hoch, wie gut ein großes würde und wie viel Text es dafür braucht.`,
+  33: r`**Preise verstehen:** Aus dieser Rechnung ergibt sich, was eine Antwort mindestens kostet, wie viele Chips man braucht und warum kleine Modelle schneller und billiger sind.`,
+  34: r`**Hier entsteht das Wissen eines Chatbots.** Der größte Teil der Trainingskosten fließt meist in diese Phase. Das Aufwärmen der Lernrate gehört bei großen Modellen fast immer dazu.`,
+  35: r`**Darum antworten Chatbots flüssig.** Beim ersten Wort wartest du etwas, danach geht es schnell, weil alles Alte gespeichert ist. Der Speicher dafür begrenzt auch, wie lang ein Gespräch werden kann.`,
+  36: r`**Groß, aber sparsam:** Offene Modelle wie Mixtral und DeepSeek-V3 arbeiten so. Sie haben sehr viele Parameter, rechnen pro Wort aber nur mit einem kleinen Teil davon.`,
+  37: r`**KI auf dem eigenen Gerät:** Erst durch gröberes Runden passen Sprachmodelle auf Laptop, Tablet oder Handy. Auch in Rechenzentren spart man so Speicher und Strom.`,
+  38: r`**Aus einem allgemeinen Modell ein eigenes machen:** Mit LoRA passt man es zum Beispiel an den Ton einer Firma oder an ein Fachgebiet an, ohne es ganz neu zu trainieren. Oft genügt dafür eine einzelne Grafikkarte.`,
+  39: r`**Der Schritt vom Textgenerator zum Assistenten.** ChatGPT wurde so hilfreich gemacht. Wenn du irgendwo „Welche Antwort ist besser?“ anklickst, entstehen genau solche Daten.`,
+  40: r`**So wird Claude erzogen:** Anthropic hat das Verfahren 2022 veröffentlicht. Es spart sehr viele menschliche Urteile, und die Regeln stehen lesbar auf Papier.`,
+  41: r`**Modelle, die erst nachdenken und dann antworten,** werden so trainiert. Gut klappt das, wo man die Lösung prüfen kann: bei Mathematik und beim Programmieren.`,
+  42: r`**So arbeitet Claude Code,** das auch diese App geschrieben hat: Datei lesen, ändern, testen, Fehler sehen, noch einmal. Die Rechnung zeigt, warum häufiges Prüfen so wichtig ist.`,
+  43: r`**Sicherheit:** Forschende suchen damit nach Mustern im Inneren, etwa für Täuschung, statt nur auf die Antworten zu schauen. Noch versteht man große Modelle so nur in Teilen.`,
+  44: r`**Nachrichten über KI einordnen:** Mit dem, was du jetzt weißt, kannst du bei Werbung und Schlagzeilen trennen, was belegt ist und was nur behauptet wird.`,
+  45: r`**Alles, was auf Bilder schaut:** Dokumentenscanner wie Flauve finden so den Blattrand, Autos erkennen Spuren, Ärzte bekommen Hinweise auf Röntgenbildern.`,
+  46: r`**Fotos mit Worten suchen** („Hund am Strand“) geht so. Außerdem ist es die Brücke, über die viele Chatbots Bilder verstehen und Bildgeneratoren deinen Text.`,
+  47: r`**Bildgeneratoren** wie Stable Diffusion arbeiten so. Dieselbe Idee erzeugt heute auch Videos, Musik und Vorschläge für neue Moleküle.`,
+  48: r`**Schneller zum Bild:** Mit dieser Sicht braucht ein Bildgenerator viel weniger Schritte. Dasselbe Rechnen in kleinen Schritten nutzt man auch für Wetter, Planetenbahnen und Medikamente im Körper.`,
+  49: r`**Planen statt raten:** Die Mischung aus Bauchgefühl und Suche half auch, schnellere Rechenverfahren zu finden (AlphaTensor). Überall, wo viele Züge möglich sind, ist die Idee nützlich.`,
+  50: r`**Medizin und Biologie:** Früher dauerte es oft Monate, die Form eines Proteins zu messen. Heute sind über 200 Millionen Vorhersagen frei abrufbar. Dafür gab es 2024 einen Teil des Chemie-Nobelpreises.`,
+  51: r`**Untertitel, Diktieren, Sprachassistenten.** Das Zerlegen in Töne steckt auch in MP3, in Apps, die Lieder erkennen, und in Geräten für Herzströme.`,
+  52: r`**Neue KIs schnell verstehen:** Kommt ein neues Modell heraus, musst du nur fragen: Welche dieser Bausteine nutzt es, und was ist wirklich neu?`,
+  53: r`**Selbst nachprüfen:** Zu vielen Modellen gibt es solche Tabellen. Du kannst daraus Größe, Speicherbedarf und Kosten ausrechnen, ohne jemandem glauben zu müssen.`,
+}).forEach(([id, t]) => { if (!NACHID[id]) throw new Error('Praxis ohne Einheit: ' + id); NACHID[id].w = t; });

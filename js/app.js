@@ -49,7 +49,7 @@
       if (E.fig) Grafik(document.getElementById('fig'), E.fig);
       document.getElementById('wei').onclick = () => geh(1);
     } else if (s === 1) {
-      el.innerHTML = `<div class="lese">${T(E.f)}</div>${E.b ? `<div class="bsp lese"><strong>Vorgerechnet</strong>${T(E.b)}</div>` : ''}${knopf('Weiter zur Herleitung')}${E.q ? `<ul class="quellen">${E.q.map(q => `<li>${q.replace(/\[([^\]]+)\]\((https:[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')}</li>`).join('')}</ul>` : ''}`;
+      el.innerHTML = `<div class="lese">${T(E.f)}</div>${E.b ? `<div class="bsp lese"><strong>Vorgerechnet</strong>${T(E.b)}</div>` : ''}${E.w ? `<div class="bsp wofuer lese"><strong>Wofür in der KI?</strong>${T(E.w)}</div>` : ''}${knopf('Weiter zur Herleitung')}${E.q ? `<ul class="quellen">${E.q.map(q => `<li>${q.replace(/\[([^\]]+)\]\((https:[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')}</li>`).join('')}</ul>` : ''}`;
       document.getElementById('wei').onclick = () => geh(2);
     } else if (s === 2) {
       const mal = () => {
