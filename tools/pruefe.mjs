@@ -17,7 +17,7 @@ for (const e of E) {
   if (!e.fig) klage(e, 'keine Grafik'); if (!e.her || e.her.length < 2) klage(e, 'Herleitung zu kurz');
   e.her.forEach((h, i) => { text(e, `her ${i + 1} Frage`, h[0]); text(e, `her ${i + 1}`, h[1]); });
   (e.merk || []).forEach(x => text(e, 'merk', `${x[0]} $$${x[1]}$$ ${x[2]}`));
-  if (e.z) { e.z.forEach(x => { text(e, 'Zeichen', `$${x[0]}$`); text(e, 'Zeichen', x[1]); }); text(e, 'Beispiel', e.b); if (!e.a.some(a => a.e)) klage(e, 'keine Einstiegsaufgabe'); }
+  if (e.z) { e.z.forEach(x => { text(e, 'Zeichen', /`/.test(x[0]) ? x[0] : `$${x[0]}$`); text(e, 'Zeichen', x[1]); }); text(e, 'Beispiel', e.b); if (!e.a.some(a => a.e)) klage(e, 'keine Einstiegsaufgabe'); }
   if (e.a.filter(a => !a.k).length < 2) klage(e, 'zu wenige Aufgaben'); if (new Set(e.a.map(a => a.id)).size < e.a.length) klage(e, 'doppelte Aufgaben-id'); if (/Einheit(en)? \d+[a-z]/.test(T(e.f + e.p))) klage(e, 'Verweis nicht aufgelöst');
   e.a.forEach((roh, i) => {
     aufgaben++; const wo = `Aufgabe ${i + 1}`;

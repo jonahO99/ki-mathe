@@ -39,7 +39,7 @@
   function einheit(E, oben) {
     const u = stand(E); D.zuletzt = E.id; S.sichern(); const s = u.s || 0;
     m.innerHTML = `<div class="kopfz"><span>${E.nr} von ${N}</span><span>${KAPITEL[E.kap].t}</span></div><h1>${oeff(E.t)}</h1>
-      <nav class="schritte" aria-label="Schritte">${SCHRITT.map((t, i) => `<button data-s="${i}"${i === s ? ' aria-current="step"' : ''}>${t}</button>`).join('')}</nav>${E.z && s ? `<details class="zeichen"${s === 1 ? ' open' : ''}><summary>Zeichen in dieser Einheit</summary><dl>${E.z.map(x => `<dt>${T(`$${x[0]}$`).replace(/^<p>|<\/p>$/g, '')}</dt><dd>${oeff(x[1])}</dd>`).join('')}</dl></details>` : ''}<div id="in"></div>`;
+      <nav class="schritte" aria-label="Schritte">${SCHRITT.map((t, i) => `<button data-s="${i}"${i === s ? ' aria-current="step"' : ''}>${t}</button>`).join('')}</nav>${E.z && s ? `<details class="zeichen"${s === 1 ? ' open' : ''}><summary>Zeichen in dieser Einheit</summary><dl>${E.z.map(x => `<dt>${T(/`/.test(x[0]) ? x[0] : `$${x[0]}$`).replace(/^<p>|<\/p>$/g, '')}</dt><dd>${oeff(x[1])}</dd>`).join('')}</dl></details>` : ''}<div id="in"></div>`;
     const el = document.getElementById('in');
     m.querySelector('.schritte').onclick = e => { const b = e.target.closest('[data-s]'); if (b) geh(+b.dataset.s); };
     const geh = i => { u.s = i; S.sichern(); einheit(E, true); };
