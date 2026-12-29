@@ -155,7 +155,7 @@ function transponiert(M) {
 }
 function rueckweg(A, B, G) {
   return [mal(G, transponiert(B)), mal(transponiert(A), G)];
-}`, tests: [['transponiert([[1, 2, 3], [4, 5, 6]])', [[1, 4], [2, 5], [3, 6]]], ['rueckweg([[1, 2]], [[3, 0], [1, 4]], [[1, 2]])', [[[3, 9]], [[1, 2], [2, 4]]]]] }, h: ['Spalte j von M ist `M.map(z => z[j])`. Davon brauchst du eine Liste für jedes j.', r`Die Regeln: $\bar A = G B^T$, $\bar B = A^T G$.`], l: 'Mit diesem Baustein hat die App das Training deines Modells programmiert. Den Rest kennst du aus Einheit 13.' }
+}`, tests: [['transponiert([[1, 2, 3], [4, 5, 6]])', [[1, 4], [2, 5], [3, 6]]], ['rueckweg([[1, 2]], [[3, 0], [1, 4]], [[1, 2]])', [[[3, 9]], [[1, 2], [2, 4]]]]] }, h: ['Spalte j von M ist `M.map(z => z[j])`. Davon brauchst du eine Liste für jedes j.', r`Die Regeln: $\bar A = G B^T$, $\bar B = A^T G$.`], l: 'Mit diesem Baustein hat die App das Training deines Modells programmiert. Den Rest kennst du aus Einheit 13b.' }
   ]
 });
 
@@ -175,9 +175,9 @@ Beobachte beide Kurven: Beere ist der Verlust auf den Lernnamen, Aprikose der au
 
 1. Zufälligen Stapel von 32 Namen holen (Einheit 28)
 2. Vorwärts: Logits für jede Stelle (Einheiten 21 bis 26)
-3. Verlust: mittlere Kreuzentropie (Einheit 18)
-4. Rückweg: beginnt mit $\vec p - \vec y$ (Einheit 19), dann rückwärts durch alle Knoten (Einheit 13)
-5. Schritt mit Adam (Einheit 14)
+3. Verlust: mittlere Kreuzentropie (Einheit 18b)
+4. Rückweg: beginnt mit $\vec p - \vec y$ (Einheit 19), dann rückwärts durch alle Knoten (Einheit 13b)
+5. Schritt mit Adam (Einheit 14b)
 
 ### Was die Kurven erzählen
 
@@ -197,7 +197,7 @@ Also $\sum q_i \ln p_i \le \sum q_i \ln q_i$, und mit Minus dreht sich das Zeich
   ],
   merk: [['Entropie', r`H = -\sum_i q_i \ln q_i`, 'Unvermeidbare Überraschung, Untergrenze des Verlusts.'], ['KL-Divergenz', r`\text{KL}(q \| p) = \sum_i q_i \ln \frac{q_i}{p_i} \ge 0`, 'Wie weit liegt das Modell p von der Wahrheit q entfernt?']],
   a: [
-    { q: r`Dein Testverlust ist $2,2$. Zwischen wie vielen gleich wahrscheinlichen Buchstaben schwankt das Modell im Schnitt?`, a: 9.03, tol: .06, h: [r`Perplexität (Einheit 18)`, r`$e^{2,2}$`], l: r`$e^{2,2} \approx 9,0$ statt 31 am Anfang.`, r: () => Math.exp(2.2) },
+    { q: r`Dein Testverlust ist $2,2$. Zwischen wie vielen gleich wahrscheinlichen Buchstaben schwankt das Modell im Schnitt?`, a: 9.03, tol: .06, h: [r`Perplexität (Einheit 18b)`, r`$e^{2,2}$`], l: r`$e^{2,2} \approx 9,0$ statt 31 am Anfang.`, r: () => Math.exp(2.2) },
     { q: r`Eine faire Münze: $q = (0,5;\ 0,5)$. Dein Modell glaubt $p = (0,8;\ 0,2)$. Wie groß ist die KL-Divergenz?`, a: .2231, tol: .002, h: [r`$0,5 \ln\frac{0,5}{0,8} + 0,5 \ln\frac{0,5}{0,2}$`], l: r`$0,5 \cdot (-0,470) + 0,5 \cdot 0,916 \approx 0,223$`, r: () => .5 * Math.log(.5 / .8) + .5 * Math.log(.5 / .2) },
     { q: r`Der Lernverlust ist 1,0, der Testverlust 3,0. Was hilft am ehesten?`, o: ['noch länger trainieren', 'mehr Daten, ein kleineres Modell oder früher aufhören', 'eine größere Lernrate'], a: 1, h: ['Welches Problem zeigt die Lücke zwischen den beiden Zahlen?'], l: 'Die Lücke bedeutet Überanpassung. Länger trainieren macht sie nur größer.' },
     { k: 1, q: co(r`Trainiere selbst ein Sprachmodell, ganz von Hand. ~Z~ ist eine Tafel mit Logits: ~Z[a][b]~ gehört zu „nach a kommt b“. Für jedes Paar ~[a, b]~ gilt nach Einheit 19: Der Gradient der Zeile ~Z[a]~ ist $\vec p - \vec y$. Mach pro Durchgang für jedes Paar einen Schritt mit Lernrate ~eta~ und gib am Ende ~Z~ zurück.`), code: { start: `const softmax = z => { const e = z.map(Math.exp); const s = e.reduce((a, b) => a + b); return e.map(x => x / s); };

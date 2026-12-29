@@ -40,7 +40,7 @@ Das Netz muss also nicht für jede Position neu lernen, was eine Kante ist.`],
 
 $$L = 1 - \frac{2 \sum p_i y_i}{\sum p_i + \sum y_i}$$
 
-Wer nirgends Kante sagt, hat $\sum p_i y_i = 0$ und bekommt den vollen Verlust 1. Das Blattmodell benutzt ihn zusammen mit der Kreuzentropie, bei der Kantenpunkte zusätzlich stärker zählen (Einheit 18).`]
+Wer nirgends Kante sagt, hat $\sum p_i y_i = 0$ und bekommt den vollen Verlust 1. Das Blattmodell benutzt ihn zusammen mit der Kreuzentropie, bei der Kantenpunkte zusätzlich stärker zählen (Einheit 18b).`]
   ],
   merk: [['Faltung', r`y_{ij} = \sum_{a,b} k_{ab}\, x_{i+a,\,j+b}`, 'Ein wanderndes Skalarprodukt mit immer denselben Gewichten.'], ['Dice-Verlust', r`1 - \frac{2\sum p_i y_i}{\sum p_i + \sum y_i}`, 'Misst Überlappung, gut bei seltenen Klassen.']],
   a: [
@@ -340,7 +340,7 @@ Wie Federn: zu weit auseinander zieht, zu nah drückt. So arbeiteten frühe Verf
   merk: [['Dreiecksungleichung', r`d_{ij} \le d_{ik} + d_{kj}`, 'Der Umweg ist nie kürzer.'], ['Abstand ableiten', r`\nabla_{\vec x_i} d_{ij} = \frac{\vec x_i - \vec x_j}{d_{ij}}`, 'Einheitsvektor, weg vom anderen Punkt.']],
   a: [
     { q: r`Das Netz schätzt $d_{12} = 3$, $d_{23} = 4$ und $d_{13} = 9$. Um wie viel muss $d_{13}$ mindestens sinken, damit es echte Punkte geben kann?`, a: 2, h: [r`$d_{13} \le d_{12} + d_{23}$`], l: r`Höchstens $7$ ist möglich, also um mindestens 2. Genau solche Widersprüche räumen die Dreiecks-Schritte aus.`, r: () => 9 - (3 + 4) },
-    { g: R => { const [a, b, c] = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17]][ganz(R, 0, 3)], u = nz(R, -5, 5), v = nz(R, -5, 5); return { q: r`Zwei Atome sitzen bei $(${u};\ ${v})$ und $(${u + a};\ ${v + b})$. Wie weit sind sie voneinander entfernt?`, a: c, l: r`$\sqrt{${a}^2 + ${b}^2} = ${c}$` }; }, q: '', h: ['Differenzvektor bilden, dann Pythagoras (Einheit 5).'] },
+    { g: R => { const [a, b, c] = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17]][ganz(R, 0, 3)], u = nz(R, -5, 5), v = nz(R, -5, 5); return { q: r`Zwei Atome sitzen bei $(${u};\ ${v})$ und $(${u + a};\ ${v + b})$. Wie weit sind sie voneinander entfernt?`, a: c, l: r`$\sqrt{${a}^2 + ${b}^2} = ${c}$` }; }, q: '', h: ['Differenzvektor bilden, dann Pythagoras (Einheit 5b).'] },
     { q: r`Ein Protein hat 400 Aminosäuren. Wie viele **verschiedene** Paare $(i, j)$ mit $i < j$ gibt es? Und wie viele Dreiecke $(i, j, k)$ mit $i < j < k$, in Millionen?`, a: [79800, 10.5868], tol: .05, h: [r`$\frac{n(n-1)}{2}$`, r`$\frac{n(n-1)(n-2)}{6}$`], l: r`$\frac{400 \cdot 399}{2} = 79\,800$ und $\frac{400 \cdot 399 \cdot 398}{6} \approx 10,6$ Millionen. Der Aufwand wächst mit $n^3$. Darum sind sehr lange Proteine teuer.`, r: () => [400 * 399 / 2, 400 * 399 * 398 / 6e6] },
     { k: 1, q: co(r`Bau die Federn. ~X~ ist eine Liste von Punkten ~[x, y]~, ~D~ die Tafel der Wunschabstände. Mach **einen** Gradientenschritt für alle Punkte gleichzeitig und gib die neuen Punkte zurück.`), code: { start: `function schritt(X, D, eta) {
   return X.map((p, i) => {

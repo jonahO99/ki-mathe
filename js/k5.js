@@ -72,7 +72,7 @@ $$\vec x = E_{7214}$$
 
 Mehr passiert nicht. Die Karte oben hat $d = 2$, echte Modelle haben Tausende Richtungen. Die Zahlen darin sind Parameter und starten zufällig. Erst das Training rückt verwandte Wörter zusammen.
 
-Ähnlichkeit misst man oft mit dem Kosinus aus Einheit 6:
+Ähnlichkeit misst man oft mit dem Kosinus aus Einheit 6b:
 
 $$\cos\varphi = \frac{\vec a \cdot \vec b}{|\vec a|\,|\vec b|}$$
 
@@ -338,7 +338,7 @@ $$\begin{pmatrix} \cos m\theta & -\sin m\theta \\ \sin m\theta & \cos m\theta \e
 
 Jedes Paar hat ein eigenes Tempo $\theta$: schnelle Zeiger für die Nähe, langsame für weite Entfernungen, wie Sekunden-, Minuten- und Stundenzeiger.`,
   her: [
-    [r`Beginne mit dem Bild: $\vec q$ hat den Winkel $\alpha$ und die Länge $|\vec q|$, $\vec k$ den Winkel $\beta$. Wie groß ist $\vec q \cdot \vec k$? (Einheit 6)`, r`$$\vec q \cdot \vec k = |\vec q|\,|\vec k| \cos(\beta - \alpha)$$
+    [r`Beginne mit dem Bild: $\vec q$ hat den Winkel $\alpha$ und die Länge $|\vec q|$, $\vec k$ den Winkel $\beta$. Wie groß ist $\vec q \cdot \vec k$? (Einheit 6b)`, r`$$\vec q \cdot \vec k = |\vec q|\,|\vec k| \cos(\beta - \alpha)$$
 
 Es zählt nur der Winkel **zwischen** beiden.`],
     [r`Jetzt dreht sich $\vec q$ um $m\theta$ und $\vec k$ um $n\theta$. Was wird daraus?`, r`Die Längen bleiben, die Winkel werden $\alpha + m\theta$ und $\beta + n\theta$:
@@ -434,7 +434,7 @@ Finde eine Einstellung, bei der es abwechslungsreich bleibt, aber die Katze nie 
 Für die Auswahl gibt es drei übliche Wege:
 
 - **Greedy:** immer das wahrscheinlichste. Vorhersehbar, dreht sich bei langen Texten gern im Kreis.
-- **Temperatur:** würfeln, $T$ regelt die Streuung (Einheit 17).
+- **Temperatur:** würfeln, $T$ regelt die Streuung (Einheit 17b).
 - **Top-p** (nucleus sampling): Sortiere nach Wahrscheinlichkeit. Nimm so viele Tokens, bis ihre Summe mindestens $p$ erreicht. Wirf den Rest weg und teile durch die Summe der übrigen.
 
 Der gewürfelte Teil erklärt, warum dieselbe Frage zweimal verschiedene Antworten bekommen kann.`,
