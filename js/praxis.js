@@ -3,7 +3,7 @@ Object.entries({
   '4c': r`**Beim Lernen:** Jede Korrektur wird mit dieser Steilheit malgenommen. Ist die S-Kurve flach, kommt fast nichts mehr an und das Neuron lernt kaum noch. Darum nehmen große Netze innen lieber andere Kurven.
 
 **Am Ausgang:** Bei Ja-Nein-Fragen steht die S-Kurve bis heute ganz am Ende, zum Beispiel bei „Spam oder nicht?“.`,
-  '4d': r`**Das ist Training.** Vorhersagen, Fehler messen, Gefälle ausrechnen, Regler verschieben: Sprachmodelle wie Claude oder ChatGPT werden mit genau dieser Schleife trainiert. Nur sind es dort Milliarden Regler statt zwei.
+  '4d': r`**Das ist Training.** Vorhersagen, Fehler messen, Steigungen ausrechnen, Regler verschieben: Sprachmodelle wie Claude oder ChatGPT werden mit genau dieser Schleife trainiert. Nur sind es dort Milliarden Regler statt zwei.
 
 **Bei kleinen Aufgaben** reicht manchmal wirklich ein einziges Neuron. Es heißt dann „logistische Regression“ und schätzt etwa, ob ein Kunde kündigt.`,
   5: r`**So sieht jede KI die Welt:** als Liste von Zahlen. Ein Bild ist eine Liste von Helligkeiten, ein Wort eine Liste mit oft Tausenden Zahlen.
@@ -33,7 +33,7 @@ Object.entries({
 **Im Einsatz:** ReLU ist in der Bilderkennung sehr verbreitet, auch im Netz des Dokumentenscanners Flauve. Sprachmodelle nutzen meist weichere Verwandte davon.`,
   '10b': r`**Kurven nachbauen, die niemand als Formel kennt:** Wie hängt der Preis einer Wohnung von Größe und Lage ab? Das Netz setzt sich die Antwort aus vielen Knicken zusammen. Mehr Neuronen heißt feinere Kurven.`,
   11: r`**Schuld verteilen:** Bei jeder falschen Vorhersage muss klar sein, welcher Regler wie viel dazu beigetragen hat. Programme wie PyTorch zeichnen dafür genau solche Rechenbäume auf und laufen sie rückwärts ab.`,
-  '11b': r`**Backpropagation im Kleinen:** Deine Kettenregel aus der Schule ist das Verfahren, mit dem die Regler in Sprachmodellen und Bildgeneratoren ihr Gefälle bekommen. Ohne sie wäre das Training unbezahlbar langsam.`,
+  '11b': r`**Backpropagation im Kleinen:** Deine Kettenregel aus der Schule ist das Verfahren, mit dem die Regler in Sprachmodellen und Bildgeneratoren ihre Steigung bekommen. Ohne sie wäre das Training unbezahlbar langsam.`,
   12: r`**Das passiert bei jeder Anfrage.** Tippst du etwas in einen Chatbot, laufen Zahlen nur vorwärts durch das Netz, Schicht für Schicht. Das nennt man „Inferenz“. Gelernt wird dabei nichts.`,
   '12b': r`**Lernen mit Zwischenschichten:** Früher wusste man nicht gut, wie man Neuronen in der Mitte trainiert, denn für sie gibt es keine richtige Antwort. Die Deltas lösen das. Erst damit wurden tiefe Netze möglich.`,
   '12c': r`**Warum Training so schnell ist:** Alle Gradienten einer Schicht kommen aus einer einzigen Matrixrechnung. Ein Rückweg kostet darum nur etwa zwei- bis dreimal so viel wie ein Hinweg, egal ob es tausend oder Milliarden Regler sind.`,

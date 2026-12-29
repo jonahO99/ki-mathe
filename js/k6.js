@@ -500,6 +500,6 @@ function schreibe(modell) {
 }`, tests: [['schreibe(modell)', 'anan'], ["schreibe(t => t.length < 2 ? [0, 0, 0, 1] : [1, 0, 0, 0])", 'ss']] }, h: ['`while (text.length < 50) { … }` ist sicherer als eine Endlosschleife.', 'Das größte Element finden: `let bestes = 0;` und dann alle i durchgehen. Ist `p[i] > p[bestes]`, merk dir i.', '`if (bestes === 0) break;` beendet das Wort.'], l: 'Damit hast du alle Teile einmal selbst geschrieben: Tokens, Attention, Verlust, Gradient, Training und Schreiben.' },
     { id: 'o31_2', k: 1, k: 1, q: r`Mit Temperatur nahe 0 schreibt dein Modell immer dasselbe Wort. Erkläre in zwei, drei Sätzen: Ist das dann auch das **insgesamt** wahrscheinlichste Wort? Finde ein Gegenbeispiel mit erfundenen Zahlen.`, frei: 1, h: ['Greedy wählt in jedem Schritt das Beste für den Moment. Kann ein schlechterer erster Schritt zu einem besseren Ganzen führen?'], l: r`Nein, nicht unbedingt. Beispiel: Erster Buchstabe a mit $0,6$ oder b mit $0,4$. Nach a verteilen sich die Chancen auf zehn Fortsetzungen zu je $0,1$. Nach b gibt es nur eine, mit $1,0$.
 
-Greedy nimmt a und erhält ein Wort mit $0,6 \cdot 0,1 = 0,06$. Das Wort mit b hat aber $0,4 \cdot 1 = 0,4$. Es ist wie beim Gradientenabstieg: Der steilste Schritt im Moment führt nicht immer zum tiefsten Tal.` }
+Greedy nimmt a und erhält ein Wort mit $0,6 \cdot 0,1 = 0,06$. Das Wort mit b hat aber $0,4 \cdot 1 = 0,4$. Es ist wie beim Gradientenabstieg: Der beste Schritt im Moment führt nicht immer zum besten Ende.` }
   ]
 });

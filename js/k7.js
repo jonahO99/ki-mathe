@@ -36,7 +36,7 @@ Jeder Parameter wird für jedes Token etwa 6-mal angefasst: 2-mal beim Hinweg, 4
 4. $C = 60 \cdot 10^{21} = 6 \cdot 10^{22}$ Rechnungen`,
   her: [
     [r`Woher kommen die 2 Rechnungen beim Hinweg?`, r`In $w_1 x_1 + w_2 x_2 + \dots$ gehört zu jedem Gewicht einmal Malnehmen und einmal Addieren. Das sind 2.`],
-    [r`Und warum kostet der Rückweg doppelt so viel?`, r`Er muss zwei Dinge ausrechnen: das Gefälle für jedes Gewicht und das Delta, das an die Schicht davor weitergeht (Einheit 12c). Jedes davon kostet ungefähr so viel wie ein Hinweg. Zusammen also $2 + 2 + 2 = 6$.`]
+    [r`Und warum kostet der Rückweg doppelt so viel?`, r`Er muss zwei Dinge ausrechnen: die Steigung für jedes Gewicht und das Delta, das an die Schicht davor weitergeht (Einheit 12c). Jedes davon kostet ungefähr so viel wie ein Hinweg. Zusammen also $2 + 2 + 2 = 6$.`]
   ],
   merk: [['Trainingskosten', r`C \approx 6\,N\,D`, 'Parameter mal Tokens mal 6.']],
   a: [
@@ -261,14 +261,14 @@ Es dauert also 20 Tage.`,
 
 const plan = (t, w) => t < w ? t / w : .5 * (1 + Math.cos(Math.PI * (t - w) / (1 - w)));
 einheit({
-  id: '34b', v: 2, t: 'Der Plan für die Lernrate', kurz: 'Lernratenplan', l: 'Erst vorsichtig, dann mutig, dann immer behutsamer. So landet man sicher im Tal.',
+  id: '34b', v: 2, t: 'Der Plan für die Lernrate', kurz: 'Lernratenplan', l: 'Erst vorsichtig, dann mutig, dann immer behutsamer. So trifft man am Ende genau.',
   p: r`Beim großen Training ist die Lernrate nicht konstant. Sie folgt einem Plan: erst **aufwärmen**, dann langsam ausklingen.
 
 Stell die Lernrate und die Länge des Aufwärmens ein. Finde einen Plan, bei dem der Verlust weder explodiert noch zu früh stehen bleibt.`,
   fig: {
     h: 400, x: [0, 1], y: [0, 1], rand: [10, 10, 10, 10], s: { e: 1.6, w: .02 }, ctl: [['e', 'Höchste Lernrate', .1, 3, .05], ['w', 'Anteil Aufwärmen', 0, .4, .02]],
     zeig: (g, s) => { const W = g.W, H = g.H; const K = lauf34(s.e, s.w); g.text(0, 1, 'Lernrate', { dx: 6, dy: 10, c: 'mut', fs: 13 }); g.weg(Array.from({ length: 101 }, (_, i) => [i / 100, .6 + .33 * plan(i / 100, s.w) * s.e / 3]), { c: 'apr' }); g.linie(0, .6, 1, .6, { c: 'line', w: 1 }); g.text(0, .53, 'Verlust', { dx: 6, c: 'mut', fs: 13 }); g.weg(K.map((v, i) => [i / (K.length - 1), .04 + .42 * Math.min(1.12, v / K[0])]), { c: 'acc', w: 3 }); g.linie(0, .04, 1, .04, { c: 'line', w: 1 }); },
-    aus: s => { const K = lauf34(s.e, s.w), v = K[K.length - 1]; return v > 8 ? 'Hinausgeflogen: Das Training ist explodiert.' : `Verlust am Ende: <big>${zahl(v, 3)}</big> (Start ${zahl(K[0], 1)})`; },
+    aus: s => { const K = lauf34(s.e, s.w), v = K[K.length - 1]; return v > 8 ? 'Zu weit gesprungen: Das Training ist explodiert.' : `Verlust am Ende: <big>${zahl(v, 3)}</big> (Start ${zahl(K[0], 1)})`; },
     ziel: ['Ziel: Endverlust unter 0,036', s => { const K = lauf34(s.e, s.w); return K[K.length - 1] < .036; }, 'Geschafft. Das Aufwärmen verhindert, dass die ersten, noch wilden Schritte alles zerstören.']
   },
   z: [[r`\eta_{\max}`, 'die höchste Lernrate'], ['w', 'wie lange aufgewärmt wird, als Anteil des Trainings'], ['t', 'wie weit das Training schon ist: 0 am Anfang, 1 am Ende']],
@@ -291,7 +291,7 @@ Auch das kleine Netz im Dokumentenscanner Flauve hat mit so einer Kosinus-Lernra
 3. $0{,}01 \cdot 0{,}25 = 0{,}0025$`,
   her: [
     [r`Warum ist gerade der **Anfang** so heikel?`, r`Ein zufälliges Netz macht grobe Fehler, die Gradienten sind groß und ändern sich ständig. Ein zu großer Schritt wirft dann alles durcheinander, wie in Einheit 3c.`],
-    [r`Und warum am Ende so klein?`, r`Jeder Stapel zeigt in eine etwas andere Richtung (Einheit 28b). Mit großen Schritten zittert man um das Tal herum. Werden die Schritte kleiner, beruhigt sich das, und man sinkt auf den Grund.`],
+    [r`Und warum am Ende so klein?`, r`Jeder Stapel zeigt in eine etwas andere Richtung (Einheit 28b). Mit großen Schritten springt man um die beste Einstellung herum. Werden die Schritte kleiner, beruhigt sich das, und der Fehler sinkt noch ein Stück.`],
     [r`Für Neugierige: Wie sieht das Ausklingen als Formel aus?`, r`$$\eta = \eta_{\max} \cdot \frac12\left(1 + \cos\left(\pi \cdot \frac{t - w}{1 - w}\right)\right)$$
 
 Am Anfang ist $\cos 0 = 1$, also $\frac12 \cdot 2 = 1$. Am Ende ist $\cos\pi = -1$, also $\frac12 \cdot 0 = 0$.`]
@@ -310,7 +310,7 @@ Am Anfang ist $\cos 0 = 1$, also $\frac12 \cdot 2 = 1$. Am Ende ist $\cos\pi = -
 }`, tests: [['lernrate(0.05, 0.1, 2)', 1], ['lernrate(0.1, 0.1, 2)', 2], ['lernrate(0.55, 0.1, 2)', 1], ['lernrate(1, 0.1, 2)', 0]] }, h: ['`if (t < w) return …;` für das Aufwärmen.', 'Danach die Kosinusformel abschreiben, Klammer für Klammer.'], l: 'Dieser Plan gehört zu den am häufigsten benutzten überhaupt.' }
   ]
 });
-/* Rinne mit steiler Wand: Am Anfang ist sie steil, unterwegs wird sie flacher. Wer zu weit springt, ist draußen. */
+/* Zwei Regler, einer wirkt anfangs sehr stark. Wer zu weit springt, ist draußen. */
 function lauf34(e, w) { const n = 60, K = []; let x = 4, y = 1, raus = false; for (let i = 0; i <= n; i++) { const k = 1 + 2.6 * Math.exp(-i / 6); K.push(raus ? 9 : .5 * (.03 * x * x + k * y * y) + .02); const h = e * plan((i + .5) / (n + 1), w); x -= h * .03 * x; y -= h * k * y; if (Math.abs(y) > 2.5) raus = true; } return K; }
 
 einheit({

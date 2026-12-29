@@ -491,14 +491,14 @@ const TAL2 = { f: (x, y) => .5 * (.12 * x * x + 2.4 * y * y), g: (x, y) => [.12 
 const laufe = (art, e, n) => { let x = -4.5, y = 1.8, m = [0, 0], v = [0, 0]; const P = [[x, y]]; for (let t = 1; t <= n; t++) { const g = TAL2.g(x, y); if (art === 0) { x -= e * g[0]; y -= e * g[1]; } else if (art === 1) { m = m.map((q, i) => .9 * q + .1 * g[i]); x -= e * 2.5 * m[0]; y -= e * 2.5 * m[1]; } else { m = m.map((q, i) => .9 * q + .1 * g[i]); v = v.map((q, i) => .99 * q + .01 * g[i] ** 2); const s = m.map((q, i) => .5 * e * (q / (1 - .9 ** t)) / (Math.sqrt(v[i] / (1 - .99 ** t)) + 1e-8)); x -= s[0]; y -= s[1]; } P.push([Math.max(-9, Math.min(9, x)), Math.max(-6, Math.min(6, y))]); } return P; };
 const ZITTER = [6, -4, 7, -3, 5, -5, 8, -2, 6, -4, 7, -3];
 einheit({
-  v: 2, t: 'Lernen mit Schwung', kurz: 'Schwung', l: 'Ein Ball rollt nicht im Zickzack. Mit etwas Gedächtnis wird auch das Lernen ruhiger.',
+  v: 2, t: 'Lernen mit Schwung', kurz: 'Schwung', l: 'Wer sich die letzten Schritte merkt, läuft nicht im Zickzack. So wird das Lernen ruhiger.',
   p: r`Jeder Balken ist der Gradient eines Schritts. Er springt ständig zwischen Plus und Minus hin und her.
 
 Die Linie ist ein Mittelwert mit **Gedächtnis**. Dreh am Gedächtnis: Wie ruhig wird die Linie, und wie träge?`,
   fig: {
     h: 300, x: [0, 12.6], y: [-6, 9], s: { b: .5 }, ctl: [['b', 'Gedächtnis β', 0, .95, .05]],
     zeig: (g, s) => { g.linie(0, 0, 12.6, 0, { c: 'mut', w: 1 }); let m = 0; const P = []; ZITTER.forEach((v, i) => { g.kasten(i + .3, Math.min(0, v), .7, Math.abs(v), { f: 't1' }); m = s.b * m + (1 - s.b) * v; P.push([i + .65, m]); }); g.weg(P, { c: 'acc', w: 3 }); P.forEach(q => g.pt(...q, { c: 'acc', r: 4, s: 'no' })); },
-    ziel: ['Ziel: Die Linie soll am Ende nicht mehr unter null rutschen (Gedächtnis mindestens 0,8).', s => s.b >= .8, 'Ruhig genug. Das Hin und Her hebt sich auf, übrig bleibt die gemeinsame Richtung: leicht positiv.']
+    ziel: ['Ziel: Die Linie soll am Ende nicht mehr unter null fallen (Gedächtnis mindestens 0,8).', s => s.b >= .8, 'Ruhig genug. Das Hin und Her hebt sich auf, übrig bleibt die gemeinsame Richtung: leicht positiv.']
   },
   z: [['g', 'der Gradient von jetzt'], ['m', 'der Schwung: ein Mittelwert der letzten Gradienten'], [r`\beta`, 'Beta, das Gedächtnis: meistens 0,9']],
   f: r`Man geht nicht nach dem Gradienten von jetzt, sondern nach dem **Schwung** $m$. Er besteht aus viel Vergangenheit und ein bisschen Neuem:
@@ -519,13 +519,13 @@ Die 0,9 heißt $\beta$ (Beta). Allgemein steht da $m_{\text{neu}} = \beta\, m + 
 Der neue Gradient zeigt zwar in die Gegenrichtung, aber der Schwung läuft noch weiter. Er ist nur langsamer geworden.`,
   her: [
     [r`Warum müssen sich 0,9 und 0,1 zu 1 ergänzen?`, r`Damit es ein Mittelwert bleibt. Ist der Gradient immer gleich, zum Beispiel 4, dann soll der Schwung auf Dauer auch 4 sein: $0{,}9 \cdot 4 + 0{,}1 \cdot 4 = 4$. Passt.`],
-    [r`Der Schwung startet bei 0, und jeder Gradient ist 4. Wie groß ist er nach dem ersten und zweiten Schritt?`, r`Erster Schritt: $0{,}9 \cdot 0 + 0{,}1 \cdot 4 = 0{,}4$. Zweiter: $0{,}9 \cdot 0{,}4 + 0{,}1 \cdot 4 = 0{,}76$. Der Schwung muss erst Fahrt aufnehmen, wie ein schwerer Ball.`]
+    [r`Der Schwung startet bei 0, und jeder Gradient ist 4. Wie groß ist er nach dem ersten und zweiten Schritt?`, r`Erster Schritt: $0{,}9 \cdot 0 + 0{,}1 \cdot 4 = 0{,}4$. Zweiter: $0{,}9 \cdot 0{,}4 + 0{,}1 \cdot 4 = 0{,}76$. Der Schwung muss sich erst aufbauen.`]
   ],
   merk: [['Schwung', r`m \leftarrow \beta m + (1-\beta)\,g`, 'Viel Vergangenheit, ein bisschen Neues.']],
   a: [
-    { id: 'n1', e: 1, q: r`Schwung $m = 10$, neuer Gradient $g = 0$, Gedächtnis $0,9$. Wie groß ist der neue Schwung?`, a: 9, h: [r`$0,9 \cdot 10 + 0,1 \cdot 0$`], l: r`$9 + 0 = 9$. Der Ball rollt weiter, auch wenn es gerade flach ist.`, r: () => .9 * 10 },
+    { id: 'n1', e: 1, q: r`Schwung $m = 10$, neuer Gradient $g = 0$, Gedächtnis $0,9$. Wie groß ist der neue Schwung?`, a: 9, h: [r`$0,9 \cdot 10 + 0,1 \cdot 0$`], l: r`$9 + 0 = 9$. Der Regler bewegt sich weiter, obwohl der neue Gradient null ist.`, r: () => .9 * 10 },
     { id: 'o14_0', e: 1, g: R => { const m = nz(R, -5, 5), g2 = nz(R, -9, 9), v = .9 * m + .1 * g2; return { q: r`Der Schwung ist gerade $m = ${m}$, der neue Gradient $g = ${g2}$, dazu $\beta = 0,9$. Wie groß ist $m$ danach?`, a: v, l: r`$0,9 \cdot (${m}) + 0,1 \cdot (${g2}) = ${zahl(v)}$` }; }, q: '', h: [r`$\beta m + (1-\beta) g$`] },
-    { id: 'o14_1', q: r`Der Gradient eines Gewichts wechselt in jedem Schritt das Vorzeichen: $+8, -8, +8, -8, \dots$ Was macht Schwung daraus?`, o: ['Große Schritte in beide Richtungen.', 'Kleine Schritte, das Hin und Her hebt sich weitgehend auf.', 'Immer größere Schritte in eine Richtung.'], a: 1, h: ['Was ist der Mittelwert von +8 und −8?'], l: 'Der gleitende Mittelwert bleibt nahe 0. Das ist genau das Zickzack in der steilen Richtung des Tals, das der Schwung beruhigt.' },
+    { id: 'o14_1', q: r`Der Gradient eines Gewichts wechselt in jedem Schritt das Vorzeichen: $+8, -8, +8, -8, \dots$ Was macht Schwung daraus?`, o: ['Große Schritte in beide Richtungen.', 'Kleine Schritte, das Hin und Her hebt sich weitgehend auf.', 'Immer größere Schritte in eine Richtung.'], a: 1, h: ['Was ist der Mittelwert von +8 und −8?'], l: 'Der gleitende Mittelwert bleibt nahe 0. Genau dieses Hin und Her beruhigt der Schwung.' },
     { id: 'n2', q: r`Der neue Schwung ist $m = 3$, das Gewicht steht bei $w = 2$, die Lernrate ist $0,1$. Wo steht $w$ nach dem Schritt?`, a: 1.7, h: ['Wie immer: alter Wert minus Lernrate mal …, nur diesmal mit dem Schwung.'], l: r`$2 - 0,1 \cdot 3 = 1,7$`, r: () => 2 - .1 * 3 },
     { id: 'n3', k: 1, q: r`Der Schwung startet bei 0, jeder Gradient ist 10, das Gedächtnis ist $0,5$. Nach wie vielen Schritten ist der Schwung zum ersten Mal größer als 9?`, a: 4, tol: 0, h: ['Rechne Schritt für Schritt: 5, dann 7,5, dann …'], l: r`$5;\ 7,5;\ 8,75;\ 9,375$. Nach 4 Schritten.`, r: () => { let m = 0, n = 0; while (m <= 9) { m = .5 * m + 5; n++; } return n; } }
   ]
@@ -533,7 +533,7 @@ Der neue Gradient zeigt zwar in die Gegenrichtung, aber der Schwung läuft noch 
 
 einheit({
   id: '14b', v: 2, t: 'Adam: jeder Regler sein eigenes Tempo', kurz: 'AdamW', l: 'Das Lernverfahren, mit dem fast alle großen Sprachmodelle trainiert werden.',
-  p: r`Ein langes, enges Tal: In einer Richtung ist es steil, in der anderen fast flach. Drei Verfahren starten am selben Ort:
+  p: r`Zwei Regler: Der eine (hoch und runter) wirkt sehr stark auf den Fehler, der andere (links und rechts) kaum. Auf jeder Linie ist der Fehler gleich groß. Drei Verfahren starten mit derselben Einstellung:
 
 - **schwarz:** einfacher Gradientenabstieg
 - **Aprikose:** mit Schwung
@@ -542,7 +542,7 @@ einheit({
 Erhöhe die Zahl der Schritte. Wer kommt zuerst an, wer verzettelt sich?`,
   fig: {
     h: 360, x: [-5.4, 2.4], y: [-2.4, 2.4], s: { n: 12, e: .5 }, ctl: [['n', 'Schritte', 0, 60, 1], ['e', 'Lernrate η', .05, 1, .05]],
-    zeig: (g, s) => { [.1, .4, 1, 1.9, 3, 4.4].forEach(c => { const P = []; for (let k = 0; k <= 80; k++) { const t = k / 80 * 2 * Math.PI, a = Math.sqrt(2 * c / .12) * Math.cos(t), b = Math.sqrt(2 * c / 2.4) * Math.sin(t); if (a > -5.4 && a < 2.4) P.push([a, b]); } P.sort((p, q) => Math.atan2(p[1], p[0] + 1) - Math.atan2(q[1], q[0] + 1)); g.kurve(x => { const q = 2 * c - .12 * x * x; return q >= 0 ? Math.sqrt(q / 2.4) : NaN; }, { c: 'line', w: 1.4 }); g.kurve(x => { const q = 2 * c - .12 * x * x; return q >= 0 ? -Math.sqrt(q / 2.4) : NaN; }, { c: 'line', w: 1.4 }); }); ['ink', 'apr', 'acc'].forEach((c, i) => { const P = laufe(i, s.e, s.n); g.weg(P, { c, w: 2 }); P.forEach((q, k) => g.pt(...q, { c, r: k === P.length - 1 ? 7 : 2.5, s: 'no' })); }); g.pt(0, 0, { r: 4, c: 'w' }); g.text(0, 0, 'Tal', { dx: 9, dy: 5 }); },
+    zeig: (g, s) => { [.1, .4, 1, 1.9, 3, 4.4].forEach(c => { const P = []; for (let k = 0; k <= 80; k++) { const t = k / 80 * 2 * Math.PI, a = Math.sqrt(2 * c / .12) * Math.cos(t), b = Math.sqrt(2 * c / 2.4) * Math.sin(t); if (a > -5.4 && a < 2.4) P.push([a, b]); } P.sort((p, q) => Math.atan2(p[1], p[0] + 1) - Math.atan2(q[1], q[0] + 1)); g.kurve(x => { const q = 2 * c - .12 * x * x; return q >= 0 ? Math.sqrt(q / 2.4) : NaN; }, { c: 'line', w: 1.4 }); g.kurve(x => { const q = 2 * c - .12 * x * x; return q >= 0 ? -Math.sqrt(q / 2.4) : NaN; }, { c: 'line', w: 1.4 }); }); ['ink', 'apr', 'acc'].forEach((c, i) => { const P = laufe(i, s.e, s.n); g.weg(P, { c, w: 2 }); P.forEach((q, k) => g.pt(...q, { c, r: k === P.length - 1 ? 7 : 2.5, s: 'no' })); }); g.pt(0, 0, { r: 4, c: 'w' }); g.text(0, 0, 'kleinster Fehler', { dx: 9, dy: 5 }); },
     aus: s => ['einfach', 'Schwung', 'Adam'].map((t, i) => { const q = laufe(i, s.e, s.n).pop(); return `${t}: Fehler ${zahl(TAL2.f(...q), 3)}`; }).join(', ')
   },
   z: [['m', 'der Schwung, wie in der letzten Einheit'], ['v', 'die übliche Größe der Gradienten (zum Quadrat) dieses Reglers'], [r`\sqrt v`, 'die übliche Größe selbst'], [r`\eta`, 'die Lernrate']],

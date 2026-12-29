@@ -14,7 +14,7 @@
   /* ---------- Start ---------- */
   function start() {
     const E = jetzt(), geschafft = EINHEITEN.filter(e => da(e.id)).length, f = faellig(), wk = EINHEITEN.filter(e => wacklig(e.id) && !f.includes(e));
-    m.innerHTML = `<section class="weg2"><h2>${geschafft ? `${geschafft} von ${N} Schritten bergab` : `${N} Schritte bergab, bis du verstehst, wie KI rechnet`}</h2><svg height="290" role="img" aria-label="Lernweg als fallende Kurve, ${geschafft} von ${N} Einheiten geschafft"></svg></section>
+    m.innerHTML = `<section class="weg2"><h2>${geschafft ? `${geschafft} von ${N} Schritten geschafft` : `${N} Schritte, bis du verstehst, wie KI rechnet`}</h2><svg height="290" role="img" aria-label="Lernweg als fallende Kurve, ${geschafft} von ${N} Einheiten geschafft"></svg></section>
     <section class="jetzt"><div><p class="mut" style="margin:0 0 6px">Einheit ${E.nr}</p><h1>${oeff(E.t)}</h1><p>${oeff(E.l)}</p><a class="k go" href="#e${E.id}">${D.u[E.id] && (D.u[E.id].s || Object.keys(D.u[E.id].a).length) ? 'Weiterlernen' : 'Loslegen'}</a></div><div id="vor"></div>
     <div><h2>Auffrischen</h2>${f.length ? `<ul class="auf">${f.slice(0, 4).map(e => `<li><a class="k" href="#e${e.id}">${e.kurz || oeff(e.t)}</a><span class="mut">${wacklig(e.id) ? 'wacklig' : 'heute'}</span></li>`).join('')}</ul><a class="k go" href="#auffrischen">${Math.min(8, f.length)} ${f.length === 1 ? 'Aufgabe' : 'Aufgaben'} wiederholen</a>` : `<p class="mut" style="margin-top:8px">${geschafft ? 'Heute ist nichts fällig.' : 'Was du gelernt hast, taucht hier nach ein paar Tagen wieder auf.'}</p>${wk.length ? `<ul class="auf">${wk.slice(0, 4).map(e => `<li><a class="k" href="#e${e.id}">${e.kurz || oeff(e.t)}</a><span class="mut">wacklig</span></li>`).join('')}</ul>` : ''}`}</div></section>
     <a class="k f3" style="margin-top:28px" href="#karte">Wie hängt alles zusammen?</a>
@@ -117,5 +117,29 @@
     document.title = E ? `${E.t.replace(/\$/g, '')} · Wie KI rechnet` : 'Wie KI rechnet'; scrollTo(0, 0);
   }
   addEventListener('hashchange', weiche); weiche();
-  if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) { navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => { const o = document.getElementById('off'); if (o) o.textContent = 'Bereit für offline.'; }).catch(() => {}); }
+  /* ---------- Neue Fassung: sucht beim Öffnen und bei jeder Rückkehr, lädt erst auf Antippen neu ---------- */
+  const NEU = document.getElementById('neu'), MERK = 'ki-mathe-neu'; let wartet = false;
+  const hinweis = () => { NEU.hidden = !wartet || /^#(t\d|auffrischen)/.test(location.hash); };
+  const felder = () => [...m.querySelectorAll('#auf input, #auf textarea.code')];
+  NEU.onclick = () => {
+    const n = m.querySelector('[data-n][aria-current]'); S.sichern();
+    try { sessionStorage.setItem(MERK, JSON.stringify({ h: location.hash, n: n ? n.dataset.n : null, w: felder().map(x => x.value), y: scrollY })); } catch (e) {}
+    location.reload();
+  };
+  try {
+    const x = JSON.parse(sessionStorage.getItem(MERK)); sessionStorage.removeItem(MERK);
+    if (x && x.h === location.hash) { const b = x.n != null && m.querySelector(`[data-n="${x.n}"]`); if (b) b.click(); felder().forEach((f, i) => { if (!f.disabled && x.w[i]) f.value = x.w[i]; }); setTimeout(() => scrollTo(0, x.y), 60); }
+  } catch (e) {}
+  addEventListener('hashchange', hinweis);
+  if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
+    const SW = navigator.serviceWorker; let schon = !!SW.controller, zuletzt = 0;
+    SW.addEventListener('controllerchange', () => { if (schon) { wartet = true; hinweis(); } schon = true; });
+    SW.addEventListener('message', e => { if (e.data === 'neue-fassung' && e.ports[0]) e.ports[0].postMessage('da'); }); if (SW.startMessages) SW.startMessages();
+    if (/[?&]neu=/.test(location.search)) history.replaceState(null, '', location.pathname + location.hash);
+    SW.register('sw.js', { updateViaCache: 'none' }).then(r => {
+      const suche = () => { if (document.visibilityState === 'visible' && Date.now() - zuletzt > 30000) { zuletzt = Date.now(); r.update().catch(() => {}); } };
+      suche(); ['visibilitychange', 'pageshow', 'focus', 'online'].forEach(e => (e === 'visibilitychange' ? document : window).addEventListener(e, suche)); setInterval(suche, 600000);
+      return SW.ready;
+    }).then(() => { const o = document.getElementById('off'); if (o) o.textContent = 'Bereit für offline.'; }).catch(() => {});
+  }
 })();

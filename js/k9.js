@@ -333,7 +333,7 @@ Der Computer löst sie mit dem **Euler-Verfahren**, in kleinen Schritten:
 
 $$\text{neu} = \text{alt} + h \cdot \text{Geschwindigkeit}$$
 
-Kommt dir das bekannt vor? Beim Gradientenabstieg gehst du genauso: ein kleiner Schritt in eine Richtung, dann neu nachsehen.`,
+Kommt dir das bekannt vor? Beim Gradientenabstieg gehst du genauso: ein kleiner Schritt in eine Richtung, dann neu ausrechnen.`,
   b: r`100 mg, $k = 0{,}3$ pro Stunde, Schritte von $h = 1$ Stunde.
 
 1. Geschwindigkeit: $-0{,}3 \cdot 100 = -30$
@@ -578,7 +578,7 @@ Den Rest macht der Gradientenabstieg. So arbeiteten frühe Verfahren. AlphaFold 
 2. Der direkte Weg wäre mit 8 länger als der Umweg. Unmöglich.
 3. Mindestens eine der drei Schätzungen ist falsch.`,
   her: [
-    [r`Zwei Punkte liegen auf einer Zahlengeraden bei 0 und 5, gewünscht ist der Abstand 3. In welche Richtung und wie stark zieht die Feder am rechten Punkt? Leite $(d - 3)^2$ ab.`, r`Ableitung: $2(d - 3) = 2 \cdot 2 = 4$. Positiv heißt: Der Verlust wächst, wenn der Punkt weiter weggeht. Bergab geht es also **zurück**, zum anderen Punkt hin.`],
+    [r`Zwei Punkte liegen auf einer Zahlengeraden bei 0 und 5, gewünscht ist der Abstand 3. In welche Richtung und wie stark zieht die Feder am rechten Punkt? Leite $(d - 3)^2$ ab.`, r`Ableitung: $2(d - 3) = 2 \cdot 2 = 4$. Positiv heißt: Der Verlust wächst, wenn der Punkt weiter weggeht. Kleiner wird er also, wenn der Punkt **zurück** geht, zum anderen hin.`],
     [r`Für den Knacker: In der Ebene hat der Punkt $\vec x_i$ zwei Koordinaten. In welche Richtung zeigt die Kraft der Feder?`, r`Entlang der Verbindungslinie. Man nimmt den Vektor vom anderen Punkt her und teilt durch seine Länge, dann hat er Länge 1:
 
 $$\text{Gradient} = 2\,(d - D) \cdot \frac{\vec x_i - \vec x_j}{d}$$

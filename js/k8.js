@@ -233,12 +233,12 @@ einheit({
   id: '40b', v: 2, t: 'Ein Richter, der auch zweifeln darf', kurz: 'Weiche Urteile', l: '„Zu 80 Prozent A“ ist ehrlicher als „A“. Und das Modell lernt daraus besser.',
   p: r`Ein KI-Richter vergleicht zwei Antworten. Er sagt nicht nur A oder B, sondern **wie sicher** er ist (gestrichelte Linie). Die Kurve zeigt, wie falsch das Modell liegt.
 
-Schieb den Punkt ins Tal. Wo liegt es? Und ist der Verlust dort null?`,
+Schieb den Punkt dorthin, wo der Verlust am kleinsten ist. Wo ist das? Und ist er dort null?`,
   fig: {
     h: 270, x: [0, 1], y: [0, 3], rand: [30, 10, 20, 32], s: { q: .8, p: .5 }, ctl: [['q', 'Richter: Chance für Antwort A', .5, 1, .01], ['p', 'Modell glaubt', .02, .98, .01]],
     zeig: (g, s) => { g.achsen('Modell glaubt', 'Verlust'); const f = p => -s.q * Math.log(p) - (1 - s.q) * Math.log(1 - p); g.kurve(f, { von: [.01, .99] }); g.linie(s.q, 0, s.q, 3, { c: 'mut', w: 1.5, d: 1 }); g.pt(s.p, f(s.p), { c: 'acc', r: 9, s: 'no' }); },
     aus: s => `Verlust <big>${zahl(-s.q * Math.log(s.p) - (1 - s.q) * Math.log(1 - s.p))}</big>`,
-    ziel: ['Ziel: Richter auf 80 % stellen und den Punkt ins Tal bringen', s => Math.abs(s.q - .8) < .001 && Math.abs(s.p - .8) < .011, 'Genau: Am besten ist es, die Unsicherheit des Richters zu übernehmen, nicht 100 % zu behaupten.']
+    ziel: ['Ziel: Richter auf 80 % stellen und den kleinsten Verlust finden', s => Math.abs(s.q - .8) < .001 && Math.abs(s.p - .8) < .011, 'Genau: Am besten ist es, die Unsicherheit des Richters zu übernehmen, nicht 100 % zu behaupten.']
   },
   z: [['q', 'wie sicher der Richter für A ist'], [r`\hat p`, 'gesprochen „p Dach“: was das Belohnungsmodell für A vorhersagt']],
   f: r`Der Richter bekommt einen Grundsatz und zwei Antworten und wird gefragt: „A oder B?“ Als Sprachmodell gibt er für beide Buchstaben Punktzahlen aus. Softmax macht daraus $q$, zum Beispiel 80 % für A.
@@ -257,8 +257,8 @@ $$\hat p - q$$`,
 
 Bei einem harten Urteil „A gewinnt“ wäre es $0{,}9 - 1 = -0{,}1$. Das Modell würde noch selbstsicherer, obwohl der Fall unklar ist.`,
   her: [
-    [r`Warum ist der Verlust im Tal nicht null?`, r`Weil der Richter selbst unsicher ist. Übrig bleibt genau seine Entropie (Einheit 30b). Bei 80 % sind das 0,50. Null wird sie nur, wenn er sich vollkommen sicher ist.`],
-    [r`Zeige mit der Ableitung, dass das Tal bei $\hat p = q$ liegt.`, r`$$\frac{dL}{d\hat p} = -\frac{q}{\hat p} + \frac{1 - q}{1 - \hat p} = 0$$
+    [r`Warum ist selbst der kleinste Verlust nicht null?`, r`Weil der Richter selbst unsicher ist. Übrig bleibt genau seine Entropie (Einheit 30b). Bei 80 % sind das 0,50. Null wird sie nur, wenn er sich vollkommen sicher ist.`],
+    [r`Zeige mit der Ableitung, dass der Verlust bei $\hat p = q$ am kleinsten ist.`, r`$$\frac{dL}{d\hat p} = -\frac{q}{\hat p} + \frac{1 - q}{1 - \hat p} = 0$$
 
 Umstellen: $q(1 - \hat p) = (1 - q)\hat p$. Ausmultiplizieren und kürzen: $q = \hat p$.`]
   ],
@@ -510,12 +510,12 @@ einheit({
   id: '43b', v: 2, t: 'Gedanken in Zutaten zerlegen', kurz: 'Sparse Autoencoder', l: 'Wie Forschende in Claude ein Merkmal für die Golden Gate Bridge fanden.',
   p: r`Eine Zahl, hier die 1, soll aus einer Zutat $f$ nachgebaut werden. Die Kurve zählt zwei Kosten zusammen: Der Nachbau soll **genau** sein, und jede Zutat **kostet** etwas.
 
-Such das Tal. Erhöhe dann den Preis. Wohin wandert es? Ab wann benutzt man die Zutat gar nicht mehr?`,
+Such die Stelle mit den kleinsten Kosten. Erhöhe dann den Preis. Wohin verschiebt sie sich? Ab wann benutzt man die Zutat gar nicht mehr?`,
   fig: {
     h: 320, x: [0, 1.3], y: [0, 2.2], s: { l: .4, f: .3 }, ctl: [['l', 'Preis pro Zutat λ', 0, 3, .1], ['f', 'Menge der Zutat f', 0, 1.2, .05]],
     zeig: (g, s) => { g.achsen('f', 'Kosten'); g.skala([.5, 1], [1, 2]); const L = f => (1 - f) ** 2 + s.l * f; g.kurve(L, { c: 'acc' }); g.kurve(f => s.l * f, { c: 'apr2', w: 2 }); g.pt(s.f, L(s.f), { c: 'apr', r: 9 }); },
     aus: s => `ungenau ${zahl((1 - s.f) ** 2)} + Preis ${zahl(s.l * s.f)} = <big>${zahl((1 - s.f) ** 2 + s.l * s.f)}</big>`,
-    ziel: ['Ziel: Stell den Preis so ein, dass das Tal ganz links bei f = 0 liegt, und geh dorthin.', s => s.l >= 2 && s.f === 0, 'Genau: Ab einem Preis von 2 lohnt sich die Zutat nicht mehr. So bleiben nur die wichtigen übrig.']
+    ziel: ['Ziel: Stell den Preis so ein, dass die Kosten ganz links bei f = 0 am kleinsten sind, und schieb den Punkt dorthin.', s => s.l >= 2 && s.f === 0, 'Genau: Ab einem Preis von 2 lohnt sich die Zutat nicht mehr. So bleiben nur die wichtigen übrig.']
   },
   z: [[r`\vec x`, 'der Vektor im Innern des Modells, den man verstehen will'], [r`\hat{\vec x}`, 'der Nachbau aus Zutaten'], ['f_i', 'wie viel von Zutat i benutzt wird'], [r`\lambda`, 'Lambda, der Preis pro Zutat']],
   f: r`Stell dir vor, du schmeckst eine Suppe und willst wissen, was drin ist. Ein **Sparse Autoencoder** macht das mit den Vektoren im Innern eines Modells. Er baut $\vec x$ aus wenigen Zutaten nach und bezahlt für zwei Dinge:
