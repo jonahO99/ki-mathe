@@ -2,7 +2,7 @@
 
 Eine Lern-App, die von der ersten Geraden bis zum eigenen kleinen Sprachmodell die Mathematik hinter moderner KI erklärt.
 
-- 109 Einheiten in 10 Kapiteln: Gradientenabstieg, Vektoren und Matrizen, neuronale Netze, Wahrscheinlichkeit, Transformer, ein eigenes Sprachmodell, Skalierung, RLHF und Nachdenken, spezialisierte KIs
+- 112 Einheiten in 10 Kapiteln: Gradientenabstieg, Vektoren und Matrizen, neuronale Netze, Wahrscheinlichkeit, Transformer, ein eigenes Sprachmodell, Skalierung, RLHF und Nachdenken, spezialisierte KIs
 - Jede Einheit in vier Schritten: ausprobieren, Formel, herleiten, Aufgaben (über 450, vom leichten Einstieg bis zum freiwilligen Knacker)
 - In Kapitel 6 trainiert ein echter Transformer mit 12 800 Parametern direkt im Browser
 - Läuft offline, speichert nur auf dem Gerät, sendet nichts

@@ -131,5 +131,8 @@ Object.entries({
   51: r`**Lieder erkennen, Musik komprimieren, Störgeräusche entfernen:** Alles beginnt mit dem Zerlegen in Töne. Auch MP3 lässt auf dieser Grundlage weg, was man kaum hört.`,
   '51b': r`**Untertitel, Diktieren, Sprachassistenten.** Whisper ist frei verfügbar und läuft in kleinen Fassungen sogar auf dem Handy.`,
   52: r`**Neue KIs schnell verstehen:** Kommt ein neues Modell heraus, musst du nur fragen: Welche dieser Bausteine nutzt es, und was ist wirklich neu?`,
-  53: r`**Selbst nachprüfen:** Zu vielen Modellen gibt es solche Tabellen. Du kannst daraus Größe, Speicherbedarf und Kosten ausrechnen, ohne jemandem glauben zu müssen.`,
+  '52b': r`**Vorhersagen mit Unsicherheit:** Wetter-KIs und selbstfahrende Autos sagen nicht nur eine Zahl, sondern auch, wie sicher sie ist. Trainiert werden sie oft mit genau dieser Überraschung.`,
+  53: r`**Baupläne offener Modelle** stehen frei im Netz, meist als kleine Liste mit solchen Namen. Wer sie lesen kann, versteht jedes neue Modell in einer Minute.`,
+  '53b': r`**Läuft das auf meinem Gerät?** Aus der Tabelle folgen Größe, Speicherbedarf und ungefähre Kosten, ohne jemandem glauben zu müssen.`,
+  '53c': r`**Werbung durchschauen:** Mit einer Überschlagsrechnung erkennst du in zwei Minuten, ob eine Meldung über ein neues Modell überhaupt stimmen kann.`,
 }).forEach(([id, t]) => { if (!NACHID[id]) throw new Error('Praxis ohne Einheit: ' + id); NACHID[id].w = t; });
