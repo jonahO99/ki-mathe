@@ -53,7 +53,7 @@ function Grafik(el, spec, mini) {
   const neu = () => {
     bau();
     for (const c of ctl) { const w = el.querySelector(`[data-w="${c[0]}"]`), i = el.querySelector(`[data-k="${c[0]}"]`); w.textContent = c[5] ? c[5](s[c[0]]) : zahl(s[c[0]], c[4] >= 1 ? 0 : c[4] >= .1 ? 1 : 2); if (document.activeElement !== i || laeuft) i.value = s[c[0]]; }
-    if (aus) aus.innerHTML = spec.aus(s);
+    if (aus) aus.innerHTML = nummern(spec.aus(s));
     if (ziel) { if (!geschafft && spec.ziel[1](s)) geschafft = true; ziel.classList.toggle('da', geschafft); const t = geschafft ? spec.ziel[2] || 'Geschafft.' : spec.ziel[0]; if (ziel.dataset.t !== t) { ziel.dataset.t = t; ziel.innerHTML = typeof T === 'function' ? T(t).replace(/^<p>|<\/p>$/g, '') : t; } }
     if (lk) lk.textContent = laeuft ? 'Anhalten' : spec.lauf[0];
   };

@@ -44,6 +44,13 @@ $$p = \sigma(z) = \frac{1}{1 + e^{-z}}$$
 Mehr musst du über $\sigma$ noch nicht wissen: Große negative Zahlen werden fast 0, große positive fast 1, und bei $z = 0$ steht es genau auf der Kippe. Was es mit dem $e$ auf sich hat, kommt in Einheit 15.
 
 Ein modernes Sprachmodell besteht aus Milliarden solcher Zahlen $w$ und $b$. „Lernen“ heißt immer dasselbe: diese Zahlen so verschieben, dass der Fehler sinkt.`,
+  z: [['x', 'die Eingabe'], ['w', 'das Gewicht: wie stark die Eingabe zählt'], ['b', 'die Verschiebung: wo die Grenze liegt'], ['z', 'das Zwischenergebnis der Geraden'], [r`\sigma`, 'Sigma, die S-Kurve'], ['p', 'die Antwort des Neurons zwischen 0 und 1']],
+  b: r`Ein Neuron schätzt, ob du eine Klausur bestehst. Die Eingabe $x$ sind deine Lernstunden, dazu $w = 2$ und $b = -6$. Du lernst 4 Stunden.
+
+1. Gerade: $z = 2 \cdot 4 + (-6) = 2$
+2. S-Kurve, aus der Tabelle: $\sigma(2) = 0{,}88$
+
+Das Neuron ist sich zu 88 % sicher, dass du bestehst. Bei 3 Stunden wäre $z = 0$, also genau 50 %. Ohne Lernen startet es bei $-6$, jede Stunde schiebt $z$ um 2 nach oben.`,
   her: [
     [r`Bei welcher Helligkeit $x$ ist das Neuron unentschieden, also $p = 0{,}5$?`, r`Unentschieden heißt $\sigma(z) = 0{,}5$, und das passiert genau bei $z = 0$. Also:
 
@@ -57,10 +64,12 @@ $$z = w\left(x + \tfrac{b}{w}\right) = w\,(x - x_{\text{Kipp}})$$
 Die Klammer misst den Abstand zum Kipppunkt. $w$ verstärkt diesen Abstand. Bei großem $w$ reicht ein kleiner Schritt nach rechts, und das Neuron ist sich schon sicher: Die Kurve wird steil.`],
     [r`Woher weiß das Neuron beim Selbstlernen, in welche Richtung es $w$ drehen soll?`, r`Aus der **Ableitung**. Der Fehler $E$ hängt von $w$ ab. Ist $E'(w)$ positiv, steigt der Fehler, wenn $w$ wächst, also muss $w$ kleiner werden. Ist $E'(w)$ negativ, ist es umgekehrt.
 
-Das ist schon die ganze Idee hinter dem Training jeder modernen KI. In den nächsten drei Einheiten baust du sie genau zusammen.`]
+Das ist schon die ganze Idee hinter dem Training jeder modernen KI. In den nächsten Einheiten baust du sie Stück für Stück zusammen.`]
   ],
   merk: [['Neuron', r`p = \sigma(w x + b)`, 'Gewichten, verschieben, zwischen 0 und 1 pressen.'], ['Kipppunkt', r`x = -\frac{b}{w}`, 'Dort ist das Neuron unentschieden.']],
   a: [
+    { id: 'a', e: 1, q: r`Das Klausur-Neuron mit $w = 2$ und $b = -6$: Du lernst $x = 5$ Stunden. Wie groß ist $z$?`, a: 4, h: [r`$z = w \cdot x + b$`, r`$2 \cdot 5 - 6$`], l: r`$z = 2 \cdot 5 - 6 = 4$. Laut Tabelle ist $\sigma(4) = 0,98$, das sieht gut aus.`, r: () => 2 * 5 - 6 },
+    { id: 'b', e: 1, q: r`Ein Neuron kommt auf $z = -4$. Was sagt es?`, o: ['Fast sicher nein, p ist nahe 0.', 'Unentschieden, p ist 0,5.', 'Fast sicher ja, p ist nahe 1.'], a: 0, h: [r`Schau in die Tabelle bei der Formel.`], l: r`$\sigma(-4) = 0,02$. Stark negative Zahlen werden fast 0.` },
     { g: R => { const w = nz(R, -4, 5), x = nz(R, -3, 4), b = nz(R, -6, 6); return { q: r`Ein Neuron hat $w = ${w}$ und $b = ${b}$. Wie groß ist $z$ für die Eingabe $x = ${x}$?`, a: w * x + b, l: r`$$z = ${w} \cdot (${x}) + (${b}) = ${w * x + b}$$` }; }, q: '', h: [r`Setz in $z = w \cdot x + b$ ein.`, 'Erst das Produkt, dann die Verschiebung dazu.'] },
     { g: R => { const w = nz(R, 1, 5), k = nz(R, -4, 4), b = -w * k; return { q: r`Ein Neuron hat $w = ${w}$ und $b = ${b}$. Bei welchem $x$ ist es genau unentschieden?`, a: k, l: r`$$x = -\frac{b}{w} = -\frac{${b}}{${w}} = ${k}$$` }; }, q: '', h: [r`Unentschieden heißt $z = 0$.`, r`Löse $w x + b = 0$ nach $x$ auf.`] },
     { q: r`Du verdoppelst $w$ **und** $b$. Was passiert mit der Kurve?`, o: ['Sie wandert nach rechts.', 'Der Kipppunkt bleibt, sie wird steiler.', 'Gar nichts.', 'Sie wird flacher.'], a: 1, h: [r`Rechne den Kipppunkt $-\frac{b}{w}$ vorher und nachher aus.`], l: r`$-\frac{2b}{2w} = -\frac{b}{w}$: Der Kipppunkt bleibt. Aber $z$ ist überall doppelt so groß, also ist sich das Neuron überall sicherer. Die Kurve wird steiler.` },
@@ -87,6 +96,12 @@ $$E = \frac{1}{n} \sum_{i=1}^{n} (\hat y_i - y_i)^2$$
 Das große $\sum$ (Sigma) ist nur eine Kurzschreibweise: Setz $i = 1$, dann $i = 2$ und so weiter bis $n$ ein und addiere alles.
 
 $E$ heißt **mittlerer quadratischer Fehler**. Allgemein nennt man so eine Zahl **Verlust** (englisch Loss). Jede KI hat eine Verlustfunktion, und Training heißt: diesen einen Wert kleiner machen. Sprachmodelle benutzen eine andere als diese hier, die lernst du in Einheit 18 kennen.`,
+  z: [[r`y_i`, 'der wahre Wert beim Punkt Nummer i'], [r`\hat y_i`, 'gesprochen „y Dach“: was die Gerade dort vorhersagt'], ['n', 'wie viele Punkte es gibt'], [r`\sum`, 'alles addieren'], ['E', 'der Fehler, eine einzige Zahl']],
+  b: r`Wahre Werte 3 und 5, Vorhersagen 4 und 3.
+
+1. Abstände: $4 - 3 = 1$ und $3 - 5 = -2$
+2. Quadrieren: $1$ und $4$
+3. Addieren und durch 2 teilen: $\frac{1 + 4}{2} = 2{,}5$`,
   her: [
     [r`Warum nicht einfach alle Fehler $\hat y_i - y_i$ addieren?`, r`Weil sich Plus und Minus aufheben. Einmal 10 zu hoch und einmal 10 zu tief ergäbe zusammen 0, also „perfekt“. Durch das Quadrat wird jeder Fehler positiv.`],
     [r`Der Betrag $|\hat y_i - y_i|$ wäre auch positiv. Was spricht für das Quadrat?`, r`Zwei Dinge:
@@ -106,6 +121,7 @@ Für eine Gerade kann man das beste $w$ also direkt ausrechnen. Für ein Netz mi
   ],
   merk: [['Mittlerer quadratischer Fehler', r`E = \frac{1}{n} \sum_i (\hat y_i - y_i)^2`, 'Der einfachste Verlust.'], ['Beste Ursprungsgerade', r`w = \frac{\sum x_i y_i}{\sum x_i^2}`, 'Dort ist die Ableitung des Fehlers null.']],
   a: [
+    { id: 'a', e: 1, q: r`Die Vorhersage ist 7, wahr ist 4. Wie groß ist der quadrierte Fehler für diesen einen Punkt?`, a: 9, h: ['Erst der Abstand, dann quadrieren.'], l: r`$(7 - 4)^2 = 3^2 = 9$`, r: () => (7 - 4) ** 2 },
     { g: R => { const y = [ganz(R, 1, 6), ganz(R, 1, 6), ganz(R, 1, 6)], d = [nz(R, -3, 3), nz(R, -3, 3), nz(R, -3, 3)], v = y.map((a, i) => a + d[i]), S = d.reduce((a, b) => a + b * b, 0); return { q: r`Wahre Werte: $${y.join(';\\ ')}$. Vorhersagen: $${v.join(';\\ ')}$. Wie groß ist der mittlere quadratische Fehler?`, a: S / 3, l: r`Abstände: $${d.join(';\\ ')}$. Quadriert: $${d.map(x => x * x).join(' + ')} = ${S}$. Geteilt durch 3 ergibt $${zahl(S / 3)}$.` }; }, q: '', h: ['Bilde zuerst für jedes Paar den Abstand.', 'Quadriere jeden Abstand, addiere, teile durch die Anzahl.'] },
     { q: r`Ein einziger Messwert ist völlig falsch notiert und liegt weit weg von allen anderen. Was macht der quadratische Fehler?`, o: ['Er ignoriert ihn, weil es nur einer ist.', 'Er behandelt ihn wie jeden anderen.', 'Er zieht die Gerade stark zu diesem Punkt hin.'], a: 2, h: ['Was passiert mit einem Abstand von 10, wenn du ihn quadrierst?'], l: 'Abstand 10 kostet 100, Abstand 1 kostet 1. Der Ausreißer dominiert die Summe, und die Gerade biegt sich zu ihm hin. Das ist eine echte Schwäche dieses Verlusts.' },
     { q: r`Zwei Punkte: $(1;\,2)$ und $(2;\,3)$. Welches $w$ macht $\hat y = w x$ am besten?`, a: 1.6, h: [r`Benutze $w = \frac{\sum x_i y_i}{\sum x_i^2}$.`, r`Oben steht $1 \cdot 2 + 2 \cdot 3$, unten $1^2 + 2^2$.`], l: r`$$w = \frac{2 + 6}{1 + 4} = \frac{8}{5} = 1,6$$`, r: () => (1 * 2 + 2 * 3) / 5 },
@@ -114,108 +130,351 @@ Für eine Gerade kann man das beste $w$ also direkt ausrechnen. Für ein Netz mi
 });
 
 const berg = w => .5 * (w - 2) ** 2 + .6;
+const tangente = (g, f, m, x, o = {}) => g.kurve(t => f(x) + m * (t - x), { von: [x - 1.5, x + 1.5], c: 'apr', w: 3, ...o });
 einheit({
-  t: 'Bergab gehen', l: 'Der Trick, mit dem jede große KI trainiert wird: dem Gefälle folgen, Schritt für Schritt.',
-  p: r`Die Kurve zeigt den Fehler $E$ für jedes mögliche Gewicht $w$. Der Punkt steht irgendwo am Hang und sieht nur das Gefälle direkt unter sich, also die Tangente.
+  v: 2, t: 'Das Gefälle lesen', l: 'Woher weiß eine KI, ob ein Regler hoch oder runter muss? Aus der Ableitung.',
+  p: r`Die Kurve zeigt, wie groß der Fehler $E$ für jede Stellung des Reglers $w$ ist. Unten im Tal ist der Fehler am kleinsten.
 
-Mach ein paar Schritte. Dann dreh die **Lernrate** hoch und beobachte, wie sich die Schritte verändern. Irgendwann geht es schief. Findest du die Stelle?`,
+Schieb den Punkt und achte auf die kleine Tangente. Steigt sie, ist die Ableitung positiv. Fällt sie, ist sie negativ. Finde die Stelle, an der sie ganz flach liegt.`,
   fig: {
-    h: 360, x: [-4, 8], y: [0, 14], s: { w: -3, e: .3, P: [-3] }, ctl: [['e', 'Lernrate η', .05, 2.3, .05]],
-    knopf: [['Ein Schritt', s => { s.w = Math.max(-60, Math.min(60, s.w - s.e * (s.w - 2))); s.P.push(s.w); }], ['Zehn Schritte', s => { for (let i = 0; i < 10; i++) { s.w = Math.max(-60, Math.min(60, s.w - s.e * (s.w - 2))); s.P.push(s.w); } }], ['Neu starten', s => { s.w = -3; s.P = [-3]; }]], nach: s => { s.w = -3; s.P = [-3]; },
-    zeig: (g, s) => { g.achsen('w', 'E'); g.kurve(berg, { c: 'ink', w: 2.5 }); const m = s.w - 2; if (Math.abs(s.w) < 9) g.kurve(x => berg(s.w) + m * (x - s.w), { von: [s.w - 1.6, s.w + 1.6], c: 'apr', w: 3 }); s.P.slice(-14).forEach((w, i, L) => { if (i) g.linie(L[i - 1], berg(L[i - 1]), w, berg(w), { c: 'acc', w: 1.2, d: '3 4' }); if (Math.abs(w) < 9) g.pt(w, berg(w), { c: i === L.length - 1 ? 'acc' : 'apr2', r: i === L.length - 1 ? 10 : 5, s: 'no' }); }); },
-    aus: s => `Schritt ${s.P.length - 1}, w = <big>${Math.abs(s.w) > 50 ? 'aus dem Bild' : zahl(s.w, 3)}</big>`,
-    ziel: ['Ziel: Finde eine Lernrate, bei der es bergauf statt bergab geht.', s => s.P.length > 3 && berg(s.w) > berg(-3) + .01, 'Gefunden. Die Schritte sind so groß, dass jeder über das Tal hinausschießt und höher landet als vorher.']
+    h: 340, x: [-4, 8], y: [0, 14], s: { w: -2 }, ctl: [['w', 'Regler w', -3, 7, .1]],
+    zeig: (g, s) => { g.achsen('w', 'E'); g.kurve(berg, { c: 'ink', w: 2.5 }); tangente(g, berg, s.w - 2, s.w); g.pt(s.w, berg(s.w), { r: 10, s: 'no' }); },
+    aus: s => { const m = Math.round((s.w - 2) * 10) / 10; return `Ableitung <big>${zahl(m)}</big> ${m > 0 ? 'positiv, also muss w kleiner werden' : m < 0 ? 'negativ, also muss w größer werden' : 'flach, du bist im Tal'}`; },
+    ziel: ['Ziel: Finde die Stelle mit Ableitung 0.', s => Math.abs(s.w - 2) < .05, 'Gefunden. Im Tal gibt es kein Gefälle mehr.']
   },
-  f: r`Du stehst bei $w$ und kennst die Ableitung $E'(w)$. Ein Schritt bergab ist:
+  z: [['E', 'der Fehler, wie in Einheit 2'], ['w', 'das Gewicht, also der Regler'], ["E'(w)", 'die Ableitung: wie steil der Fehler an der Stelle w ist']],
+  f: r`Das ist die Ableitung, die du aus der Schule kennst. Neu ist nur, wofür wir sie benutzen: Sie zeigt den Weg ins Tal.
+
+| Ableitung $E'(w)$ | Was heißt das? | Was tun? |
+| positiv | Nach rechts geht es bergauf. | $w$ kleiner machen |
+| negativ | Nach rechts geht es bergab. | $w$ größer machen |
+| null | Es ist flach. | fertig, hier ist das Tal |
+
+Merksatz: **Immer gegen das Vorzeichen der Ableitung.**`,
+  b: r`Der Fehler ist $E(w) = (w - 3)^2$. Du stehst bei $w = 5$.
+
+1. Ableiten (Kettenregel): $E'(w) = 2\,(w - 3)$
+2. Einsetzen: $E'(5) = 2 \cdot (5 - 3) = 4$
+3. Lesen: 4 ist positiv, also muss $w$ kleiner werden. Stimmt, das Tal liegt bei 3.`,
+  her: [
+    [r`Warum ist die Ableitung von $(w-3)^2$ gleich $2(w-3)$?`, r`Das ist die Kettenregel. Außen steht „etwas hoch 2“, das wird zu „2 mal etwas“. Innen steht $w - 3$, das abgeleitet ist 1:
+
+$$E'(w) = 2\,(w-3) \cdot 1$$`],
+    [r`Prüf die andere Seite: Was sagt die Ableitung bei $w = 1$?`, r`$E'(1) = 2 \cdot (1 - 3) = -4$. Negativ, also muss $w$ größer werden. Auch das führt zur 3.
+
+Die Regel klappt also von beiden Seiten.`]
+  ],
+  merk: [['Gefälle lesen', r`E'(w) > 0 \;\Rightarrow\; w \text{ kleiner}`, 'Bei negativer Ableitung umgekehrt.']],
+  a: [
+    { id: 'a', e: 1, q: r`An deiner Stelle ist die Ableitung $E'(w) = 6$. Was machst du mit $w$?`, o: ['Größer machen', 'Kleiner machen', 'Nichts'], a: 1, h: ['Ist 6 positiv oder negativ?'], l: 'Positiv heißt: Nach rechts geht es bergauf. Du willst bergab, also nach links.' },
+    { id: 'b', e: 1, g: R => { const m = ganz(R, 1, 6), w = m + nz(R, -4, 5); return { q: r`Die Ableitung ist $E'(w) = 2\,(w - ${m})$. Wie groß ist sie bei $w = ${w}$?`, a: 2 * (w - m), l: r`$$2 \cdot (${w} - ${m}) = 2 \cdot (${w - m}) = ${2 * (w - m)}$$` }; }, q: '', h: [r`Setz die Zahl für $w$ ein und rechne zuerst die Klammer aus.`] },
+    { id: 'c', q: r`Der Fehler ist $E(w) = (w - 4)^2$. Wie groß ist die Ableitung bei $w = 1$?`, a: -6, h: [r`Leite ab wie im Beispiel: $E'(w) = 2\,(w - 4)$.`, r`Setz $w = 1$ ein.`], l: r`$E'(1) = 2 \cdot (1 - 4) = -6$. Negativ, also muss $w$ größer werden.`, r: () => ((1.001 - 4) ** 2 - (.999 - 4) ** 2) / .002 },
+    { id: 'd', q: r`Bei welchem $w$ liegt das Tal von $E(w) = (w - 7)^2 + 2$?`, a: 7, h: [r`Im Tal ist die Ableitung null.`, r`Löse $2\,(w - 7) = 0$.`], l: r`$2\,(w-7) = 0$ ergibt $w = 7$. Die $+2$ hebt die ganze Kurve nur an und verschwindet beim Ableiten.`, r: () => 7 },
+    { id: 'e', q: r`Auf derselben Kurve hat Stelle A die Ableitung 8 und Stelle B die Ableitung 0,5. Welche liegt näher am Tal?`, o: ['A', 'B', 'Das kann man nicht sagen.'], a: 1, h: ['Schieb oben den Punkt Richtung Tal. Was passiert mit der Ableitung?'], l: 'Bei so einer Parabel wird es zum Tal hin immer flacher. Eine kleine Ableitung heißt also: fast da.' },
+    { id: 'k', k: 1, q: r`$E(w) = w^2 - 6w + 10$. Wo liegt das Tal, und wie groß ist der Fehler dort? Gib zuerst $w$, dann $E$ an.`, a: [3, 1], h: [r`Leite jeden Teil einzeln ab: $E'(w) = 2w - 6$.`, r`Null setzen, dann das gefundene $w$ in $E$ einsetzen.`], l: r`$2w - 6 = 0$ ergibt $w = 3$. Dann $E(3) = 9 - 18 + 10 = 1$.`, r: () => { let b = 0; for (let w = 0; w <= 6; w += .5) if (w * w - 6 * w + 10 < b * b - 6 * b + 10) b = w; return [b, b * b - 6 * b + 10]; } }
+  ]
+});
+
+einheit({
+  id: '3b', v: 2, t: 'Ein Schritt bergab', l: 'Der Trick, mit dem jede große KI trainiert wird. Es ist eine einzige kurze Rechnung.',
+  p: r`Du weißt jetzt, in welche Richtung es bergab geht. Jetzt gehen wir wirklich los.
+
+Drück mehrmals auf „Ein Schritt“. Unter dem Bild steht jedes Mal die ganze Rechnung. Achte darauf, was mit der Länge der Schritte passiert.`,
+  fig: {
+    h: 340, x: [-4, 8], y: [0, 14], s: { w: -2, P: [-2] },
+    knopf: [['Ein Schritt', s => { s.w -= .3 * (s.w - 2); s.P.push(s.w); }], ['Von links starten', s => { s.w = -2; s.P = [-2]; }], ['Von rechts starten', s => { s.w = 6.5; s.P = [6.5]; }]],
+    zeig: (g, s) => { g.achsen('w', 'E'); g.kurve(berg, { c: 'ink', w: 2.5 }); tangente(g, berg, s.w - 2, s.w); s.P.slice(-14).forEach((w, i, L) => g.pt(w, berg(w), { c: i === L.length - 1 ? 'acc' : 'apr2', r: i === L.length - 1 ? 10 : 5, s: 'no' })); },
+    aus: s => { const n = s.P.length, a = s.P[n - 2]; return n < 2 ? `Start bei w = <big>${zahl(s.w)}</big>` : `${zahl(a)} − 0,3 · (${zahl(a - 2)}) = <big>${zahl(s.w)}</big>`; },
+    ziel: ['Ziel: Komm bis auf 0,1 ans Tal bei w = 2 heran.', s => Math.abs(s.w - 2) < .1, 'Angekommen. Die Schritte wurden von selbst kleiner, weil es zum Tal hin flacher wird.']
+  },
+  z: [['w', 'der Regler, an dem du drehst'], ["E'(w)", 'das Gefälle an deiner Stelle'], [r`\eta`, 'Eta, die Lernrate: eine kleine feste Zahl, die sagt, wie groß die Schritte sind']],
+  f: r`In Worten:
+
+**neuer Wert = alter Wert − Lernrate · Gefälle**
+
+Als Formel:
 
 $$w_{\text{neu}} = w - \eta \cdot E'(w)$$
 
-- $E'(w)$ sagt die **Richtung** und wie steil es ist.
-- Das **Minus** dreht die Richtung um: Die Ableitung zeigt bergauf, wir wollen bergab.
-- $\eta$ (Eta) ist die **Lernrate**: Wie mutig ist ein Schritt?
+Der Buchstabe $\eta$ (Eta) ist das einzige Neue. Er steht einfach für eine Zahl, die man vorher festlegt, oben im Bild 0,3.
 
-Das Verfahren heißt **Gradientenabstieg**. Nahe am Tal wird die Ableitung klein, also werden auch die Schritte von selbst kleiner. Man braucht keine Formel für den tiefsten Punkt, nur das Gefälle an der Stelle, an der man gerade steht. Genau deshalb klappt es auch mit Milliarden Gewichten.`,
+Das Minus sorgt dafür, dass du immer gegen das Gefälle gehst. Das ganze Verfahren heißt **Gradientenabstieg**.`,
+  b: r`Du stehst bei $w = 5$, das Gefälle ist $E'(5) = 4$, die Lernrate ist $\eta = 0{,}1$.
+
+1. Lernrate mal Gefälle: $0{,}1 \cdot 4 = 0{,}4$
+2. Vom alten Wert abziehen: $5 - 0{,}4 = 4{,}6$
+
+Der neue Regler steht bei $4{,}6$.
+
+Mit negativem Gefälle, zum Beispiel $-4$ bei $w = 1$: $1 - 0{,}1 \cdot (-4) = 1 + 0{,}4 = 1{,}4$. Minus mal Minus wird Plus, und $w$ wächst.`,
   her: [
-    [r`Prüfe an einem Beispiel, dass das Minus in beiden Hanglagen stimmt: $E(w) = (w-3)^2$, einmal bei $w = 5$, einmal bei $w = 1$.`, r`$E'(w) = 2(w-3)$.
-
-Bei $w = 5$: $E' = 4 > 0$. Neues $w = 5 - 4\eta$, also kleiner, Richtung 3. Gut.
-
-Bei $w = 1$: $E' = -4 < 0$. Neues $w = 1 + 4\eta$, also größer, Richtung 3. Auch gut.`],
-    [r`Nimm die Kurve von oben, $E(w) = \frac12 (w-2)^2 + 0{,}6$. Wie weit ist man nach einem Schritt vom Tal entfernt?`, r`$E'(w) = w - 2$, das ist genau der Abstand zum Tal. Nenn ihn $d$. Nach dem Schritt:
-
-$$d_{\text{neu}} = w - \eta\,(w-2) - 2 = (1 - \eta)\, d$$
-
-Jeder Schritt multipliziert den Abstand mit $(1-\eta)$.`],
-    [r`Für welche Lernraten kommt man also an, für welche nicht?`, r`Der Abstand schrumpft, wenn $|1-\eta| < 1$, also für $0 < \eta < 2$.
-
-- $\eta = 1$: Faktor 0, ein einziger Sprung genau ins Tal.
-- $1 < \eta < 2$: Der Faktor ist negativ, man springt hin und her, kommt aber an.
-- $\eta > 2$: Der Abstand wächst mit jedem Schritt. Das Training „explodiert“.
-
-Bei einer steileren Kurve liegt die Grenze niedriger. Weil man die Steilheit bei echten Netzen nicht kennt, ist die Lernrate eine der wichtigsten Einstellungen beim Training.`]
+    [r`Warum steht in der Formel ein Minus?`, r`Die Ableitung zeigt immer bergauf. Wir wollen bergab, also in die Gegenrichtung. Genau das macht das Minus.`],
+    [r`Warum werden die Schritte zum Tal hin kleiner, obwohl $\eta$ gleich bleibt?`, r`Weil das Gefälle mit in der Rechnung steht. Weit oben ist es steil, also ist $\eta \cdot E'(w)$ groß. Nahe am Tal ist es fast flach, also ist auch der Schritt winzig.`],
+    [r`In Einheit 2 gab es eine Formel, die das beste $w$ sofort ausrechnet. Warum gehen wir trotzdem in Schritten?`, r`So eine Formel gibt es nur für einfache Fälle wie die Gerade. Bei einer KI mit Milliarden Reglern gibt es keine. Das Gefälle an der Stelle, an der man gerade steht, kann man aber immer ausrechnen.`]
   ],
-  merk: [['Gradientenabstieg', r`w_{\text{neu}} = w - \eta \cdot E'(w)`, 'Ein Schritt gegen die Steigung, so weit wie die Lernrate erlaubt.']],
+  merk: [['Gradientenabstieg', r`w_{\text{neu}} = w - \eta \cdot E'(w)`, 'Alter Wert minus Lernrate mal Gefälle.']],
   a: [
-    { g: R => { const m = nz(R, -3, 4), w = m + nz(R, -5, 5), e = [.1, .2, .25][ganz(R, 0, 2)], v = w - e * 2 * (w - m); return { q: r`$E(w) = (w - (${m}))^2$. Du stehst bei $w = ${w}$, die Lernrate ist $${zahl(e)}$. Wo stehst du nach einem Schritt?`, a: v, l: r`$E'(${w}) = 2 \cdot (${w - m}) = ${2 * (w - m)}$. Schritt: $${w} - ${zahl(e)} \cdot (${2 * (w - m)}) = ${zahl(v)}$` }; }, q: '', h: [r`Leite zuerst ab: $E'(w) = 2(w - \dots)$.`, r`Dann $w - \eta \cdot E'(w)$.`] },
-    { q: r`Der Fehler sinkt erst, springt dann wild hin und her und wird schließlich riesig. Was probierst du zuerst?`, o: ['Die Lernrate verkleinern.', 'Die Lernrate vergrößern.', 'Einfach länger warten.'], a: 0, h: ['Denk an die Kurve oben mit großer Lernrate.'], l: 'Das ist das typische Bild einer zu großen Lernrate: Die Schritte schießen über das Tal hinaus.' },
-    { q: r`$E(w) = (w - 7)^2$. Mit welcher Lernrate landest du von **jedem** Startpunkt aus in einem einzigen Schritt genau im Tal?`, a: .5, h: [r`$E'(w) = 2(w-7)$. Wie groß ist der Abstand zum Tal nach einem Schritt?`, r`Der neue Abstand ist $(1 - 2\eta)(w - 7)$.`], l: r`$(1 - 2\eta) = 0$ ergibt $\eta = 0,5$.`, r: () => { const w = 3; return (w - 7) / (2 * (w - 7)); } },
-    { k: 1, q: r`$E(w) = 3\,(w-5)^2$. Ab welcher Lernrate entfernt man sich mit jedem Schritt vom Tal? Gib die Grenze an.`, a: 1 / 3, h: [r`$E'(w) = 6\,(w-5)$.`, r`Der Abstand wird pro Schritt mit $(1 - 6\eta)$ multipliziert.`, r`Kritisch wird es bei $1 - 6\eta = -1$.`], l: r`Der Abstand wächst, wenn $|1 - 6\eta| > 1$, also $6\eta > 2$. Die Grenze ist $\eta = \frac13$. Allgemein gilt für $E = a(w-m)^2$ die Grenze $\frac1a$: je steiler das Tal, desto vorsichtiger die Schritte.`, r: () => { let lo = 0, hi = 1; for (let i = 0; i < 60; i++) { const e = (lo + hi) / 2; Math.abs((6 - e * 6 * (6 - 5)) - 5) > 1 ? hi = e : lo = e; } return lo; } }
+    { id: 'a', e: 1, g: R => { const w = ganz(R, 3, 9), d = 2 * ganz(R, 1, 5); return { q: r`Du stehst bei $w = ${w}$. Das Gefälle ist $${d}$, die Lernrate $0,1$. Wo stehst du nach einem Schritt?`, a: w - .1 * d, l: r`$$${w} - 0,1 \cdot ${d} = ${w} - ${zahl(.1 * d)} = ${zahl(w - .1 * d)}$$` }; }, q: '', h: ['Zuerst Lernrate mal Gefälle.', 'Das Ergebnis vom alten Wert abziehen.'] },
+    { id: 'b', e: 1, g: R => { const w = ganz(R, 0, 5), d = -2 * ganz(R, 1, 5); return { q: r`Jetzt ist das Gefälle negativ: $w = ${w}$, Gefälle $${d}$, Lernrate $0,5$. Wo stehst du nach einem Schritt?`, a: w - .5 * d, l: r`$$${w} - 0,5 \cdot (${d}) = ${w} + ${-.5 * d} = ${w - .5 * d}$$` }; }, q: '', h: ['Minus mal Minus ergibt Plus.'] },
+    { id: 'c', g: R => { const m = ganz(R, 1, 5), w = m + nz(R, -4, 4); return { q: r`Diesmal rechnest du das Gefälle selbst aus. $E(w) = (w - ${m})^2$, du stehst bei $w = ${w}$, die Lernrate ist $0,1$. Wo stehst du nach einem Schritt?`, a: w - .2 * (w - m), l: r`Gefälle: $2 \cdot (${w} - ${m}) = ${2 * (w - m)}$. Schritt: $${w} - 0,1 \cdot (${2 * (w - m)}) = ${zahl(w - .2 * (w - m))}$` }; }, q: '', h: [r`Leite zuerst ab: $E'(w) = 2\,(w - \dots)$, wie in Einheit 3.`, r`Setz dein $w$ ein. Das ist das Gefälle.`, 'Dann alter Wert minus Lernrate mal Gefälle.'] },
+    { id: 'd', q: r`Was passiert, wenn du das Minus in der Formel aus Versehen durch ein Plus ersetzt?`, o: ['Du läufst bergauf, der Fehler wächst.', 'Du kommst schneller im Tal an.', 'Du bleibst stehen.'], a: 0, h: ['Wohin zeigt die Ableitung?'], l: 'Die Ableitung zeigt bergauf. Mit Plus folgst du ihr, statt gegen sie zu laufen.' },
+    { id: 'e', q: r`Zwei Schritte hintereinander: $E(w) = w^2$, also $E'(w) = 2w$. Start bei $w = 4$, Lernrate $0,25$. Wo stehst du nach dem zweiten Schritt?`, a: 1, h: [r`Erster Schritt: Das Gefälle bei 4 ist $2 \cdot 4 = 8$.`, r`$4 - 0,25 \cdot 8 = 2$. Rechne von dort noch einmal, mit neuem Gefälle.`], l: r`Erst $4 - 0,25 \cdot 8 = 2$. Dann ist das Gefälle $2 \cdot 2 = 4$, also $2 - 0,25 \cdot 4 = 1$.`, r: () => { let w = 4; for (let i = 0; i < 2; i++) w -= .25 * 2 * w; return w; } },
+    { id: 'k', k: 1, q: r`$E(w) = (w-2)^2$. Du stehst bei $w = 6$ und willst mit genau einem Schritt bei $w = 5$ landen. Welche Lernrate brauchst du?`, a: .125, h: [r`Das Gefälle bei 6 ist $2 \cdot (6 - 2) = 8$.`, r`Löse $6 - \eta \cdot 8 = 5$ nach $\eta$ auf.`], l: r`$6 - 8\eta = 5$, also $8\eta = 1$ und $\eta = \frac18 = 0,125$.`, r: () => (6 - 5) / (2 * (6 - 2)) }
+  ]
+});
+
+const rutsch = s => { s.w = Math.max(-60, Math.min(60, s.w - s.e * (s.w - 2))); s.P.push(s.w); };
+einheit({
+  id: '3c', v: 2, t: 'Zu groß, zu klein', kurz: 'Die Lernrate', l: 'Eine einzige Zahl entscheidet, ob das Lernen klappt oder explodiert.',
+  p: r`Jetzt darfst du die Lernrate selbst einstellen. Probier zuerst eine ganz kleine, dann eine mittlere und dann eine große. Drück nach jeder Änderung ein paarmal auf „Ein Schritt“.
+
+Irgendwann geht es schief. Findest du die Stelle?`,
+  fig: {
+    h: 360, x: [-4, 8], y: [0, 14], s: { w: -3, e: .3, P: [-3] }, ctl: [['e', 'Lernrate η', .05, 2.3, .05]],
+    knopf: [['Ein Schritt', rutsch], ['Zehn Schritte', s => { for (let i = 0; i < 10; i++) rutsch(s); }], ['Neu starten', s => { s.w = -3; s.P = [-3]; }]], nach: s => { s.w = -3; s.P = [-3]; },
+    zeig: (g, s) => { g.achsen('w', 'E'); g.kurve(berg, { c: 'ink', w: 2.5 }); s.P.slice(-14).forEach((w, i, L) => { if (i) g.linie(L[i - 1], berg(L[i - 1]), w, berg(w), { c: 'acc', w: 1.2, d: '3 4' }); if (Math.abs(w) < 9) g.pt(w, berg(w), { c: i === L.length - 1 ? 'acc' : 'apr2', r: i === L.length - 1 ? 10 : 5, s: 'no' }); }); },
+    aus: s => `Schritt ${s.P.length - 1}, w = <big>${Math.abs(s.w) > 50 ? 'aus dem Bild' : zahl(s.w, 3)}</big>`,
+    ziel: ['Ziel: Finde eine Lernrate, bei der es bergauf statt bergab geht.', s => s.P.length > 3 && berg(s.w) > berg(-3) + .01, 'Gefunden. Jeder Schritt schießt über das Tal hinaus und landet höher als vorher.']
+  },
+  z: [[r`\eta`, 'Eta, die Lernrate, wie in Einheit 3b']],
+  f: r`Die Formel bleibt dieselbe wie eben. Wir ändern nur die Lernrate und schauen, was passiert:
+
+| Lernrate | Was passiert? |
+| sehr klein | Kommt an, braucht aber ewig. |
+| passend | Kommt schnell an. |
+| etwas zu groß | Springt über das Tal hin und her. |
+| viel zu groß | Jeder Sprung landet höher. Das Training „explodiert“. |
+
+Bei echten KIs kennt niemand die perfekte Lernrate vorher. Man probiert sie aus, genau wie du gerade.`,
+  b: r`Der Fehler ist $E(w) = w^2$, also ist das Gefälle $2w$. Das Tal liegt bei 0. Start immer bei $w = 4$, dort ist das Gefälle 8.
+
+| Lernrate | Rechnung | Neues $w$ | |
+| 0,1 | $4 - 0{,}1 \cdot 8$ | 3,2 | kleiner Schritt |
+| 0,5 | $4 - 0{,}5 \cdot 8$ | 0 | genau ins Tal |
+| 0,9 | $4 - 0{,}9 \cdot 8$ | −3,2 | drüber, aber näher dran |
+| 1,5 | $4 - 1{,}5 \cdot 8$ | −8 | weiter weg als vorher |`,
+  her: [
+    [r`Bleib bei $E(w) = w^2$. Was macht ein Schritt mit irgendeinem $w$?`, r`Setz das Gefälle $2w$ in die Formel ein und klammere $w$ aus:
+
+$$w_{\text{neu}} = w - \eta \cdot 2w = (1 - 2\eta) \cdot w$$
+
+Ein Schritt ist also nichts anderes als **malnehmen** mit der Zahl $1 - 2\eta$.`],
+    [r`Prüf das mit der Tabelle: Welche Zahl ist $1 - 2\eta$ bei $\eta = 0{,}1$ und bei $\eta = 1{,}5$?`, r`Bei 0,1: $1 - 0{,}2 = 0{,}8$. Und $0{,}8 \cdot 4 = 3{,}2$. Passt.
+
+Bei 1,5: $1 - 3 = -2$. Und $-2 \cdot 4 = -8$. Passt auch. Beim nächsten Schritt wären es 16, dann −32. Das ist die Explosion.`],
+    [r`Ab welcher Lernrate wird es hier gefährlich?`, r`Sobald der Faktor kleiner als $-1$ wird, wächst der Abstand mit jedem Schritt. Das passiert bei $1 - 2\eta = -1$, also bei $\eta = 1$.
+
+Bei steileren Kurven liegt diese Grenze früher.`]
+  ],
+  a: [
+    { id: 'a', e: 1, q: r`Der Fehler sinkt zwar, aber nach tausend Schritten bist du immer noch fast am Anfang. Was probierst du?`, o: ['Lernrate größer machen', 'Lernrate kleiner machen', 'Ein Plus in die Formel schreiben'], a: 0, h: ['Sind die Schritte zu groß oder zu klein?'], l: 'Es geht in die richtige Richtung, nur zu langsam. Größere Schritte helfen.' },
+    { id: 'b', e: 1, q: r`Der Fehler springt wild hin und her und wird immer größer. Was probierst du zuerst?`, o: ['Einfach länger warten', 'Lernrate größer machen', 'Lernrate kleiner machen'], a: 2, h: ['Denk an die Kurve oben mit großer Lernrate.'], l: 'Das ist das typische Bild einer zu großen Lernrate: Die Schritte schießen über das Tal hinaus.' },
+    { id: 'c', q: r`$E(w) = w^2$ mit Gefälle $2w$. Du stehst bei $w = 10$, die Lernrate ist $0,1$. Wo landest du?`, a: 8, h: [r`Gefälle bei 10: $2 \cdot 10 = 20$.`, r`$10 - 0,1 \cdot 20$`], l: r`$10 - 0,1 \cdot 20 = 10 - 2 = 8$`, r: () => 10 * (1 - .2) },
+    { id: 'd', q: r`Dieselbe Kurve, wieder Start bei $w = 10$, aber Lernrate $1,2$. Wo landest du jetzt? Bist du näher am Tal oder weiter weg?`, a: -14, h: [r`Das Gefälle ist wieder 20.`, r`$10 - 1,2 \cdot 20$`], l: r`$10 - 24 = -14$. Vorher warst du 10 vom Tal entfernt, jetzt 14. Diese Lernrate ist zu groß.`, r: () => 10 * (1 - 2.4) },
+    { id: 'e', q: r`Ein Schritt nimmt $w$ mit $1 - 2\eta$ mal (siehe Herleitung). Mit welcher Zahl wird bei $\eta = 0,2$ malgenommen?`, a: .6, h: [r`Setz $0,2$ für $\eta$ ein.`], l: r`$1 - 2 \cdot 0,2 = 0,6$. Nach jedem Schritt sind also noch 60 % des Abstands übrig.`, r: () => { const w = 1; return w - .2 * 2 * w; } },
+    { id: 'k', k: 1, q: r`$E(w) = 3\,(w-5)^2$. Ab welcher Lernrate entfernt man sich mit jedem Schritt vom Tal? Gib die Grenze an.`, a: 1 / 3, h: [r`$E'(w) = 6\,(w-5)$.`, r`Der Abstand zum Tal wird pro Schritt mit $(1 - 6\eta)$ malgenommen.`, r`Kritisch wird es bei $1 - 6\eta = -1$.`], l: r`$1 - 6\eta = -1$ ergibt $6\eta = 2$, also $\eta = \frac13$. Die Kurve ist steiler als $w^2$, darum liegt die Grenze niedriger.`, r: () => { let lo = 0, hi = 1; for (let i = 0; i < 60; i++) { const e = (lo + hi) / 2; Math.abs((6 - e * 6 * (6 - 5)) - 5) > 1 ? hi = e : lo = e; } return lo; } }
+  ]
+});
+
+const E2 = (w, b) => .4 * w * w + .3 * w * b + .4 * b * b + .5;
+einheit({
+  v: 2, t: 'Zwei Regler, zwei Gefälle', l: 'Ein Neuron hat w und b. Man leitet einfach nach jedem einzeln ab.',
+  p: r`Bisher gab es nur einen Regler. Ein Neuron hat aber zwei: $w$ und $b$.
+
+Links siehst du den Fehler, wenn nur $w$ gedreht wird. Rechts, wenn nur $b$ gedreht wird. Jede Seite hat ihr eigenes Gefälle. Bring beide Tangenten flach.`,
+  fig: {
+    h: 330, x: [-4, 13], y: [0, 12], s: { w: 3, b: 2 }, ctl: [['w', 'Regler w', -4, 4, .1], ['b', 'Regler b', -4, 4, .1]],
+    zeig: (g, s) => { const L = w => E2(w, s.b), Q = x => E2(s.w, x - 9), e = E2(s.w, s.b); g.linie(-4, 0, 4, 0, { c: 'mut' }); g.linie(5, 0, 13, 0, { c: 'mut' }); g.kurve(L, { von: [-4, 4], c: 'ink', w: 2.5 }); g.kurve(Q, { von: [5, 13], c: 'ink', w: 2.5 }); tangente(g, L, .8 * s.w + .3 * s.b, s.w); tangente(g, Q, .3 * s.w + .8 * s.b, s.b + 9); g.pt(s.w, e, { r: 9, s: 'no' }); g.pt(s.b + 9, e, { r: 9, s: 'no' }); g.text(-4, 12, 'nur w', { dy: 4 }); g.text(5, 12, 'nur b', { dy: 4 }); },
+    aus: s => `Gefälle nach w: <big>${zahl(.8 * s.w + .3 * s.b)}</big> &nbsp; nach b: <big>${zahl(.3 * s.w + .8 * s.b)}</big>`,
+    ziel: ['Ziel: Beide Gefälle auf null.', s => Math.abs(s.w) < .05 && Math.abs(s.b) < .05, 'Geschafft. Erst wenn beide flach sind, bist du im Tal.']
+  },
+  z: [['E(w, b)', 'der Fehler, der jetzt von zwei Zahlen abhängt'], [r`\frac{\partial E}{\partial w}`, 'Ableitung nach w, während b fest bleibt. Man sagt „E partiell nach w“'], [r`\frac{\partial E}{\partial b}`, 'Ableitung nach b, während w fest bleibt']],
+  f: r`Leite nach einem Regler ab und tu so, als wäre der andere eine **ganz normale Zahl**. Das ist die ganze Regel.
+
+Damit man sieht, nach welchem Regler abgeleitet wird, schreibt man statt des Strichs $E'$ ein rundes $\partial$:
+
+$$\frac{\partial E}{\partial w} \quad\text{heißt: nach } w \text{ ableiten, } b \text{ ist fest}$$
+
+$$\frac{\partial E}{\partial b} \quad\text{heißt: nach } b \text{ ableiten, } w \text{ ist fest}$$
+
+Das heißt **partielle Ableitung**. Das Zeichen sieht nach Uni aus, die Rechnung ist aber die aus der Schule.`,
+  b: r`$E = w^2 + 5b$
+
+- Nach $w$: Aus $w^2$ wird $2w$. Der Teil $5b$ enthält kein $w$, ist also eine feste Zahl und fällt weg. Ergebnis: $\frac{\partial E}{\partial w} = 2w$
+- Nach $b$: $w^2$ ist jetzt die feste Zahl und fällt weg. Aus $5b$ wird 5. Ergebnis: $\frac{\partial E}{\partial b} = 5$
+
+Wenn beide zusammenhängen, etwa $E = 4wb$, bleibt der andere Buchstabe stehen: Nach $w$ abgeleitet ist das $4b$, so wie $4 \cdot 7 \cdot w$ abgeleitet $4 \cdot 7$ ist.`,
+  her: [
+    [r`$E = 3w^2 + 2wb$. Leite zuerst nach $w$ ab.`, r`Denk dir für $b$ eine feste Zahl. Aus $3w^2$ wird $6w$, aus $2b \cdot w$ wird $2b$:
+
+$$\frac{\partial E}{\partial w} = 6w + 2b$$`],
+    [r`Und jetzt dasselbe $E$ nach $b$.`, r`$3w^2$ enthält kein $b$ und fällt weg. Aus $2w \cdot b$ wird $2w$:
+
+$$\frac{\partial E}{\partial b} = 2w$$`]
+  ],
+  merk: [['Partielle Ableitung', r`\frac{\partial E}{\partial w}`, 'Nach einem Regler ableiten, alle anderen festhalten.']],
+  a: [
+    { id: 'a', e: 1, q: r`Du leitest $E = w^2 + 7b$ nach $w$ ab. Was wird aus dem Teil $7b$?`, o: ['Er wird zu 7.', 'Er fällt weg.', 'Er bleibt stehen.'], a: 1, h: [r`Kommt in $7b$ ein $w$ vor?`], l: r`Beim Ableiten nach $w$ ist $7b$ eine feste Zahl. Feste Zahlen fallen beim Ableiten weg.` },
+    { id: 'b', e: 1, g: R => { const c = ganz(R, 2, 9), w = ganz(R, 1, 6); return { q: r`$E = w^2 + ${c}b$. Wie groß ist $\frac{\partial E}{\partial w}$ bei $w = ${w}$?`, a: 2 * w, l: r`$\frac{\partial E}{\partial w} = 2w = 2 \cdot ${w} = ${2 * w}$. Der Teil mit $b$ fällt weg.` }; }, q: '', h: [r`Aus $w^2$ wird $2w$.`] },
+    { id: 'c', e: 1, q: r`Dasselbe $E = w^2 + 6b$, diesmal nach $b$. Wie groß ist $\frac{\partial E}{\partial b}$?`, a: 6, h: [r`Jetzt ist $w^2$ die feste Zahl.`], l: r`$w^2$ fällt weg, aus $6b$ wird 6.`, r: () => (6 * 2 - 6 * 1) / 1 },
+    { id: 'd', q: r`$E = 3wb$. Wie groß ist $\frac{\partial E}{\partial w}$ bei $w = 2$ und $b = 5$?`, a: 15, h: [r`$b$ bleibt als Zahl stehen: $\frac{\partial E}{\partial w} = 3b$.`], l: r`$\frac{\partial E}{\partial w} = 3b = 15$. Der Wert von $w$ spielt hier gar keine Rolle.`, r: () => (3 * 2.5 * 5 - 3 * 1.5 * 5) },
+    { id: 'e', g: R => { const a = ganz(R, 2, 4), c = ganz(R, 1, 5), w = ganz(R, 1, 4), b = ganz(R, 1, 4); return { q: r`$E = ${a}w^2 + ${c}wb$. Berechne bei $w = ${w}$ und $b = ${b}$ zuerst $\frac{\partial E}{\partial w}$, dann $\frac{\partial E}{\partial b}$.`, a: [2 * a * w + c * b, c * w], l: r`$\frac{\partial E}{\partial w} = ${2 * a}w + ${c}b = ${2 * a * w + c * b}$ und $\frac{\partial E}{\partial b} = ${c}w = ${c * w}$` }; }, q: '', h: [r`Nach $w$: Aus dem ersten Teil wird „2 mal Vorzahl mal $w$“, im zweiten bleibt das $b$ stehen.`, r`Nach $b$: Der erste Teil fällt weg, im zweiten bleibt das $w$ stehen.`] },
+    { id: 'k', k: 1, q: r`$E = (w + 2b - 1)^2$. Berechne bei $w = 1$, $b = 1$ zuerst $\frac{\partial E}{\partial w}$, dann $\frac{\partial E}{\partial b}$.`, a: [4, 8], h: [r`Kettenregel: außen „2 mal Klammer“.`, r`Die innere Ableitung ist nach $w$ gleich 1, nach $b$ gleich 2.`], l: r`Die Klammer ist $1 + 2 - 1 = 2$. Nach $w$: $2 \cdot 2 \cdot 1 = 4$. Nach $b$: $2 \cdot 2 \cdot 2 = 8$.`, r: () => { const f = (w, b) => (w + 2 * b - 1) ** 2, h = 1e-4; return [(f(1 + h, 1) - f(1 - h, 1)) / 2 / h, (f(1, 1 + h) - f(1, 1 - h)) / 2 / h]; } }
   ]
 });
 
 const TAL = (w, b) => .5 * (w - 1) ** 2 + 1.6 * (b + .5) ** 2;
 einheit({
-  t: 'Viele Regler zugleich', l: 'Echte Netze haben Millionen Regler. Du leitest einfach nach jedem einzeln ab.',
-  p: r`Jetzt gibt es zwei Regler, $w$ und $b$. Du schaust von oben auf eine Landschaft: Jede Linie verbindet Orte mit gleichem Fehler, wie auf einer Wanderkarte.
+  id: '4b', v: 2, t: 'Der Gradient', l: 'Alle Gefälle zusammen ergeben einen Pfeil. Er zeigt den Weg.',
+  p: r`Du schaust von oben auf eine Landschaft, wie auf eine Wanderkarte. Jede Linie verbindet Orte mit gleichem Fehler. In der Mitte ist das Tal.
 
-Zieh den Punkt an verschiedene Stellen. Der Pfeil zeigt die Richtung, in die es am steilsten **bergab** geht. In welchem Winkel steht er zu den Höhenlinien? Lass dann den Punkt laufen.`,
+Zieh den Punkt an verschiedene Stellen. Der Pfeil zeigt, wo es am steilsten **bergab** geht. In welchem Winkel steht er zu den Linien? Lass den Punkt dann laufen.`,
   fig: {
     h: 400, gleich: 1, x: [-4, 5], y: [-3, 2.4], s: { w: -3, b: 1.4, P: [[-3, 1.4]], e: .1 }, ctl: [['e', 'Lernrate η', .02, .6, .02]],
     zieh: [[s => [s.w, s.b], (s, x, y) => { s.w = x; s.b = y; s.P = [[x, y]]; }]],
     lauf: ['Laufen lassen', s => { if ((s.t = (s.t || 0) + 1) % 4) return; s.w -= s.e * (s.w - 1); s.b = Math.max(-9, Math.min(9, s.b - s.e * 3.2 * (s.b + .5))); s.P.push([s.w, s.b]); return s.P.length < 90 && TAL(s.w, s.b) > .0004; }], knopf: [['Zurücksetzen', s => { s.w = -3; s.b = 1.4; s.P = [[-3, 1.4]]; }]],
     zeig: (g, s) => { [.15, .6, 1.4, 2.6, 4.2, 6.4, 9, 13].reverse().forEach((c, i) => { const P = []; for (let k = 0; k <= 72; k++) { const t = k / 72 * 2 * Math.PI; P.push([1 + Math.sqrt(2 * c) * Math.cos(t), -.5 + Math.sqrt(c / 1.6) * Math.sin(t)]); } g.weg(P, { zu: 1, c: 'apr2', w: 1.4 }); }); g.pt(1, -.5, { c: 'ink', r: 4 }); g.text(1, -.5, 'Tal', { dx: 9, dy: 5 }); g.weg(s.P, { c: 'acc', w: 2 }); s.P.slice(0, -1).forEach(q => g.pt(...q, { r: 3, c: 'acc', s: 'no' })); const gw = s.w - 1, gb = 3.2 * (s.b + .5), l = Math.hypot(gw, gb); if (l > .1) g.pfeil(s.w, s.b, s.w - gw * .28, s.b - gb * .28, { c: 'ink' }); g.pt(s.w, s.b, { c: 'acc', r: 11, s: 'no' }); g.text(5, -3, 'w', { a: 'end', dy: 22, c: 'mut' }); g.text(-4, 2.4, 'b', { dx: -20, dy: 12, c: 'mut' }); },
-    aus: s => `Fehler <big>${zahl(TAL(s.w, s.b), 3)}</big>, Ableitung nach w: ${zahl(s.w - 1)}, nach b: ${zahl(3.2 * (s.b + .5))}`
+    aus: s => `Fehler <big>${zahl(TAL(s.w, s.b), 3)}</big>, Gefälle nach w: ${zahl(s.w - 1)}, nach b: ${zahl(3.2 * (s.b + .5))}`
   },
-  f: r`Hängt der Fehler von mehreren Zahlen ab, leitest du nach jeder **einzeln** ab und tust so, als wären alle anderen fest. Das heißt **partielle Ableitung**, geschrieben mit einem runden $\partial$:
-
-$$\frac{\partial E}{\partial w} \qquad \frac{\partial E}{\partial b}$$
-
-Alle zusammen, als Liste geschrieben, heißen **Gradient**:
+  z: [[r`\nabla E`, 'der Gradient, gesprochen „Nabla E“: die Liste aller Gefälle'], [r`\eta`, 'die Lernrate, für alle Regler dieselbe']],
+  f: r`Der **Gradient** ist nur eine Liste. Darin stehen die Gefälle aller Regler, hier zwei:
 
 $$\nabla E = \left(\frac{\partial E}{\partial w};\ \frac{\partial E}{\partial b}\right)$$
 
-Der Gradient zeigt in die Richtung des steilsten Anstiegs. Er steht immer **senkrecht** auf den Höhenlinien, denn entlang einer Höhenlinie ändert sich der Fehler gar nicht. Also gehst du dagegen, für alle Regler im selben Moment:
+Ein Lernschritt macht mit jedem Regler genau das, was du aus Einheit 3b kennst, nur für alle gleichzeitig:
 
-$$w \leftarrow w - \eta\,\frac{\partial E}{\partial w} \qquad b \leftarrow b - \eta\,\frac{\partial E}{\partial b}$$
+$$w_{\text{neu}} = w - \eta \cdot \frac{\partial E}{\partial w}$$
 
-Bei einem Sprachmodell ist diese Liste viele Milliarden Zahlen lang. Die Rechnung für jede einzelne ist trotzdem nur das hier.`,
+$$b_{\text{neu}} = b - \eta \cdot \frac{\partial E}{\partial b}$$
+
+Bei einem großen Sprachmodell hat die Liste viele Milliarden Einträge. Jeder einzelne wird trotzdem so behandelt wie hier.`,
+  b: r`Du stehst bei $w = 1$, $b = 2$. Der Gradient ist $(4;\ -2)$, die Lernrate $0{,}5$.
+
+- $w$ benutzt den ersten Eintrag: $1 - 0{,}5 \cdot 4 = -1$
+- $b$ benutzt den zweiten Eintrag: $2 - 0{,}5 \cdot (-2) = 3$
+
+Neue Stelle: $w = -1$, $b = 3$.`,
   her: [
-    [r`Zum Warmwerden: $E(w, b) = w^2 b + 3b$. Wie lauten die beiden partiellen Ableitungen?`, r`Nach $w$: $b$ ist eine feste Zahl, also $\frac{\partial E}{\partial w} = 2wb$. Der Teil $3b$ enthält kein $w$ und fällt weg.
-
-Nach $b$: $w^2$ ist fest, also $\frac{\partial E}{\partial b} = w^2 + 3$.`],
-    [r`Jetzt das Neuron aus Einheit 1. Zuerst brauchst du die Ableitung der S-Kurve $\sigma(z) = (1 + e^{-z})^{-1}$. Kettenregel! (Vorweg aus Einheit 15: $e^x$ ist seine eigene Ableitung.)`, r`Äußere Funktion $u^{-1}$, innere $u = 1 + e^{-z}$ mit $u' = -e^{-z}$:
-
-$$\sigma'(z) = -u^{-2} \cdot (-e^{-z}) = \frac{e^{-z}}{(1+e^{-z})^2}$$
-
-Das lässt sich zerlegen:
-
-$$= \underbrace{\frac{1}{1+e^{-z}}}_{\sigma} \cdot \underbrace{\frac{e^{-z}}{1+e^{-z}}}_{1-\sigma} = \sigma(z)\,(1-\sigma(z))$$
-
-Wer $p = \sigma(z)$ schon ausgerechnet hat, bekommt die Ableitung geschenkt: $p\,(1-p)$.`],
-    [r`Der Fehler für einen Punkt ist $E = (p - y)^2$ mit $p = \sigma(z)$ und $z = wx + b$. Wie lautet $\frac{\partial E}{\partial w}$?`, r`Drei Funktionen ineinander, also dreimal Kettenregel:
-
-$$\frac{\partial E}{\partial w} = \underbrace{2(p-y)}_{\text{Fehler nach } p} \cdot \underbrace{p(1-p)}_{p \text{ nach } z} \cdot \underbrace{x}_{z \text{ nach } w}$$`],
-    [r`Und nach $b$?`, r`Nur der letzte Faktor ändert sich, denn $z = wx + b$ nach $b$ abgeleitet ist 1:
-
-$$\frac{\partial E}{\partial b} = 2(p-y) \cdot p(1-p)$$
-
-Diese zwei Zeilen sind alles, was das Neuron in Einheit 1 beim Selbstlernen gerechnet hat, gemittelt über alle Punkte. Fast alles ist in beiden Formeln gleich. Dieses Wiederverwenden wird in Einheit 11 zur wichtigsten Idee überhaupt.`]
+    [r`Warum steht der Pfeil immer senkrecht auf den Linien der Karte?`, r`Entlang einer Linie bleibt der Fehler gleich, dort geht es weder hoch noch runter. Am schnellsten kommst du tiefer, wenn du überhaupt nicht an der Linie entlangläufst, sondern quer dazu.`],
+    [r`Warum läuft der Punkt manchmal im Bogen, statt direkt aufs Tal zu?`, r`Der Pfeil zeigt nur, wo es **hier** am steilsten ist. Er kennt das Ziel nicht. Ist das Tal lang und schmal, geht es zuerst steil in die Rinne und dann langsam an ihr entlang.`]
   ],
-  merk: [['Gradient', r`\nabla E = \left(\frac{\partial E}{\partial w};\ \frac{\partial E}{\partial b}\right)`, 'Alle partiellen Ableitungen als Liste. Zeigt bergauf.'], ['Ableitung der S-Kurve', r`\sigma'(z) = \sigma(z)\,(1 - \sigma(z))`, 'Höchstens 0,25, und zwar bei z = 0.']],
+  merk: [['Gradient', r`\nabla E = \left(\frac{\partial E}{\partial w};\ \frac{\partial E}{\partial b}\right)`, 'Alle Gefälle als Liste. Er zeigt bergauf, also laufen wir dagegen.']],
   a: [
-    { g: R => { const a = nz(R, 2, 4), c = nz(R, 1, 5), w = nz(R, -3, 3), b = nz(R, -3, 3); return { q: r`$E(w,b) = ${a}w^2 + ${c}\,w\,b$. Berechne an der Stelle $w = ${w}$, $b = ${b}$ zuerst $\frac{\partial E}{\partial w}$, dann $\frac{\partial E}{\partial b}$.`, a: [2 * a * w + c * b, c * w], l: r`$\frac{\partial E}{\partial w} = ${2 * a}w + ${c}b = ${2 * a * w + c * b}$ und $\frac{\partial E}{\partial b} = ${c}w = ${c * w}$` }; }, q: '', h: [r`Beim Ableiten nach $w$ ist $b$ eine ganz normale Zahl.`, r`Beim Ableiten nach $b$ fällt der Teil ohne $b$ weg.`] },
-    { q: r`Ein Neuron ist sich schon extrem sicher: $p = 0,999$. Die Wahrheit ist aber $y = 0$. Wie schnell lernt es mit dem quadratischen Fehler aus dieser Einheit?`, o: ['Sehr schnell, der Fehler ist ja riesig.', r`Sehr langsam, weil $p(1-p)$ fast null ist.`, 'Gar nicht mehr, der Gradient ist exakt null.'], a: 1, h: [r`Setz $p = 0,999$ in $2(p-y) \cdot p(1-p)$ ein.`], l: r`$p(1-p) \approx 0,001$. Der Gradient ist winzig, obwohl das Neuron völlig falschliegt. Das ist ein echtes Problem, und in Einheit 19 löst du es: Mit der Kreuzentropie verschwindet genau dieser Faktor.` },
-    { q: r`Ein Neuron mit $w = 0$, $b = 0$ sieht $x = 2$, richtig wäre $y = 1$. Wie groß ist $\frac{\partial E}{\partial w}$?`, a: -.5, h: [r`Zuerst vorwärts: $z = 0$, also $p = 0,5$.`, r`$2(p-y) \cdot p(1-p) \cdot x$`], l: r`$2 \cdot (0,5 - 1) \cdot 0,5 \cdot 0,5 \cdot 2 = -0,5$. Negativ, also wird $w$ größer. Das passt: Bei positivem $x$ soll $p$ steigen.`, r: () => { const E = w => (sig(w * 2) - 1) ** 2, h = 1e-5; return (E(h) - E(-h)) / 2 / h; } },
-    { k: 1, q: r`Dasselbe Neuron ($w = 0$, $b = 0$, $x = 2$, $y = 1$) macht einen Lernschritt mit $\eta = 2$. Wie groß ist seine Ausgabe $p$ danach? Du darfst $\sigma$ mit dem Taschenrechner ausrechnen.`, a: 1 / (1 + Math.exp(-2.5)), tol: .006, h: [r`$\frac{\partial E}{\partial w} = -0,5$ kennst du. Für $b$ fehlt nur der Faktor $x$.`, r`Neu: $w = 0 + 2 \cdot 0,5 = 1$ und $b = 0 + 2 \cdot 0,25 = 0,5$.`, r`$z = 1 \cdot 2 + 0,5 = 2,5$`], l: r`$w = 1$, $b = 0,5$, $z = 2,5$ und $p = \frac{1}{1 + e^{-2,5}} \approx 0,924$. Ein einziger Schritt, und aus „keine Ahnung“ (0,5) wird „ziemlich sicher“ (0,92).`, r: () => { const g = 2 * (.5 - 1) * .25; return sig((0 - 2 * g * 2) * 2 + (0 - 2 * g)); } }
+    { id: 'a', e: 1, q: r`Ein Modell hat 1000 Regler. Wie viele Zahlen stehen in seinem Gradienten?`, a: 1000, h: ['Jeder Regler bekommt sein eigenes Gefälle.'], l: 'Für jeden Regler eine, also 1000.', r: () => 1000 },
+    { id: 'b', e: 1, g: R => { const w = ganz(R, 1, 6), b = ganz(R, 1, 6), gw = 2 * ganz(R, 1, 4), gb = -2 * ganz(R, 1, 4); return { q: r`Du stehst bei $w = ${w}$, $b = ${b}$. Der Gradient ist $(${gw};\ ${gb})$, die Lernrate $0,5$. Wo stehen $w$ und $b$ nach einem Schritt?`, a: [w - .5 * gw, b - .5 * gb], l: r`$w$: $${w} - 0,5 \cdot ${gw} = ${w - .5 * gw}$. $b$: $${b} - 0,5 \cdot (${gb}) = ${b - .5 * gb}$.` }; }, q: '', h: [r`Der erste Eintrag gehört zu $w$, der zweite zu $b$.`, 'Beide Male: alter Wert minus Lernrate mal Gefälle.'] },
+    { id: 'c', q: r`$E = w^2 + b^2$. Wie lautet der Gradient bei $w = 3$, $b = 4$? Gib zuerst den Eintrag für $w$ an.`, a: [6, 8], h: [r`$\frac{\partial E}{\partial w} = 2w$ und $\frac{\partial E}{\partial b} = 2b$`], l: r`$(2 \cdot 3;\ 2 \cdot 4) = (6;\ 8)$`, r: () => { const f = (w, b) => w * w + b * b, h = 1e-4; return [(f(3 + h, 4) - f(3 - h, 4)) / 2 / h, (f(3, 4 + h) - f(3, 4 - h)) / 2 / h]; } },
+    { id: 'd', q: r`Geh von dort, also $w = 3$, $b = 4$ mit Gradient $(6;\ 8)$, einen Schritt mit Lernrate $0,25$. Wo landest du?`, a: [1.5, 2], h: [r`$3 - 0,25 \cdot 6$ und $4 - 0,25 \cdot 8$`], l: r`$w = 3 - 1,5 = 1,5$ und $b = 4 - 2 = 2$. Beide sind halb so weit vom Tal bei 0 entfernt wie vorher.`, r: () => [3 * .5, 4 * .5] },
+    { id: 'e', q: r`Der Gradient ist $(0;\ 5)$. Was ändert der nächste Schritt?`, o: [r`Nur $w$`, r`Nur $b$`, 'Beide', 'Keinen'], a: 1, h: [r`Welches Gefälle ist null?`], l: r`Nach $w$ ist es flach, da gibt es nichts zu verbessern. Nur $b$ bewegt sich.` },
+    { id: 'k', k: 1, q: r`$E = w^2 + 10b^2$. Start bei $w = 10$, $b = 1$, Lernrate $0,1$. Wo landest du nach einem Schritt? Schau dir danach an, was mit $w$ und was mit $b$ passiert ist.`, a: [8, -1], h: [r`Der Gradient ist $(2w;\ 20b)$.`, r`An dieser Stelle also $(20;\ 20)$.`], l: r`$w = 10 - 2 = 8$ und $b = 1 - 2 = -1$. $b$ springt schon über das Tal hinweg, während $w$ noch schleicht. Eine Lernrate für alle ist also ein Kompromiss. Wie man das besser macht, zeigt Einheit 14.`, r: () => [10 * (1 - .2), 1 * (1 - 2)] }
+  ]
+});
+
+einheit({
+  id: '4c', v: 2, t: 'Wie steil ist die S-Kurve?', kurz: 'Steilheit der S-Kurve', l: 'Eine Ableitung, die man fast geschenkt bekommt.',
+  p: r`Damit das Neuron lernen kann, brauchen wir das Gefälle seiner S-Kurve $\sigma$.
+
+Schieb den Punkt. Wo ist die Kurve am steilsten? Und was passiert ganz außen, wo sich das Neuron sehr sicher ist?`,
+  fig: {
+    h: 320, x: [-6, 6], y: [-.05, 1.05], s: { z: 2 }, ctl: [['z', 'z', -5, 5, .1]],
+    zeig: (g, s) => { g.linie(-6, 0, 6, 0, { c: 'line' }); g.linie(-6, 1, 6, 1, { c: 'line' }); g.kurve(sig, { c: 'ink', w: 2.5 }); const p = sig(s.z); tangente(g, sig, p * (1 - p), s.z); g.pt(s.z, p, { r: 10, s: 'no' }); },
+    aus: s => { const p = sig(s.z); return `p = ${zahl(p)}, Steilheit ${zahl(p)} · ${zahl(1 - p)} = <big>${zahl(p * (1 - p), 3)}</big>`; },
+    ziel: ['Ziel: Finde die steilste Stelle.', s => Math.abs(s.z) < .05, 'Genau in der Mitte. Dort ist das Neuron unentschieden, und die Steilheit ist 0,25.']
+  },
+  z: [['z', r`die Zahl, die in die S-Kurve hineingeht, also $w x + b$`], ['p', r`was herauskommt, eine Zahl zwischen 0 und 1`], [r`\sigma'(z)`, 'die Steilheit der S-Kurve an der Stelle z']],
+  f: r`Wenn du $p$ schon kennst, ist die Steilheit der S-Kurve ganz einfach:
+
+$$\text{Steilheit} = p \cdot (1 - p)$$
+
+Mehr brauchst du ab jetzt nicht. Als Formel geschrieben heißt das $\sigma'(z) = \sigma(z)\,(1 - \sigma(z))$, denn $p$ ist ja $\sigma(z)$.
+
+| $p$ | 0,01 | 0,1 | 0,5 | 0,9 | 0,99 |
+| Steilheit | 0,0099 | 0,09 | 0,25 | 0,09 | 0,0099 |
+
+In der Mitte ist die Kurve am steilsten. An den Rändern ist sie fast flach.`,
+  b: r`Ein Neuron gibt $p = 0{,}9$ aus. Wie steil ist seine S-Kurve dort?
+
+1. Das Gegenstück: $1 - 0{,}9 = 0{,}1$
+2. Malnehmen: $0{,}9 \cdot 0{,}1 = 0{,}09$`,
+  her: [
+    [r`Wer es genau wissen will: Woher kommt $p(1-p)$? Schreib die S-Kurve zuerst als Potenz, damit du sie ableiten kannst.`, r`$$\sigma(z) = \frac{1}{1 + e^{-z}} = (1 + e^{-z})^{-1}$$
+
+„Eins durch etwas“ ist dasselbe wie „etwas hoch minus eins“.`],
+    [r`Leite die äußere Funktion ab: $(\dots)^{-1}$.`, r`Nach der Potenzregel wird daraus $-1 \cdot (\dots)^{-2}$, also
+
+$$-\frac{1}{(1 + e^{-z})^2}$$`],
+    [r`Leite die innere Funktion ab: $1 + e^{-z}$.`, r`Die 1 fällt weg. Aus $e^{-z}$ wird $-e^{-z}$.`],
+    [r`Nimm beides mal (Kettenregel).`, r`Minus mal Minus ist Plus:
+
+$$\sigma'(z) = \frac{e^{-z}}{(1 + e^{-z})^2}$$`],
+    [r`Warum ist das dasselbe wie $p(1-p)$? Rechne $1 - p$ aus.`, r`$$1 - p = 1 - \frac{1}{1 + e^{-z}} = \frac{e^{-z}}{1 + e^{-z}}$$
+
+Nimmst du das mit $p = \frac{1}{1 + e^{-z}}$ mal, steht genau der Bruch von eben da. Fertig.`]
+  ],
+  merk: [['Steilheit der S-Kurve', r`\sigma'(z) = p\,(1 - p)`, 'Höchstens 0,25, und zwar bei p = 0,5.']],
+  a: [
+    { id: 'a', e: 1, q: r`Das Neuron ist unentschieden, $p = 0,5$. Wie steil ist seine S-Kurve dort?`, a: .25, h: [r`$p \cdot (1 - p)$`], l: r`$0,5 \cdot 0,5 = 0,25$`, r: () => (sig(1e-4) - sig(-1e-4)) / 2e-4 },
+    { id: 'b', e: 1, g: R => { const p = [.1, .2, .3, .4, .6, .7, .8][ganz(R, 0, 6)]; return { q: r`Jetzt ist $p = ${zahl(p)}$. Wie steil ist die Kurve?`, a: p * (1 - p), l: r`$${zahl(p)} \cdot ${zahl(1 - p)} = ${zahl(p * (1 - p))}$` }; }, q: '', h: [r`Rechne zuerst $1 - p$ aus.`] },
+    { id: 'c', q: r`Wo ist die S-Kurve am flachsten?`, o: ['Ganz außen, wo sich das Neuron sehr sicher ist', 'In der Mitte, wo es unentschieden ist', 'Überall gleich'], a: 0, h: ['Schieb den Punkt oben ganz nach rechts.'], l: 'Bei p nahe 0 oder nahe 1 ist einer der beiden Faktoren fast null, also auch die Steilheit.' },
+    { id: 'd', q: r`Ein Neuron ist sich mit $p = 0,99$ sehr sicher. Wie steil ist die Kurve? Runde nicht.`, a: .0099, tol: .00005, h: [r`$0,99 \cdot 0,01$`], l: r`$0,99 \cdot 0,01 = 0,0099$. Das ist rund 25-mal flacher als in der Mitte.`, r: () => { const z = Math.log(99); return (sig(z + 1e-4) - sig(z - 1e-4)) / 2e-4; } },
+    { id: 'k', k: 1, q: r`Bei welchen beiden Werten von $p$ ist die Steilheit genau $0,21$? Gib den kleineren zuerst an.`, a: [.3, .7], h: [r`$p\,(1-p) = 0,21$ ist eine quadratische Gleichung.`, r`$p^2 - p + 0,21 = 0$. Mitternachtsformel oder gezielt probieren.`], l: r`$p = \frac{1 \pm \sqrt{1 - 0,84}}{2} = \frac{1 \pm 0,4}{2}$, also $0,3$ und $0,7$. Beide liegen gleich weit von der Mitte entfernt, denn die Kurve ist symmetrisch.`, r: () => [(1 - Math.sqrt(1 - .84)) / 2, (1 + Math.sqrt(1 - .84)) / 2] }
+  ]
+});
+
+const EINS = s => { const z = s.w * 2 + s.b, p = sig(z), d = 2 * (p - 1), st = p * (1 - p); return { z, p, d, st, gw: d * st * 2, gb: d * st }; };
+einheit({
+  id: '4d', v: 2, t: 'Dein Neuron lernt', l: 'Jetzt setzt du alles zusammen, was du schon kannst. Dann hast du das Selbstlernen aus Einheit 1 verstanden.',
+  p: r`Ein Neuron sieht nur einen einzigen Punkt: Eingabe $x = 2$, richtig wäre $y = 1$. Am Anfang sind $w$ und $b$ null, es hat also keine Ahnung.
+
+Drück auf „Ein Schritt“ und schau, wie $p$ auf die 1 zuläuft.`,
+  fig: {
+    h: 320, x: [-3.2, 4.2], y: [-.05, 1.05], s: { w: 0, b: 0, n: 0 },
+    knopf: [['Ein Schritt', s => { const e = EINS(s); s.w -= 2 * e.gw; s.b -= 2 * e.gb; s.n++; }], ['Von vorn', s => { s.w = 0; s.b = 0; s.n = 0; }]],
+    zeig: (g, s) => { const e = EINS(s); g.linie(-3.2, 0, 4.2, 0, { c: 'line' }); g.linie(-3.2, 1, 4.2, 1, { c: 'line' }); g.linie(2, e.p, 2, 1, { c: 'apr', w: 3, d: '4 4' }); g.kurve(x => sig(s.w * x + s.b)); g.pt(2, 1, { c: 'ink', r: 8 }); g.pt(2, e.p, { r: 8, s: 'no' }); g.text(2, 1, 'y = 1', { dx: 14, dy: 20 }); g.text(2, e.p, 'p', { dx: 14, dy: 20, c: 'acc' }); },
+    aus: s => { const e = EINS(s); return `Schritt ${s.n}: w = ${zahl(s.w)}, b = ${zahl(s.b)}, p = <big>${zahl(e.p)}</big><br>Gefälle nach w: ${zahl(e.d)} · ${zahl(e.st)} · 2 = ${zahl(e.gw, 3)}`; },
+    ziel: ['Ziel: p über 0,95.', s => EINS(s).p > .95, 'Gelernt. Und jede Zahl in dieser Rechnung kannst du gleich selbst nachrechnen.']
+  },
+  z: [['x', 'die Eingabe'], ['y', 'die richtige Antwort, 0 oder 1'], ['z', r`$w \cdot x + b$`], ['p', r`$\sigma(z)$, die Antwort des Neurons`], ['E', r`$(p - y)^2$, der Fehler`]],
+  f: r`Wir suchen das Gefälle nach $w$. Zwischen $w$ und dem Fehler liegen drei Stationen, wie bei hintereinandergeschalteten Zahnrädern:
+
+$$w \;\to\; z \;\to\; p \;\to\; E$$
+
+Die Kettenregel sagt: Rechne das Gefälle jeder Station einzeln aus und nimm alles mal.
+
+| Station | Frage | Gefälle |
+| $p \to E$ | Wie weit daneben? | $2\,(p - y)$ |
+| $z \to p$ | Wie steil ist die S-Kurve? | $p\,(1 - p)$ |
+| $w \to z$ | Wie stark zählt die Eingabe? | $x$ |
+
+Zusammen:
+
+$$\frac{\partial E}{\partial w} = 2\,(p-y) \cdot p\,(1-p) \cdot x$$
+
+Für $b$ ist es dasselbe, nur ohne das $x$ am Ende.`,
+  b: r`Eingabe $x = 3$, richtig wäre $y = 0$, das Neuron sagt $p = 0{,}5$.
+
+1. Wie weit daneben? $2 \cdot (0{,}5 - 0) = 1$
+2. Wie steil? $0{,}5 \cdot 0{,}5 = 0{,}25$
+3. Eingabe: $3$
+4. Alles malnehmen: $1 \cdot 0{,}25 \cdot 3 = 0{,}75$
+
+Das Gefälle nach $w$ ist $0{,}75$, positiv. Also wird $w$ kleiner, und $p$ sinkt Richtung 0. Genau richtig.
+
+Das Gefälle nach $b$ ist $1 \cdot 0{,}25 = 0{,}25$.`,
+  her: [
+    [r`Station 1: Woher kommt $2(p-y)$?`, r`Der Fehler ist $E = (p - y)^2$. Das ist dieselbe Form wie $(w - 3)^2$ aus Einheit 3, nur mit anderen Buchstaben. Die Ableitung nach $p$ ist also $2\,(p-y)$.`],
+    [r`Station 2: Woher kommt $p(1-p)$?`, r`Das ist die Steilheit der S-Kurve aus Einheit 4c.`],
+    [r`Station 3: Leite $z = w x + b$ nach $w$ ab, dann nach $b$.`, r`Nach $w$: $x$ ist eine feste Zahl, $b$ fällt weg. Es bleibt $x$.
+
+Nach $b$: $wx$ fällt weg, aus $b$ wird 1. Darum steht bei $b$ kein weiterer Faktor.`]
+  ],
+  merk: [['So lernt ein Neuron', r`\frac{\partial E}{\partial w} = 2\,(p-y) \cdot p\,(1-p) \cdot x`, 'Wie weit daneben, wie steil, wie stark zählt die Eingabe. Für b ohne das x.']],
+  a: [
+    { id: 'a', e: 1, q: r`Ein Neuron hat $w = 2$, $b = -2$ und bekommt $x = 1$. Was gibt es aus? Rechne zuerst $z$, dann $p$.`, a: .5, h: [r`$z = 2 \cdot 1 - 2 = 0$`, r`Bei $z = 0$ steht die S-Kurve genau in der Mitte.`], l: r`$z = 0$, also $p = \sigma(0) = 0,5$.`, r: () => sig(2 * 1 - 2) },
+    { id: 'b', e: 1, q: r`Station 1: Das Neuron sagt $p = 0,8$, richtig wäre $y = 1$. Wie groß ist $2\,(p - y)$?`, a: -.4, h: [r`Zuerst die Klammer: $0,8 - 1$`], l: r`$2 \cdot (0,8 - 1) = 2 \cdot (-0,2) = -0,4$. Negativ, weil $p$ zu klein ist.`, r: () => (((.8 + 1e-4) - 1) ** 2 - ((.8 - 1e-4) - 1) ** 2) / 2e-4 },
+    { id: 'c', e: 1, q: r`Station 2: Wie steil ist die S-Kurve bei $p = 0,8$?`, a: .16, h: [r`$p\,(1-p)$, wie in Einheit 4c.`], l: r`$0,8 \cdot 0,2 = 0,16$`, r: () => { const z = Math.log(4); return (sig(z + 1e-4) - sig(z - 1e-4)) / 2e-4; } },
+    { id: 'd', q: r`Jetzt alles zusammen: Station 1 ist $-0,4$, Station 2 ist $0,16$, die Eingabe ist $x = 3$. Wie groß ist das Gefälle nach $w$?`, a: -.192, tol: .001, h: ['Einfach alle drei malnehmen.'], l: r`$-0,4 \cdot 0,16 \cdot 3 = -0,192$. Negativ, also wird $w$ größer. Das passt, denn $p$ soll steigen.`, r: () => { const b = Math.log(4), E = w => (sig(w * 3 + b) - 1) ** 2; return (E(1e-4) - E(-1e-4)) / 2e-4; } },
+    { id: 'e', q: r`Mach es einmal ganz allein: $w = 0$, $b = 0$, Eingabe $x = 2$, richtig wäre $y = 1$. Wie groß ist das Gefälle nach $w$?`, a: -.5, h: [r`Zuerst vorwärts: $z = 0$, also $p = 0,5$.`, r`Station 1: $2 \cdot (0,5 - 1) = -1$. Station 2: $0,5 \cdot 0,5 = 0,25$.`, r`Dann mal $x = 2$.`], l: r`$-1 \cdot 0,25 \cdot 2 = -0,5$. Das ist genau die erste Zahl aus dem Bild oben.`, r: () => { const E = w => (sig(w * 2) - 1) ** 2, h = 1e-5; return (E(h) - E(-h)) / 2 / h; } },
+    { id: 'f', q: r`Ein Neuron ist sich extrem sicher und liegt trotzdem falsch: $p = 0,999$, richtig wäre $y = 0$. Wie schnell lernt es?`, o: ['Sehr schnell, der Fehler ist ja riesig.', 'Sehr langsam, weil die S-Kurve dort fast flach ist.'], a: 1, h: [r`Wie groß ist $p\,(1-p)$ bei $0,999$?`], l: r`Station 2 ist nur etwa $0,001$. Weil alles malgenommen wird, ist auch das Gefälle winzig. Das ist ein echtes Problem, und in Einheit 19 löst du es.` },
+    { id: 'k', k: 1, q: r`Dasselbe Neuron ($w = 0$, $b = 0$, $x = 2$, $y = 1$) macht einen Lernschritt mit $\eta = 2$. Wie groß ist seine Ausgabe $p$ danach? Für $\sigma$ darfst du den Taschenrechner nehmen.`, a: 1 / (1 + Math.exp(-2.5)), tol: .006, h: [r`Das Gefälle nach $w$ ist $-0,5$. Nach $b$ fehlt nur das $x$, also $-0,25$.`, r`Neu: $w = 0 + 2 \cdot 0,5 = 1$ und $b = 0 + 2 \cdot 0,25 = 0,5$.`, r`$z = 1 \cdot 2 + 0,5 = 2,5$`], l: r`$w = 1$, $b = 0,5$, $z = 2,5$ und $p = \frac{1}{1 + e^{-2,5}} \approx 0,924$. Ein einziger Schritt, und aus „keine Ahnung“ wird „ziemlich sicher“.`, r: () => { const g = 2 * (.5 - 1) * .25; return sig((0 - 2 * g * 2) * 2 + (0 - 2 * g)); } }
   ]
 });

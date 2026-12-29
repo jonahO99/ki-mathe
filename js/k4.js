@@ -242,7 +242,7 @@ Der Softmax taucht von selbst wieder auf.`],
 Zusammen:
 
 $$\frac{\partial L}{\partial z_i} = p_i - y_i \qquad\blacksquare$$`],
-    [r`In Einheit 4 hatten wir ein Problem: Ein Neuron, das sich ganz sicher irrt, lernte kaum, weil der Faktor $p(1-p)$ fast null war. Was ist jetzt damit?`, r`Er ist verschwunden. Bei $p = 0{,}999$ und $y = 0$ ist der Gradient $0{,}999$, also fast maximal. Wer sich sicher irrt, lernt am meisten. 
+    [r`In Einheit 4d hatten wir ein Problem: Ein Neuron, das sich ganz sicher irrt, lernte kaum, weil der Faktor $p(1-p)$ fast null war. Was ist jetzt damit?`, r`Er ist verschwunden. Bei $p = 0{,}999$ und $y = 0$ ist der Gradient $0{,}999$, also fast maximal. Wer sich sicher irrt, lernt am meisten. 
 
 Das liegt daran, dass $\ln$ und $e$ sich gegenseitig aufheben. Softmax und Kreuzentropie sind füreinander gemacht.`]
   ],

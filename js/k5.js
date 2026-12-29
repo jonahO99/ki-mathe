@@ -213,7 +213,7 @@ $K^T$ ist $K$ mit vertauschten Zeilen und Spalten. $d_k$ ist die Länge von $\ve
 $$\text{Var}(\vec q \cdot \vec k) = d_k$$
 
 Die typische Größe ist also $\sqrt{d_k}$. Bei $d_k = 100$ kommen Punkte um $\pm 10$ heraus, bei $d_k = 10\,000$ um $\pm 100$. Teilt man durch $\sqrt{d_k}$, bleiben sie immer in der Größenordnung 1.`],
-    [r`Was wäre so schlimm an großen Punkten?`, r`Der Softmax wird extrem: ein Gewicht fast 1, alle anderen fast 0. Die Ableitung eines Gewichts nach seinem eigenen Punkt ist $a(1-a)$, und das ist dann fast null. Kein Gradient, kein Lernen. Es ist dieselbe Falle wie bei der gesättigten S-Kurve in Einheit 4.`],
+    [r`Was wäre so schlimm an großen Punkten?`, r`Der Softmax wird extrem: ein Gewicht fast 1, alle anderen fast 0. Die Ableitung eines Gewichts nach seinem eigenen Punkt ist $a(1-a)$, und das ist dann fast null. Kein Gradient, kein Lernen. Es ist dieselbe Falle wie bei der gesättigten S-Kurve in Einheit 4c.`],
     [r`Warum drei verschiedene Vektoren? Reicht nicht $\vec x_i \cdot \vec x_j$?`, r`Dann würde jedes Wort vor allem auf sich selbst und auf ähnliche Wörter schauen, und immer gegenseitig gleich stark. Aber „nass“ sucht ein Ding, das nass sein kann, und sucht nicht andere Eigenschaften. Mit getrennten Rollen darf A auf B schauen, ohne dass B auf A schaut. Und was ein Wort anbietet (Value), darf etwas anderes sein als das, womit es gefunden wird (Key).`]
   ],
   merk: [['Attention', r`\text{softmax}\!\left(\frac{Q K^T}{\sqrt{d_k}}\right) V`, 'Fragen treffen Schilder, Softmax verteilt, Values werden gemischt.']],

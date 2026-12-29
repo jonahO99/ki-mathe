@@ -181,7 +181,7 @@ Drück auf **Üben** und schau zu, wie sich die Balken verschieben. Verstell dan
   fig: {
     h: 190, s: { z: [2, 1, 0, -.5], n: 0, e: .5 }, ctl: [['e', 'Lernrate', .1, 4, .1]],
     lauf: ['Üben', s => { const p = soft(s.z), G = []; for (let i = 0; i < 8; i++) { let u = Math.random(), a = 0; while (a < 3 && (u -= p[a]) > 0) a++; G.push([a, Math.random() < STRAT[a][1] ? 1 : 0]); } const m = G.reduce((x, y) => x + y[1], 0) / 8; for (const [a, r1] of G) for (let i = 0; i < 4; i++) s.z[i] += s.e / 8 * (r1 - m) * ((i === a) - p[i]); s.n++; return s.n % 400 !== 0; }],
-    knopf: [['Eine Runde', s => { const L = s; const f = EINHEITEN[40].fig.lauf[1]; f(L); }], ['Von vorn', s => { s.z = [2, 1, 0, -.5]; s.n = 0; }]],
+    knopf: [['Eine Runde', s => { const L = s; const f = NACHID[41].fig.lauf[1]; f(L); }], ['Von vorn', s => { s.z = [2, 1, 0, -.5]; s.n = 0; }]],
     zeig: (g, s) => { const p = soft(s.z); g.balken(STRAT.map(([t], i) => [t, p[i], zahl(100 * p[i], 0) + ' %', i === 3 ? 'acc' : 'apr2']), { h: 44, n: 150 }); },
     aus: s => `Nach ${s.n} Runden zu 8 Versuchen: <big>${zahl(100 * soft(s.z).reduce((a, p, i) => a + p * STRAT[i][1], 0), 0)} %</big> der Aufgaben richtig`,
     ziel: ['Ziel: über 85 % richtig', s => soft(s.z).reduce((a, p, i) => a + p * STRAT[i][1], 0) > .85, 'Geschafft. Das Modell hat selbst entdeckt, dass Prüfen hilft.']
