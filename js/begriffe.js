@@ -17,7 +17,7 @@ const BG = [
   ['3b', 'Lernschritt', '', 'Einmal alle Regler ein kleines Stück so drehen, dass der Fehler sinkt. Training besteht aus sehr vielen solcher Schritte.', 'Der neue Wert ist nicht der Gradient. Der Gradient zeigt nur, wohin gedreht wird. Der neue Wert ist, wo der Regler danach steht.', 'Update neuer Wert'],
   ['3b', 'Gradientenabstieg', '', 'Der Name für das ganze Verfahren: Steigung ansehen, ein Stück dagegen drehen, wiederholen. „Abstieg“ meint nur, dass der Fehler sinkt.', '', 'gradient descent'],
   ['3c', 'Lernrate', '\\eta', 'Legt fest, wie weit die Regler pro Schritt gedreht werden. Zu groß springt hin und her, zu klein dauert ewig.', 'Die legt ein Mensch fest. Sie ist kein Regler, den das Modell selbst lernt.', 'Eta learning rate'],
-  ['4', 'Partielle Ableitung', '\\frac{\\partial E}{\\partial w}', 'Die Steigung für einen einzelnen Regler, während alle anderen stehen bleiben.', ''],
+  ['4', 'Partielle Ableitung', '\\frac{\\partial E}{\\partial w}', 'Die Steigung für einen einzelnen Regler, während alle anderen stehen bleiben.', 'Keine neue Rechnung. Es ist die Steigung von vorher, nur mit dem Hinweis, zu welchem Regler sie gehört.'],
   ['4b', 'Gradient', '\\nabla E', 'Die Liste aller Steigungen, eine für jeden Regler. Sie zeigt, wie der Fehler auf jeden Regler reagiert.', 'Weder der Fehler selbst noch die neuen Werte. Er ist nur der Wegweiser für den nächsten Schritt.', 'Nabla'],
   ['4c', 'Kettenregel', '', 'Verfolgt eine Wirkung über mehrere Stationen: Der Regler ändert z, z ändert p, p ändert den Fehler.', ''],
 

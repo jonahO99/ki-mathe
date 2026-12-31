@@ -299,13 +299,23 @@ $$\frac{\partial E}{\partial w} \quad\text{heißt: nach } w \text{ ableiten, } b
 
 $$\frac{\partial E}{\partial b} \quad\text{heißt: nach } b \text{ ableiten, } w \text{ ist fest}$$
 
-Das heißt **partielle Ableitung**. Das Zeichen sieht nach Uni aus, die Rechnung ist aber die aus der Schule.`,
+Das heißt **partielle Ableitung**. Das ist keine neue Rechnung, nur eine neue Schreibweise: $\frac{\partial E}{\partial w}$ ist dein altes $E'(w)$. Bei zwei Reglern muss man eben dazusagen, nach welchem man ableitet.`,
   b: r`$E = w^2 + 5b$
 
 - Nach $w$: Aus $w^2$ wird $2w$. Der Teil $5b$ enthält kein $w$, ist also eine feste Zahl und fällt weg. Ergebnis: $\frac{\partial E}{\partial w} = 2w$
 - Nach $b$: $w^2$ ist jetzt die feste Zahl und fällt weg. Aus $5b$ wird 5. Ergebnis: $\frac{\partial E}{\partial b} = 5$
 
-Wenn beide zusammenhängen, etwa $E = 4wb$, bleibt der andere Buchstabe stehen: Nach $w$ abgeleitet ist das $4b$, so wie $4 \cdot 7 \cdot w$ abgeleitet $4 \cdot 7$ ist.`,
+Wenn beide zusammenhängen, etwa $E = 4wb$, bleibt der andere Buchstabe stehen: Nach $w$ abgeleitet ist das $4b$, so wie $4 \cdot 7 \cdot w$ abgeleitet $4 \cdot 7$ ist.
+
+### Beide Regler in einer Klammer
+
+So sieht der Fehler später fast immer aus: $E = (3w + b - 5)^2$, hier bei $w = 1$ und $b = 4$.
+
+1. Klammer ausrechnen: $3 \cdot 1 + 4 - 5 = 2$
+2. Nach $w$: $2 \cdot \text{Klammer} \cdot 3 = 2 \cdot 2 \cdot 3 = 12$. Die 3 ist die innere Ableitung, denn sie steht vor dem $w$.
+3. Nach $b$: $2 \cdot \text{Klammer} \cdot 1 = 2 \cdot 2 \cdot 1 = 4$. Vor dem $b$ steht nur eine 1.
+
+Achtung: Die Klammer bleibt zusammen. $(3w + b - 5)^2$ ist **nicht** $9w^2 + b^2 - 25$. Einzeln quadrieren geht nur bei Mal, nicht bei Plus und Minus.`,
   her: [
     [r`$E = 3w^2 + 2wb$. Leite zuerst nach $w$ ab.`, r`Denk dir für $b$ eine feste Zahl. Aus $3w^2$ wird $6w$, aus $2b \cdot w$ wird $2b$:
 
@@ -319,8 +329,10 @@ $$\frac{\partial E}{\partial b} = 2w$$`]
     { id: 'a', e: 1, q: r`Du leitest $E = w^2 + 7b$ nach $w$ ab. Was wird aus dem Teil $7b$?`, o: ['Er wird zu 7.', 'Er fällt weg.', 'Er bleibt stehen.'], a: 1, h: [r`Kommt in $7b$ ein $w$ vor?`], l: r`Beim Ableiten nach $w$ ist $7b$ eine feste Zahl. Feste Zahlen fallen beim Ableiten weg.` },
     { id: 'b', e: 1, g: R => { const c = ganz(R, 2, 9), w = ganz(R, 1, 6); return { q: r`$E = w^2 + ${c}b$. Wie groß ist $\frac{\partial E}{\partial w}$ bei $w = ${w}$?`, a: 2 * w, l: r`$\frac{\partial E}{\partial w} = 2w = 2 \cdot ${w} = ${2 * w}$. Der Teil mit $b$ fällt weg.` }; }, q: '', h: [r`Aus $w^2$ wird $2w$.`] },
     { id: 'c', e: 1, q: r`Dasselbe $E = w^2 + 6b$, diesmal nach $b$. Wie groß ist $\frac{\partial E}{\partial b}$?`, a: 6, h: [r`Jetzt ist $w^2$ die feste Zahl.`], l: r`$w^2$ fällt weg, aus $6b$ wird 6.`, r: () => (6 * 2 - 6 * 1) / 1 },
+    { id: 'g', e: 1, q: r`Jetzt eine Klammer: $E = (4w + b - 3)^2$. Du leitest nach $w$ ab. Außen wird es „2 mal Klammer“. Mit welcher Zahl nimmst du danach noch mal?`, o: ['mit 1', 'mit 3', 'mit 4', 'mit gar keiner'], a: 2, h: [r`Leite nur das Innere $4w + b - 3$ nach $w$ ab.`], l: r`Innen steht $4w + b - 3$. Nach $w$ abgeleitet bleibt die 4, denn $b$ und $-3$ sind feste Zahlen. Also $\frac{\partial E}{\partial w} = 2 \cdot (4w + b - 3) \cdot 4$.` },
     { id: 'd', q: r`$E = 3wb$. Wie groß ist $\frac{\partial E}{\partial w}$ bei $w = 2$ und $b = 5$?`, a: 15, h: [r`$b$ bleibt als Zahl stehen: $\frac{\partial E}{\partial w} = 3b$.`], l: r`$\frac{\partial E}{\partial w} = 3b = 15$. Der Wert von $w$ spielt hier gar keine Rolle.`, r: () => (3 * 2.5 * 5 - 3 * 1.5 * 5) },
     { id: 'e', g: R => { const a = ganz(R, 2, 4), c = ganz(R, 1, 5), w = ganz(R, 1, 4), b = ganz(R, 1, 4); return { q: r`$E = ${a}w^2 + ${c}wb$. Berechne bei $w = ${w}$ und $b = ${b}$ zuerst $\frac{\partial E}{\partial w}$, dann $\frac{\partial E}{\partial b}$.`, a: [2 * a * w + c * b, c * w], l: r`$\frac{\partial E}{\partial w} = ${2 * a}w + ${c}b = ${2 * a * w + c * b}$ und $\frac{\partial E}{\partial b} = ${c}w = ${c * w}$` }; }, q: '', h: [r`Nach $w$: Aus dem ersten Teil wird „2 mal Vorzahl mal $w$“, im zweiten bleibt das $b$ stehen.`, r`Nach $b$: Der erste Teil fällt weg, im zweiten bleibt das $w$ stehen.`] },
+    { id: 'h', g: R => { const c = ganz(R, 2, 5), w = ganz(R, 1, 3), b = ganz(R, 1, 4), k = nz(R, -3, 3), y = c * w + b - k, m = y < 0 ? `+ ${-y}` : `- ${y}`; return { q: r`$E = (${c}w + b ${m})^2$. Berechne bei $w = ${w}$ und $b = ${b}$ zuerst $\frac{\partial E}{\partial w}$, dann $\frac{\partial E}{\partial b}$.`, a: [2 * k * c, 2 * k], l: r`Die Klammer ist $${c} \cdot ${w} + ${b} ${m} = ${k}$. Nach $w$: $2 \cdot ${k < 0 ? `(${k})` : k} \cdot ${c} = ${2 * k * c}$. Nach $b$: $2 \cdot ${k < 0 ? `(${k})` : k} \cdot 1 = ${2 * k}$.` }; }, q: '', h: ['Rechne zuerst die Klammer aus, noch ohne zu quadrieren.', r`Dann „2 mal Klammer mal innere Ableitung“. Die innere Ableitung ist die Zahl vor dem Regler.`] },
     { id: 'k', k: 1, q: r`$E = (w + 2b - 1)^2$. Berechne bei $w = 1$, $b = 1$ zuerst $\frac{\partial E}{\partial w}$, dann $\frac{\partial E}{\partial b}$.`, a: [4, 8], h: [r`Kettenregel: außen „2 mal Klammer“.`, r`Die innere Ableitung ist nach $w$ gleich 1, nach $b$ gleich 2.`], l: r`Die Klammer ist $1 + 2 - 1 = 2$. Nach $w$: $2 \cdot 2 \cdot 1 = 4$. Nach $b$: $2 \cdot 2 \cdot 2 = 8$.`, r: () => { const f = (w, b) => (w + 2 * b - 1) ** 2, h = 1e-4; return [(f(1 + h, 1) - f(1 - h, 1)) / 2 / h, (f(1, 1 + h) - f(1, 1 - h)) / 2 / h]; } }
   ]
 });
@@ -343,11 +355,14 @@ Zieh den Punkt an verschiedene Stellen. Der Pfeil zeigt, wo der Fehler am schnel
 
 $$\nabla E = \left(\frac{\partial E}{\partial w};\ \frac{\partial E}{\partial b}\right)$$
 
-Ein Lernschritt macht mit jedem Regler genau das, was du aus Einheit 3b kennst, nur für alle gleichzeitig:
+Der Lernschritt bleibt **dieselbe Formel** wie in Einheit 3b. Sie wird nur einmal für jeden Regler benutzt:
 
-$$w_{\text{neu}} = w - \eta \cdot \frac{\partial E}{\partial w}$$
+| | Lernschritt |
+| bisher, ein Regler | $w_{\text{neu}} = w - \eta \cdot E'(w)$ |
+| jetzt für $w$ | $w_{\text{neu}} = w - \eta \cdot \frac{\partial E}{\partial w}$ |
+| jetzt für $b$ | $b_{\text{neu}} = b - \eta \cdot \frac{\partial E}{\partial b}$ |
 
-$$b_{\text{neu}} = b - \eta \cdot \frac{\partial E}{\partial b}$$
+In Worten steht überall das Gleiche: neuer Wert = alter Wert − Lernrate · Steigung. Der Gradient ist nur der Ort, an dem du die Steigungen abliest: für $w$ den ersten Eintrag, für $b$ den zweiten.
 
 Bei einem großen Sprachmodell hat die Liste viele Milliarden Einträge. Jeder einzelne wird trotzdem so behandelt wie hier.`,
   b: r`Die Regler stehen auf $w = 1$ und $b = 2$. Der Gradient ist $(4;\ -2)$, die Lernrate $0{,}5$.
@@ -435,8 +450,16 @@ Drück auf „Ein Schritt“ und schau, wie $p$ auf die 1 zuläuft.`,
     aus: s => { const e = EINS(s); return `Schritt ${s.n}: w = ${zahl(s.w)}, b = ${zahl(s.b)}, p = <big>${zahl(e.p)}</big><br>Steigung nach w: ${zahl(e.d)} · ${zahl(e.st)} · 2 = ${zahl(e.gw, 3)}`; },
     ziel: ['Ziel: p über 0,95.', s => EINS(s).p > .95, 'Gelernt. Und jede Zahl in dieser Rechnung kannst du gleich selbst nachrechnen.']
   },
-  z: [['x', 'die Eingabe'], ['y', 'die richtige Antwort, 0 oder 1'], ['z', r`$w \cdot x + b$`], ['p', r`$\sigma(z)$, die Antwort des Neurons`], ['E', r`$(p - y)^2$, der Fehler`]],
-  f: r`Wir suchen die Steigung nach $w$. Zwischen $w$ und dem Fehler liegen drei Stationen, wie bei hintereinandergeschalteten Zahnrädern:
+  z: [['x', 'die Eingabe'], ['y', 'die richtige Antwort, 0 oder 1'], ['z', r`$w \cdot x + b$`], ['p', r`$\sigma(z)$, die Antwort des Neurons`], ['E', r`$(p - y)^2$, der Fehler. Das $p$ ist hier die Vorhersage, in Einheit 2 hieß sie $\hat y$`]],
+  f: r`Das Neuron rechnet $p = \sigma(w x + b)$. Der Fehler ist der aus Einheit 2: Vorhersage minus Wahrheit, zum Quadrat. Weil es nur einen Datenpunkt gibt, fallen Summe und Mittelwert weg. Setz beides zusammen, dann steht da der Fehler mit beiden Reglern:
+
+$$E(w, b) = \big(\underbrace{\sigma(w x + b)}_{p} - y\big)^2$$
+
+$x$ und $y$ sind feste Zahlen aus den Daten. Drehen kannst du nur an $w$ und $b$. Die Reihenfolge ist immer: erst ableiten, dann die jetzigen Werte von $w$ und $b$ einsetzen.
+
+### Ableiten
+
+Wir suchen die Steigung nach $w$. Zwischen $w$ und dem Fehler liegen drei Stationen, wie bei hintereinandergeschalteten Zahnrädern:
 
 $$w \;\to\; z \;\to\; p \;\to\; E$$
 
@@ -451,19 +474,25 @@ Zusammen:
 
 $$\frac{\partial E}{\partial w} = 2\,(p-y) \cdot p\,(1-p) \cdot x$$
 
-Für $b$ ist es dasselbe, nur ohne das $x$ am Ende.`,
-  b: r`Eingabe $x = 3$, richtig wäre $y = 0$, das Neuron sagt $p = 0{,}5$.
+Für $b$ ist es dasselbe, nur ohne das $x$ am Ende.
 
-1. Wie weit daneben? $2 \cdot (0{,}5 - 0) = 1$
-2. Wie steil? $0{,}5 \cdot 0{,}5 = 0{,}25$
-3. Eingabe: $3$
-4. Alles malnehmen: $1 \cdot 0{,}25 \cdot 3 = 0{,}75$
+Danach kommt der Lernschritt, den du schon kennst: neuer Wert = alter Wert − Lernrate · Steigung.`,
+  b: r`Eingabe $x = 3$, richtig wäre $y = 0$. Die Regler stehen auf $w = 1$ und $b = -3$, die Lernrate ist $0{,}4$.
 
-Die Steigung nach $w$ ist $0{,}75$, positiv. Also wird $w$ kleiner, und $p$ sinkt Richtung 0. Genau richtig.
+Die Gleichung mit beiden Reglern: $E(w, b) = (\sigma(3w + b) - 0)^2$
 
-Die Steigung nach $b$ ist $1 \cdot 0{,}25 = 0{,}25$.`,
+1. Jetzige Werte einsetzen: $z = 3 \cdot 1 - 3 = 0$, also $p = 0{,}5$
+2. Wie weit daneben? $2 \cdot (0{,}5 - 0) = 1$
+3. Wie steil? $0{,}5 \cdot 0{,}5 = 0{,}25$
+4. Steigung nach $w$, mit der Eingabe 3: $1 \cdot 0{,}25 \cdot 3 = 0{,}75$
+5. Steigung nach $b$, ohne die Eingabe: $1 \cdot 0{,}25 = 0{,}25$
+6. Lernschritt: $w_{\text{neu}} = 1 - 0{,}4 \cdot 0{,}75 = 0{,}7$ und $b_{\text{neu}} = -3 - 0{,}4 \cdot 0{,}25 = -3{,}1$
+
+Kontrolle: Jetzt ist $z = 3 \cdot 0{,}7 - 3{,}1 = -1$, also $p = 0{,}27$. Vorher war es $0{,}5$, richtig wäre 0. Das Neuron ist besser geworden.`,
   her: [
-    [r`Station 1: Woher kommt $2(p-y)$?`, r`Der Fehler ist $E = (p - y)^2$. Das ist dieselbe Form wie $(w - 3)^2$ aus Einheit 3, nur mit anderen Buchstaben. Die Ableitung nach $p$ ist also $2\,(p-y)$.`],
+    [r`Station 1: Woher kommt $2(p-y)$?`, r`Der Fehler ist $E = (p - y)^2$. Das ist dieselbe Form wie $(w - 3)^2$ aus Einheit 3, nur mit anderen Buchstaben. Die Ableitung nach $p$ ist also $2\,(p-y)$.
+
+Die beiden Formeln haben verschiedene Aufgaben: $(p-y)^2$ sagt, **wie groß** der Fehler ist. $2\,(p-y)$ ist seine Ableitung und sagt, **wohin** $p$ muss. Bei mehreren Datenpunkten rechnest du die Steigung für jeden Punkt aus und nimmst den Mittelwert, genau wie beim Fehler in Einheit 2.`],
     [r`Station 2: Woher kommt $p(1-p)$?`, r`Das ist die Steilheit der S-Kurve aus Einheit 4c.`],
     [r`Station 3: Leite $z = w x + b$ nach $w$ ab, dann nach $b$.`, r`Nach $w$: $x$ ist eine feste Zahl, $b$ fällt weg. Es bleibt $x$.
 
